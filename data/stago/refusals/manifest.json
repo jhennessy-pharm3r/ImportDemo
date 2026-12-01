@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T16:20:30.597946+00:00",
+  "generated_at": "2026-12-01T16:23:02.266715+00:00",
   "source_portal": "https://www.accessdata.fda.gov/scripts/importrefusals/index.cfm",
   "records": [
     {
@@ -172,6 +172,7 @@
       "match_types": {},
       "members": [],
       "source_zip_sha256": null,
+      "alternate_official_url_attempted": "https://www.accessdata.fda.gov/scripts/ImportRefusals/downloads/Import_Refusal_2014-2018.zip",
       "error": "HTTPError: HTTP Error 404: Not Found"
     },
     {
@@ -183,6 +184,7 @@
       "match_types": {},
       "members": [],
       "source_zip_sha256": null,
+      "alternate_official_url_attempted": "https://www.accessdata.fda.gov/scripts/ImportRefusals/downloads/Import_Refusal_2019-2023.zip",
       "error": "HTTPError: HTTP Error 404: Not Found"
     },
     {
