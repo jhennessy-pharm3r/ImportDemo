@@ -9,6 +9,7 @@
     sds:"data/stago/sds/index.json",
     materials:"data/regulated/materials_reference.json",
     materialEvidence:"data/regulated/stago_product_material_evidence.json",
+    historicalComposition:"data/regulated/stago_historical_fda_composition.json",
     sources:"data/regulated/source_registry.json",
     import2016:"data/stago/historical/2016-01.json",
     import2026:"data/stago/historical/2026-10.json",
@@ -239,6 +240,8 @@
   function materialDetail(id){
     const m=list("materials","materials").find(x=>x.id===id);if(!m)return;
     const rule=m.regulatory||{};
+    const h=all("historicalComposition");
+    const hparts=(h.direct_composition||[]).filter(x=>x.material_id===m.id);
     const area=$("materialDetail");if(!area)return;
     area.innerHTML='<h3>'+esc(m.name)+'</h3><p>'+pill(m.product_link_status)+'</p>'+
       '<div class="details"><strong>Classification</strong><p>'+esc((m.categories||[]).join("; "))+'</p>'+
@@ -246,7 +249,8 @@
       '<p class="small">Legal authority: '+esc(rule.authority||"Not yet determined")+'; applicability: '+
       esc(rule.applicability||"Requires product- and jurisdiction-specific evaluation")+'</p>'+
       '<p>'+sourceLink(m.source,"Source/reference")+'</p></div><h3 style="margin-top:17px">Product relationships</h3>'+
-      materialEvidenceRows(m);
+      materialEvidenceRows(m)+
+      (hparts.length?'<div class="evidence"><strong>FDA-confirmed historical 2006 reagent component</strong><p>'+esc(hparts[0].notes)+'</p><p>'+sourceLink(h.source_pdf_url+"#page="+h.source_pdf_page_number,"FDA K061805 composition")+'; current SKU composition and species remain unverified.</p></div>':"");
   }
   function renderDEA(){
     const s=list("materials","materials").filter(x=>(x.categories||[]).some(t=>/dea|chemical|hazard/.test(t)));
@@ -281,7 +285,8 @@
        '<p>'+sourceLink("https://www.aphis.usda.gov/animal-product-import","USDA APHIS animal-product import requirements")+'</p>'+
        '<h3>USFWS / CITES wildlife rules</h3><p>A venom-based assay is not, by itself, evidence of imported wildlife, a CITES-listed species or a protected wildlife shipment.</p>'+
        '<p>'+sourceLink("https://trade.cites.org/","CITES trade records")+' · '+sourceLink("https://www.fws.gov/program/office-of-law-enforcement/information-importers-exporters","USFWS imports/exports")+'</p>'+
-       '<div class="details"><strong>Case review required</strong><p>DRVV methods, Reptilase enzyme source and bovine/porcine candidate materials require IFU/SDS or validated supplier documentation before applying species controls.</p></div></div>')+'</section>';
+       '<div class="details"><strong>2006 FDA composition verified</strong><p>K061805 explicitly lists Russell\'s viper venom in the Staclot dRVV reagent family. Exact taxon, provenance and 2025 product formulation remain unverified. '+sourceLink('https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061805.pdf#page=2','FDA 510(k) composition table')+'</p></div>'+ 
+       '<div class="details"><strong>Case review required</strong><p>Reptilase enzyme source and bovine/porcine candidate materials still require current IFU/SDS or supplier documentation for species decisions.</p></div></div>')+'</section>';
   }
   function importOverviewRows(){
     const entries=[all("import2016"),all("import2026")].filter(d=>d.month);
@@ -398,6 +403,7 @@
       '<section class="twocol equal">'+card("Trade theory corrected",'<div class="card-pad"><p>Stago primarily operates in IVD devices and diagnostic reagents. The prior pharma-only tariff screening does not establish legal duties for this product mix.</p>'+
       '<p>Device, reagent, and component-specific 10-digit HTS classification plus customs transaction details remain required.</p></div>')+
       card("Case study evidence gaps",'<div class="card-pad"><p>Validated IFU/SDS compositions, exact DEA exemption applicability, venom species and source, manufacturer-to-importer identity, direct imported SKU and historical tariff classification remain incomplete.</p>'+
+      '<p><strong>Historical FDA confirmation:</strong> K061805 (2006) describes Russell\'s viper venom, phospholipids, calcium and heparin inhibitor as reagent components. Source species and current commercial SKU composition are unresolved. '+sourceLink('https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061805.pdf#page=2','Original FDA document')+'</p>'+ 
       '<p><strong>Compliance status:</strong> No noncompliance is inferred from these missing datasets.</p></div>')+'</section>';
   }
   const views={
