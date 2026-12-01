@@ -1,0 +1,31 @@
+name: Publish FDA Import Executive Report
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/fda-report.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify full source and generate summary
+        run: |
+          python scripts/verify_demo.py
+          python scripts/write_executive_report.py
+          test -s reports/FDA_Import_Executive_Report_2026-10.md
+          grep -q "12,883,298" reports/FDA_Import_Executive_Report_2026-10.md
+          grep -q "89,155" reports/FDA_Import_Executive_Report_2026-10.md
+      - name: Commit source-based executive report
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/FDA_Import_Executive_Report_2026-10.md
+          git commit -m 'reports: publish verified October 2026 FDA import executive assessment'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
