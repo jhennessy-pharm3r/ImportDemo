@@ -181,6 +181,23 @@ function labelPanel(list){
  * fall back to the October source shard and validate it against October only.
  * Historical-only identifiers have no October shard, which is expected.
  */
+function tariffJurisdictionPanel(originPairs){
+ const controller=window.ImportDemoDashboard;
+ const source=originPairs.slice(0,12);
+ if(!source.length)return '<div class="int-panel"><h3>Conditional U.S. Section 232 country screening</h3><p>No FDA-reported source country matches these global filters.</p></div>';
+ const total=originPairs.reduce((n,x)=>n+x[1],0);
+ const entries=source.map(([code,n])=>{
+  const band=controller?.getTariffCountryGroup?controller.getTariffCountryGroup(code):"Policy jurisdiction not evaluated";
+  return '<tr style="cursor:default"><td><strong>'+esc(country(code))+'</strong></td>'+
+   '<td>'+num(n)+'</td><td>'+esc(band)+'</td></tr>';
+ }).join("");
+ return '<div class="int-panel" style="margin-top:17px"><h3>Conditional U.S. Section 232 country-policy screening</h3>'+
+  '<p>This table joins the <strong>observed FDA-reported origin countries</strong> for this selected company or FDA product-code classification to published country-jurisdiction policy groups. It does not match any FDA row to a ten-digit HTSUS, patented product or a tariff exemption.</p>'+
+  '<div class="int-table"><table><thead><tr><th>FDA-reported origin</th><th>Matched FDA lines</th><th>Conditional jurisdiction context</th></tr></thead>'+
+  '<tbody>'+entries+'</tbody></table></div>'+
+  '<div class="int-alert" style="margin-top:12px">'+num(total)+' relevant FDA source-line observations in the current filters. No dollar value, customs entry date or legal origin determination is available. An independent HTSUS and eligibility review is required; none of these policy bands is an assigned duty rate.</div>'+
+  '<div class="int-actions"><button class="int-action" data-int-route="tariff">Review official 2026 pharmaceutical tariff rules →</button></div></div>';
+}
 async function profileLinks(kind,id,item){
  const controller=window.ImportDemoDashboard;
  if(controller?.active){
@@ -223,6 +240,7 @@ async function companyProfile(id){
     linksTable(["FDA code","Source description","FDA industry","Records","Open"],rows,x=>'data-int-product="'+esc(x.id)+'"')+'</div>'+
     '<div class="int-panel"><h3>Observed source countries</h3><p>FDA-reported country of origin, not validated customs origin or the location of this manufacturer.</p>'+
     bars(intoObj(origins),country,10)+'</div></div>'+
+    tariffJurisdictionPanel(origins)+
     '<div class="int-grid"><div class="int-panel"><h3>FDA disposition actions</h3><p>FDA outcomes are distinct from CBP customs duties or legal shipment restrictions.</p>'+bars(intoObj(dispositions),x=>x,9)+'</div>'+
     '<div class="int-panel"><h3>Reported aliases and site identities</h3><p>Names linked to this exact FEI in the archive; ownership and facility roles need separate validation.</p>'+alt+
     '<p style="margin-top:14px">Observed weekly periods: '+esc(weeks.map(x=>x[0]).sort().join(", "))+'</p></div></div>'+
@@ -257,6 +275,7 @@ async function productProfile(code){
     linksTable(["Manufacturer as reported","FEI","Country","Records","Open"],rows,x=>'data-int-company="'+esc(x.id)+'"')+'</div>'+
     '<div class="int-panel"><h3>Observed country of origin</h3><p>These origin values describe FDA import lines, not physical shipping routes.</p>'+
     bars(intoObj(origins),country,10)+'</div></div>'+
+    tariffJurisdictionPanel(origins)+
     '<div class="int-grid"><div class="int-panel"><h3>FDA processing outcomes</h3><p>Not customs, tariffs or material export-control decisions.</p>'+
     bars(intoObj(dispositions),x=>x,9)+'</div>'+
     '<div class="int-panel"><h3>Official description variants</h3><p>As reported in the FDA source for this single code.</p>'+aliases+
