@@ -152,6 +152,19 @@ document.addEventListener("click",e=>{
   if(!location.hash.startsWith("#/tariff"))location.hash="#/tariff";
 });
 window.addEventListener("hashchange",navTariff);
+window.addEventListener("pharm3r:filters",event=>{
+  const f=event.detail||{};
+  const input=document.getElementById("tariff-origin"),context=document.getElementById("tariff-context");
+  if(!input||!context)return;
+  const sourceOrigin=/^[A-Z]{2}$/.test(f.country||"")?f.country:"";
+  if(sourceOrigin)input.value=sourceOrigin;
+  document.getElementById("tariff-result").innerHTML="";
+  const details=[];
+  if(sourceOrigin)details.push("FDA-reported origin "+sourceOrigin+" (not yet a legally validated customs origin)");
+  if(f.product)details.push("FDA product-code/description filter: "+f.product);
+  if(f.manufacturer)details.push("Reported manufacturer filter: "+f.manufacturer);
+  context.textContent=details.length?("Dashboard source-filter context: "+details.join(" · ")+". No HTSUS number, patent status or exemption is inferred from FDA data."):"No independent FDA-to-HTSUS correspondence is established; enter a separately validated customs classification.";
+});
 init();
 if(location.hash.startsWith("#/tariff"))navTariff();
 })();
