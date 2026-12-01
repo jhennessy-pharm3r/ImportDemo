@@ -1,0 +1,38 @@
+name: Stago FDA official shipment monthly archive discovery
+on:
+  push:
+    branches: [feature/stago-all-products-fei-scope]
+    paths:
+      - .github/workflows/stago-discovery.yml
+      - scripts/build_stago_historical.py
+      - scripts/fda_zip_range.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Discover all FDA monthly source archives
+        run: |
+          mkdir -p data/stago
+          python scripts/build_stago_historical.py --discover > data/stago/archive_availability.json
+          python - <<'PY'
+          import json
+          d=json.load(open("data/stago/archive_availability.json"))
+          assert d["count"]==len(d["periods"]) and d["count"]>0
+          assert d["earliest"]==min(d["periods"]) and d["latest"]==max(d["periods"])
+          print("Official FDA monthly source first:",d["earliest"],"last:",d["latest"],"months:",d["count"])
+          PY
+      - name: Commit source availability and precise date boundaries
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/stago/archive_availability.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: discover earliest available official FDA monthly shipment archive'
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
