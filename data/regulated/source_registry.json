@@ -304,6 +304,42 @@
       "matched_rows": null,
       "evidence_role": "species-level source, not company shipment",
       "limitations": "No confirmed Stago wildlife imports or protected species matches."
+    },
+    {
+      "id": "drap-20250630",
+      "authority": "DRAP",
+      "name": "Pakistan medical device board decision: exact-reference manufacturing site",
+      "url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
+      "source_period": "2025-06-30",
+      "status": "source_text_reviewed",
+      "source_rows": null,
+      "matched_rows": 22,
+      "evidence_role": "declared site per exact REF; two conflicts quarantined",
+      "limitations": "Original source text reviewed; original byte hash pending. Address match, not FDA FEI assertion. No current registration or shipment confirmed."
+    },
+    {
+      "id": "nlm-accessgudid-model",
+      "authority": "NLM AccessGUDID",
+      "name": "Exact dRVV device model records",
+      "url": "https://accessgudid.nlm.nih.gov/devices/13607450003397",
+      "source_period": "reviewed 2026-12-01",
+      "status": "source_text_reviewed",
+      "source_rows": null,
+      "matched_rows": 2,
+      "evidence_role": "explicit device model to commercial REF",
+      "limitations": "Labeler identity, not factory or importer."
+    },
+    {
+      "id": "dea-exempt-list-2026",
+      "authority": "DEA",
+      "name": "Exempt chemical preparations list",
+      "url": "https://www.deadiversion.usdoj.gov/schedules/exempt/exempt_chemlist.pdf",
+      "source_period": "2026-04-02",
+      "status": "source_text_reviewed",
+      "source_rows": null,
+      "matched_rows": null,
+      "evidence_role": "conditional product-specific exemption reference",
+      "limitations": "Exact Stago preparation applicability unresolved."
     }
   ],
   "published_data_rule": "Do not mark a source healthy solely because its script exists; no implied zeros for inaccessible source files."

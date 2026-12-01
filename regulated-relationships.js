@@ -20,11 +20,14 @@
       registered=array(data,"products","registered_products"),facilities=array(data,"facilities","facilities"),
       materials=array(data,"materials","materials"),evidence=array(data,"materialEvidence","evidence"),
       sds=array(data,"sds","records"),direct=array(data,"importLines","confirmed"),
-      review=array(data,"importLines","review"),crosswalk=array(data,"crosswalk","links");
+      review=array(data,"importLines","review"),crosswalk=array(data,"crosswalk","links"),siteEvidence=array(data,"siteEvidence","records"),modelEvidence=array(data,"siteEvidence","udi_model_evidence");
+    const siteByRef=new Map();
+    for(const x of siteEvidence){if(x.role!=="declared_manufacturing_site"||!facilities.some(f=>f.id===x.facility_id))continue;if(!siteByRef.has(x.reference_number))siteByRef.set(x.reference_number,[]);siteByRef.get(x.reference_number).push(x);}
+    const modelMatch=(x,p)=>modelEvidence.some(m=>m.reference_number===p.reference_number&&m.device_identifier===x.device_identifier);
     const catToUdi=new Map(),catToReg=new Map(),udiToCat=new Map(),regToCat=new Map();
     for(const p of catalogue){
-      const u=udi.filter(x=>str(x.catalog_number)===p.reference_number || match(x.brand_name,p.product_name))
-        .map(x=>({record:x,basis:str(x.catalog_number)===p.reference_number?"exact catalogue REF":"exact normalized brand name"}));
+      const u=udi.filter(x=>str(x.catalog_number)===p.reference_number || modelMatch(x,p) || match(x.brand_name,p.product_name))
+        .map(x=>({record:x,basis:str(x.catalog_number)===p.reference_number?"exact catalogue REF":modelMatch(x,p)?"exact AccessGUDID version/model identifier":"exact normalized brand name"}));
       const regs=registered.filter(x=>match(x.proprietary_name,p.product_name))
         .map(x=>({record:x,basis:"exact normalized registered proprietary name",
           applicationCorroborated:!!x.k_number&&u.some(y=>(y.record.premarket_submissions||[]).some(s=>s.submission_number===x.k_number))}));
@@ -64,7 +67,7 @@
         if(state.product&&state.product!==k)return false;
         if(!refSeeds.has(k)&&!state.product)return false;
         if((cat||grade)&&!(evidenceByRef.get(k)||[]).some(evidenceOK))return false;
-        if(c&&!(catToReg.get(k)||[]).some(x=>country(x.record.manufacturer_country,c)))return false;
+        if(c&&!(catToReg.get(k)||[]).some(x=>country(x.record.manufacturer_country,c))&&!(siteByRef.get(k)||[]).some(x=>country(x.facility_country,c)))return false;
         return true;
       }).map(p=>p.reference_number));
       const relatedReg=new Set([...refs].flatMap(k=>(catToReg.get(k)||[]).map(x=>x.record)));
@@ -73,7 +76,9 @@
         relatedReg.has(x)||(!state.product&&!cat&&!grade&&(regSeeds.includes(x)||(q&&!group&&explicitFeis.has(fei(x))))))));
       const uset=new Set(udi.filter(x=>relatedUdi.has(x)||(!c&&!state.product&&!cat&&!grade&&udiSeeds.includes(x))));
       const relatedFeis=new Set([...rset].map(fei).filter(Boolean));
-      const fset=new Set(facilities.filter(f=>country(f.country,c)&&(relatedFeis.has(fei(f))||
+      const scopedSites=siteEvidence.filter(x=>(!productFilter||refs.has(x.reference_number))&&country(x.facility_country,c));
+      const siteIds=new Set(scopedSites.map(x=>x.facility_id));
+      const fset=new Set(facilities.filter(f=>country(f.country,c)&&(relatedFeis.has(fei(f))||siteIds.has(f.id)||
         (!state.product&&!cat&&!grade&&facSeeds.includes(f)))));
       const es=evidence.filter(e=>refs.has(e.product_reference)&&evidenceOK(e));
       const mids=new Set(es.map(e=>e.material_id));
@@ -95,9 +100,9 @@
       const rl=review.filter(x=>!restrict&&country(x.reported_origin_country,c)&&lineMatches(x));
       return {catalogue:catalogue.filter(x=>refs.has(x.reference_number)),registered:[...rset],udi:[...uset],
         facilities:[...fset],materials:ms,evidence:es,sds:s,direct:dl,review:rl,
-        relatedFeis,productFilter,contextualLineIds:contextual};
+        relatedFeis,productFilter,siteEvidence:scopedSites,contextualLineIds:contextual};
     }
-    return {resolve,catToUdi,catToReg};
+    return {resolve,catToUdi,catToReg,siteByRef};
   }
   return {build,norm};
 });

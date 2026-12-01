@@ -14,6 +14,8 @@
     historicalComposition:"data/regulated/stago_historical_fda_composition.json",
     recentComposition:"data/regulated/stago_recent_fda_composition.json",
     sources:"data/regulated/source_registry.json",
+    siteEvidence:"data/regulated/stago_regulatory_site_evidence.json",
+    rules:"data/regulated/regulatory_rules.json",
     import2016:"data/stago/historical/2016-01.json",
     import2026:"data/stago/historical/2026-10.json",
     importLines:"data/regulated/stago_import_lines.json",
@@ -187,6 +189,10 @@
     const sds=list("sds","records").filter(x=>x.catalogue_reference===item.reference_number);
     const relatedUdi=graph.catToUdi.get(item.reference_number)||[];
     const relatedReg=graph.catToReg.get(item.reference_number)||[];
+    const siteRecords=graph.siteByRef.get(item.reference_number)||[];
+    const siteHtml=siteRecords.map(x=>'<p class="small"><strong>'+esc(x.declared_site_address)+'</strong> · '+esc(x.jurisdiction)+' · '+esc(x.decision_date)+' · '+sourceLink(x.source_url+"#page="+x.source_pdf_page,"DRAP decision page "+x.source_pdf_page)+'</p><p class="tiny">'+esc(x.limitations)+' '+esc(x.decision_condition)+'</p>').join("");
+    const modelRecords=list("siteEvidence","udi_model_evidence").filter(x=>x.reference_number===item.reference_number);
+    const modelHtml=modelRecords.map(x=>'<p class="small">'+sourceLink(x.source_url,"AccessGUDID "+x.device_identifier)+' · exact model '+esc(x.reference_number)+'</p>').join("");
     const pieces=ev.map(x=>'<div class="evidence '+(x.evidence_status.startsWith("documented")?"":"review")+'"><strong>'+esc(x.product_name)+'</strong>'+pill(x.evidence_status)+
       '<p>'+esc(x.analyst_reason||"")+'</p><p class="tiny">Source: '+esc(x.source_page_label||"")+ " • "+sourceLink(x.source_url,"Original catalogue")+'</p></div>').join("");
     return '<div class="card-pad"><h3>'+esc(item.product_name)+'</h3><div class="summary-facts">'+
@@ -196,7 +202,8 @@
       '<div class="details"><strong>UDI and registered product relationships</strong>'+
       '<p class="small">Exact REF or normalized name matches; labeler and listing roles do not prove physical manufacturing or shipment.</p>'+
       (relatedUdi.length?relatedUdi.map(x=>'<p class="small">'+esc(x.record.device_identifier)+' • '+esc(x.basis)+' • '+esc((x.record.premarket_submissions||[]).map(s=>s.submission_number).join(", "))+' • '+sourceLink(x.record.source_endpoint,"FDA UDI source")+'</p>').join(""):'<p class="small">UDI relationship not established.</p>')+
-      (relatedReg.length?relatedReg.map(x=>'<p class="small">'+esc(x.record.registered_establishment)+' • FEI '+esc(x.record.manufacturer_fei)+' • '+esc(x.record.k_number||"No linked application")+' • '+esc(x.basis)+(x.applicationCorroborated?" • UDI application corroborates":"")+'</p>').join(""):'<p class="small">Facility relationship not established.</p>')+'</div>'+
+      (relatedReg.length?relatedReg.map(x=>'<p class="small">'+esc(x.record.registered_establishment)+' • FEI '+esc(x.record.manufacturer_fei)+' • '+esc(x.record.k_number||"No linked application")+' • '+esc(x.basis)+(x.applicationCorroborated?" • UDI application corroborates":"")+'</p>').join(""):'<p class="small">Facility relationship not established.</p>')+modelHtml+'</div>'+
+      '<div class="details"><strong>Declared manufacturing site (independent regulator)</strong>'+(siteHtml||'<p class="small">No exact-reference independent site decision reviewed.</p>')+'</div>'+
       '<p class="small">Matched material evidence: '+num(ev.length)+'. No verified import line or HTSUS classification is linked to this commercial reference.</p>'+
       (sds.length?'<div class="details"><strong>Manufacturer SDS inventory: listed</strong><p>'+num(sds.length)+' dated source-list record(s) mark this kit for SDS lookup. Individual SDS PDFs and their formulation data are not yet downloaded.</p>'+
       sds.map(x=>'<p class="small">'+esc(x.source_list_revision_date)+' · '+sourceLink(x.source_pdf_url+"#page="+x.source_pdf_page,"SDS inventory reference")+'</p>').join("")+'</div>':
@@ -414,6 +421,10 @@
       esc(x.name||"")+'</strong> '+pill(x.type,x.type==="corporate"?"":"review")+'<p class="small">'+esc(x.description)+'</p>'+
       sourceLink(x.source,"Original source")+'</div></div>').join("")+'</div></section>';
   }
+  function regulatoryCards(view){
+    const rows=list("rules","records").filter(x=>x.view===view);
+    return rows.length?card("Official conditional regulatory guidance",rows.map(x=>'<div class="card-pad"><strong>'+esc(x.title)+'</strong><p class="small">'+esc(x.source_period)+' · '+sourceLink(x.source_url,"Official source")+'</p><p class="small">'+esc(x.required_facts)+'</p><p class="small muted">'+esc(x.limitations)+'</p></div>').join(""),"Reference guidance; no automatic classification or compliance determination"):"";
+  }
   function renderSources(){
     const rows=list("sources","sources").filter(s=>contains([s.name,s.authority,s.source_period,s.status]))
       .map(s=>'<tr><td><strong>'+esc(s.name)+'</strong><small>'+esc(s.authority||"")+'</small></td>'+
@@ -426,7 +437,7 @@
       kpi("FDA multi-month archive status",all("coverage")?.verified_month_count===undefined?"Incomplete":num(all("coverage").verified_month_count)+" / "+num(all("coverage").required_month_count),"CI outputs, not script existence")+
       kpi("Unverified monthly archives",missing?.length===undefined?"Not measured":num(missing.length),"No inferred zeros for missing periods")+
       kpi("Historical refusal source blockers",all("refusals")?.records?" "+num(blockers.length):"Not measured","Access failures remain distinct from zero refusals")+'</section>'+
-      card("Source coverage, measured records and blockers",table(["Source","Status / vintage","Source rows","Matched rows","Original evidence"],rows),
+      card("Independent product-site decisions and conflicts",table(["REF","Product / jurisdiction","Declared site / role","Decision evidence"],list("siteEvidence","records").filter(x=>contains([x.reference_number,x.product_name,x.declared_site_address])).map(x=>'<tr><td>'+esc(x.reference_number)+'</td><td>'+esc(x.product_name)+'<small>'+esc(x.jurisdiction)+'</small></td><td>'+esc(x.declared_site_address)+'<small>Declared manufacturing site, not a verified shipment</small></td><td>'+sourceLink(x.source_url+"#page="+x.source_pdf_page,"Decision page "+x.source_pdf_page)+'<small>'+esc(x.decision_condition)+'</small></td></tr>')),"Dated source text; original byte hash pending. Conflicting references quarantined: "+list("siteEvidence","conflicts").map(x=>x.reference_number).join(", "))+card("Source coverage, measured records and blockers",table(["Source","Status / vintage","Source rows","Matched rows","Original evidence"],rows),
         "No source is called complete without an actual ingestion output")+
       '<section class="twocol equal" style="margin-top:14px">'+
       card("Validation rules",'<div class="card-pad"><ul class="simple-list">'+
@@ -438,7 +449,7 @@
       '<li>Unknown source/missing permit never treated as a violation</li></ul></div>')+
       card("Outstanding source limitations",'<div class="card-pad"><p>Source materials under review include Stago IFUs and SDSs, historical FDA importer files, complete FDA historical archive, DEA exempt preparations, APHIS and USFWS/CITES historical status.</p>'+
       '<p>Registered importer relationships are declared regulatory roles, not equivalent to a transaction-specific importer-of-record.</p>'+
-      '<p>'+sourceLink("https://github.com/jhennessy-pharm3r/ImportDemo/pull/4","Follow verified extraction work")+'</p></div>')+'</section>';
+      '<p>'+sourceLink("https://github.com/jhennessy-pharm3r/ImportDemo/pull/5","Follow verified extraction work")+'</p></div>')+'</section>';
   }
   function renderStago(){
     const matsList=list("materialEvidence","evidence");
@@ -517,13 +528,21 @@
     $("category").innerHTML='<option value="">All material classes</option>'+cats.map(x=>'<option value="'+esc(x)+'">'+esc(x.replace(/_/g," "))+'</option>').join("");
     for(const id of ["q","country","category","evidence"])$(id).value=state[id];
   }
+  function exportScope(format){
+    const s=scope(), data={schema_version:1,filters:{q:state.q,country:state.country,category:state.category,evidence:state.evidence,product:state.product},source_coverage:all("coverage").release_gate,catalogue:s.catalogue,registered_listings:s.registered,udi_labelers:s.udi,facility_addresses:s.facilities,material_evidence:s.evidence,sds_inventory:s.sds,declared_manufacturing_sites:s.siteEvidence,exact_fei_contextual_import_lines:s.direct,name_only_review:s.review};
+    let content=JSON.stringify(data,null,2),mime="application/json",extension="json";
+    if(format==="csv"){const cols=["record_type","record_identifier","role","record_json"];const csv=x=>'"'+String(x??"").replace(/^[=+@\-\t\r]/,"'function bind(){").replace(/"/g,'""')+'"';const groups=Object.entries(data).filter(([k,v])=>Array.isArray(v));content=[cols.join(","),...groups.flatMap(([k,v])=>v.map(x=>[k,x.reference_number||x.device_identifier||x.evidence_id||x.id||x.fei||x.k_number||x.catalogue_reference||"",x.role||x.evidence_role||x.relationship_grade||k,JSON.stringify(x)].map(csv).join(",")))].join("\r\n");mime="text/csv;charset=utf-8";extension="csv";}
+    const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement("a");a.href=url;a.download="pharm3r-regulated-evidence."+extension;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
   function bind(){
-    document.querySelectorAll("[data-tab]").forEach(a=>a.addEventListener("click",()=>{state.page=0;state.product="";pushURL(true);}));
+    $("export-csv").addEventListener("click",()=>exportScope("csv"));
+    $("export-json").addEventListener("click",()=>exportScope("json"));
+    document.querySelectorAll("[data-tab]").forEach(a=>a.addEventListener("click",()=>{state.page=0;pushURL(true);}));
     for(const id of ["country","category","evidence"]){
       $(id).addEventListener("change",()=>{state[id]=$(id).value;state.page=0;pushURL();render();});
     }
     let keyDebounce;
-    $("q").addEventListener("input",()=>{state.q=$("q").value;state.page=0;
+    $("q").addEventListener("input",()=>{state.q=$("q").value;state.product="";state.page=0;
       clearTimeout(keyDebounce);keyDebounce=setTimeout(()=>{pushURL(true);render();$("q").focus();},160);});
     $("clear").addEventListener("click",()=>{
       state.q="";state.country="";state.category="";state.evidence="";state.product="";state.page=0;

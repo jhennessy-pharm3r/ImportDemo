@@ -26,6 +26,8 @@ PATHS=[
   "data/stago/historical/coverage.json",
   "data/stago/refusals/public_evidence.json",
   "data/regulated/source_registry.json",
+  "data/regulated/stago_regulatory_site_evidence.json",
+  "data/regulated/regulatory_rules.json",
   "data/regulated/materials_reference.json",
   "data/regulated/stago_recent_fda_composition.json",
 ]

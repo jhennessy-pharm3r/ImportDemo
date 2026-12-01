@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-01",
+  "records": [
+    {
+      "id": "dea-exempt-20260402",
+      "view": "dea",
+      "authority": "DEA",
+      "title": "Exempt Chemical Preparations list",
+      "source_url": "https://www.deadiversion.usdoj.gov/schedules/exempt/exempt_chemlist.pdf",
+      "source_period": "2026-04-02 publication; applications through 2025-12-31",
+      "status": "official_list_reviewed; exact product match unresolved",
+      "required_facts": "Exact preparation, manufacturer, formulation, approval scope and applicable date",
+      "limitations": "No exemption or non-exemption asserted for a Stago product; absence of a name match is not a legal decision."
+    },
+    {
+      "id": "aphis-1121",
+      "view": "animal",
+      "authority": "USDA APHIS",
+      "title": "Diagnostic kits: conditional permit guidance",
+      "source_url": "https://www.aphis.usda.gov/animal-product-import/no-permit-required",
+      "source_period": "Guideline 1121, February 2013 revision; reviewed 2026-12-01",
+      "status": "conditional agency guidance",
+      "required_facts": "Animal origin, species, processing, kit completeness, intended use, source country and import date",
+      "limitations": "Certain finished self-contained non-infectious-animal-disease test kits may qualify under stated conditions; bulk components, incomplete kits and infectious animal disease tests require separate review. No Stago permit determination."
+    },
+    {
+      "id": "usfws-wildlife",
+      "view": "animal",
+      "authority": "US Fish and Wildlife Service",
+      "title": "Wildlife import/export permits and declarations",
+      "source_url": "https://www.fws.gov/program/international-affairs/permits",
+      "source_period": "Official guidance reviewed 2026-12-01",
+      "status": "conditional agency guidance",
+      "required_facts": "Scientific species, derivative, legal source, CITES status, country and transaction date",
+      "limitations": "Venom name alone does not determine species listing, permit or declaration status."
+    },
+    {
+      "id": "fda-pga",
+      "view": "imports",
+      "authority": "FDA",
+      "title": "Harmonized Tariff Schedule and FD flags",
+      "source_url": "https://www.fda.gov/industry/import-basics/harmonized-tariff-schedule-and-fd-flags",
+      "source_period": "Official guidance reviewed 2026-12-01",
+      "status": "conditional agency guidance",
+      "required_facts": "Actual HTSUS classification, intended use and FDA jurisdiction on entry date",
+      "limitations": "FD1/FD2 and FD3/FD4 flag guidance does not establish a specific SKU's HTSUS number, duty or admissibility."
+    },
+    {
+      "id": "htsus",
+      "view": "imports",
+      "authority": "USITC",
+      "title": "Official HTSUS and chapter notes",
+      "source_url": "https://hts.usitc.gov/",
+      "source_period": "Official schedule; entry date controls",
+      "status": "reference only",
+      "required_facts": "Exact imported article, composition, packaging, use, country of origin and entry date",
+      "limitations": "No direct product-level customs classification inferred from FDA commodity codes or catalogue descriptions."
+    }
+  ]
+}
