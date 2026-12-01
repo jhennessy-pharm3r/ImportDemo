@@ -1,0 +1,107 @@
+{
+  "as_of": "2026-12-01",
+  "basis": "Individual FDA 510(k) source pages inspected; curated examples, NOT complete Stago clearance inventory",
+  "linkage_warning": "510(k) applicants, product names, dates and codes do NOT prove source factory, U.S. importer, entry date, or applicable tariff",
+  "count": 9,
+  "records": [
+    {
+      "k_number": "K010350",
+      "decision_date": "2001-04-09",
+      "device_name": "STA -CALIBRATOR HBPM/LMWH KIT",
+      "applicant": "Diagnostica Stago, Inc.",
+      "fda_product_code": "GGN",
+      "applicant_country_reported": "USA",
+      "fda_source_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K010350",
+      "match_type": "direct_applicant_name",
+      "shipment_identity_confirmed": false
+    },
+    {
+      "k_number": "K061803",
+      "decision_date": "2006-07-28",
+      "device_name": "STA - CONTROL LA 1+2",
+      "applicant": "Diagnostica Stago, Inc.",
+      "fda_product_code": "GGC",
+      "applicant_country_reported": "USA",
+      "fda_source_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K061803",
+      "match_type": "direct_applicant_name",
+      "shipment_identity_confirmed": false
+    },
+    {
+      "k_number": "K082248",
+      "decision_date": "2008-12-12",
+      "device_name": "STA SATELLITE AUTOMATED MULTI-PARAMETER ANALYZER",
+      "applicant": "Diagnostica Stago, Inc.",
+      "fda_product_code": "JPA",
+      "applicant_country_reported": "USA",
+      "fda_source_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K082248",
+      "match_type": "direct_applicant_name",
+      "shipment_identity_confirmed": false
+    },
+    {
+      "k_number": "K082675",
+      "decision_date": "2008-10-10",
+      "device_name": "STA-R EVOLUTION AUTOMATED MULTI-PARAMETRIC ANALYZER",
+      "applicant": "Diagnostica Stago, Inc.",
+      "fda_product_code": "JPA",
+      "applicant_country_reported": "USA",
+      "fda_source_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K082675",
+      "match_type": "direct_applicant_name",
+      "shipment_identity_confirmed": false
+    },
+    {
+      "k_number": "K093001",
+      "decision_date": "2009-12-18",
+      "device_name": "STA-R EVOLUTION EXPERT SERIES HEMOSTASIS SYSTEM AUTOMATED MULTI-PARAMETRIC ANALYZER",
+      "applicant": "Diagnostica Stago, Incorporated",
+      "fda_product_code": "JPA",
+      "applicant_country_reported": "USA",
+      "fda_source_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K093001",
+      "match_type": "direct_applicant_name",
+      "shipment_identity_confirmed": false
+    },
+    {
+      "k_number": "K093167",
+      "decision_date": "2009-12-22",
+      "device_name": "STA COMPACT AUTOMATED MULTI-PARAMETRIC ANALYZER",
+      "applicant": "Diagnostica Stago, Inc.",
+      "fda_product_code": "JPA",
+      "applicant_country_reported": "USA",
+      "fda_source_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K093167",
+      "match_type": "direct_applicant_name",
+      "shipment_identity_confirmed": false
+    },
+    {
+      "k_number": "K130090",
+      "decision_date": "2013-02-12",
+      "device_name": "STA COMPACT MAX",
+      "applicant": "Diagnostica Stago, Incorporated",
+      "fda_product_code": "JPA",
+      "applicant_country_reported": "ITA",
+      "fda_source_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K130090",
+      "match_type": "direct_applicant_name",
+      "shipment_identity_confirmed": false
+    },
+    {
+      "k_number": "K120014",
+      "decision_date": "2013-03-14",
+      "device_name": "STA- COAG CONTROL (N+ABN) PLUS",
+      "applicant": "Diagnostica Stago, Inc.",
+      "fda_product_code": "GGN",
+      "applicant_country_reported": "USA",
+      "fda_source_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K120014",
+      "match_type": "direct_applicant_name",
+      "shipment_identity_confirmed": false
+    },
+    {
+      "k_number": "K151867",
+      "decision_date": "2015-08-07",
+      "device_name": "STA R MAX",
+      "applicant": "Diagnostica Stago S.A.S",
+      "fda_product_code": "JPA",
+      "applicant_country_reported": "FRA",
+      "fda_source_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K151867",
+      "match_type": "direct_applicant_name",
+      "shipment_identity_confirmed": false
+    }
+  ]
+}
