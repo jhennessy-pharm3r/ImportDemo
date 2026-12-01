@@ -1,0 +1,120 @@
+name: Stago complete historical FDA shipment extraction
+on:
+  push:
+    branches: [feature/importdemo-production-readiness]
+    paths:
+      - .github/workflows/stago-all-months.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stago-history-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      periods: ${{ steps.matrix.outputs.periods }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Discover official periods and resume verified checkpoints
+        id: matrix
+        run: |
+          python -u scripts/build_stago_historical.py --discover > /tmp/fda-periods.json
+          python - <<'PY'
+          import json,os,pathlib
+          from sys import path
+          path.insert(0,"scripts")
+          from publish_stago_history import validate_checkpoint
+          old=json.load(open("data/stago/archive_availability.json"))["periods"]
+          live=json.load(open("/tmp/fda-periods.json"))["periods"]
+          periods=sorted(set(old)|set(live))
+          assert len(periods)>=130 and len(periods)<=256
+          pending=[]
+          for month in periods:
+              file=pathlib.Path("data/stago/history_checkpoints")/(month+".json")
+              if file.is_file():
+                  validate_checkpoint(json.loads(file.read_text()))
+              else:
+                  pending.append(month)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("matrix="+json.dumps({"month":pending or ["skip"]},separators=(",",":"))+"\n")
+              f.write("periods="+json.dumps(periods,separators=(",",":"))+"\n")
+          print("Advertised periods:",len(live),"planned:",len(periods),"pending full ZIP validation:",len(pending))
+          PY
+  extract:
+    needs: discover
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and verify all original FDA CSV members
+        if: matrix.month != 'skip'
+        env:
+          MONTH: ${{ matrix.month }}
+        run: |
+          python -u scripts/build_stago_historical.py --month "$MONTH"
+          python scripts/publish_stago_history.py --validate "data/stago/history_checkpoints/$MONTH.json"
+      - uses: actions/upload-artifact@v4
+        if: matrix.month != 'skip'
+        with:
+          name: stago-month-${{ matrix.month }}
+          path: data/stago/history_checkpoints/${{ matrix.month }}.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Commit verified month checkpoint with bounded retry
+        if: matrix.month != 'skip'
+        env:
+          MONTH: ${{ matrix.month }}
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "data/stago/history_checkpoints/$MONTH.json"
+          git diff --cached --quiet && exit 0
+          git commit -m "data: validated original FDA archive $MONTH"
+          for attempt in $(seq 1 8); do
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME" || { git rebase --abort; exit 1; }
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
+  publish:
+    needs: [discover,extract]
+    if: always() && needs.discover.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Reconcile all validated historical checkpoints without dropping baseline
+        env:
+          PERIODS: ${{ needs.discover.outputs.periods }}
+        run: |
+          python -u scripts/publish_stago_history.py --periods-json "$PERIODS"
+          python scripts/verify_regulated_materials.py
+          node scripts/test_regulated_relationships.cjs
+      - name: Publish validated coverage and compact client data
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/stago/historical/coverage.json data/stago/archive_availability.json data/regulated/
+          git diff --cached --quiet && exit 0
+          git commit -m 'data: reconcile verified historical FDA periods and preserve all validated evidence'
+          git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Report incomplete original ZIP coverage as an explicit failure
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open("data/stago/historical/coverage.json"))
+          assert d["whole_zip_sha256_month_count"]==d["required_month_count"],d["release_gate"]
+          PY

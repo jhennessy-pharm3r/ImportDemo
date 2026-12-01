@@ -31,7 +31,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   check:
@@ -44,7 +44,9 @@ jobs:
           python scripts/verify_demo.py
           python scripts/verify_intelligence.py
           python scripts/verify_history.py
+          python -m py_compile scripts/build_stago_historical.py scripts/publish_stago_history.py
           python scripts/verify_regulated_materials.py
+          python scripts/test_stago_history.py
           node --check regulated-materials.js
           node --check regulated-relationships.js
           node scripts/test_regulated_relationships.cjs

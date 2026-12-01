@@ -94,17 +94,16 @@
      kpi("Material evidence items",num(v.documented+v.potential),num(v.documented)+" documented; "+num(v.potential)+" require review")+'</section>';
   }
   function renderOverview(){
-    const a=all("import2016"),b=all("import2026");
-    const months=[a,b].filter(x=>x&&x.month);
-    const confirmed=months.reduce((n,x)=>n+(x.counts?.confirmed_manufacturer_fei||0),0);
+    const cov=all("coverage");
+    const confirmed=directLines().length;
     const sourceCount=list("sources","sources").length;
     const sdsCount=all("sds").unique_catalogue_references;
     const narrative='<div class="card-pad"><h3>What the records establish</h3><ul class="simple-list">'+
       '<li>Current registered devices, 510(k), UDI identifiers and manufacturer catalogue references describe different product identities.</li>'+
       '<li>One Stago product is explicitly described as containing <strong>human plasma</strong> in a commercial product catalogue. Venom and heparin references require contextual review.</li>'+
-      '<li>Only '+num(confirmed)+' manufacturer-FEI FDA entry/document/product lines are verified in <strong>two isolated monthly archives</strong>, not in the complete 2016–2026 period.</li>'+
+      '<li>Only '+num(confirmed)+' manufacturer-FEI FDA entry/document/product lines are verified across the selected verified archive records; '+num(cov.verified_month_count)+' of '+num(cov.required_month_count)+' advertised months are verified.</li>'+
       '<li>Material regulatory classifications alone do not prove shipping permits, HTS classification or noncompliance.</li>'+
-      '</ul><div class="details"><strong>Audit boundary</strong><p class="small">The FDA official manifest advertises 130 archives from January 2016 to October 2026. The certified historical-month coverage remains incomplete.</p>'+
+      '</ul><div class="details"><strong>Audit boundary</strong><p class="small">Original FDA monthly coverage: '+esc(cov.release_gate||"See the coverage manifest.")+'</p>'+
       '<p class="small">'+sourceLink("https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm","FDA monthly source portal")+'</p></div></div>';
     return statusArea()+'<section class="twocol">'+card("Global group footprint",
       '<div id="countryMap"></div><div class="map-caption">Colored countries indicate source-linked Stago site addresses only; country polygons are not locations of individual factories or shipment routes. Click a country to filter.</div>',
@@ -318,7 +317,8 @@
   const directLines=()=>scope().direct;
   const reviewLines=()=>scope().review;
   function importOverviewRows(){
-    const entries=[all("import2016"),all("import2026")].filter(d=>d.month);
+    const entries=(all("coverage").archive_audits||[]).map(x=>x.manifest);
+    if(!entries.length)entries.push(...[all("import2016"),all("import2026")].filter(d=>d.month));
     const confirmed=directLines(),review=reviewLines();
     return entries.map(d=>'<tr><td><strong>'+esc(d.month)+'</strong><small>'+num(d.counts?.source_rows_scanned)+' source rows scanned (unfiltered month)</small></td>'+
       '<td><strong>'+num(confirmed.filter(x=>x.archive_month===d.month).length)+'</strong><small>Exact manufacturer FEI; active country/text filters</small></td>'+
@@ -356,13 +356,13 @@
     const overlapCount=list("crosswalk","links").filter(x=>linkIds.has(x.original_fda_entry_evidence_id)).length;
     const refused=list("refusals","records").filter(x=>matchCountry(x.manufacturer_country)&&contains([x.establishment_name,x.manufacturer_fei,x.product_description,x.product_code,x.date,x.entry_number]));
     const blocked=all("refusals").blocked_archive_groups||[];
-    return '<section class="kpis">'+kpi("Official monthly archive periods","130","January 2016 to October 2026")+
-      kpi("Complete multi-month audit",complete===undefined?"In progress":num(complete)+" / 130","Do not imply full history if any month is missing")+
+    return '<section class="kpis">'+kpi("Official monthly archive periods",num(d.required_month_count),(d.required_periods||[]).slice(0,1)[0]+" to "+(d.required_periods||[]).slice(-1)[0])+
+      kpi("Complete multi-month audit",complete===undefined?"In progress":num(complete)+" / "+num(d.required_month_count),"Do not imply full history if any month is missing")+
       kpi("Manufacturer + FDA code overlaps",num(overlapCount),"Evidence grade D; country and text filters, not SKU imports")+
       kpi("HTSUS customs classification","Unverified","FDA product code is not 10-digit HTSUS")+'</section>'+
       '<section style="margin:14px 0">'+card("Verified source-period import cohort",table(
       ["FDA archive","Manufacturer FEI lines","Unreviewed name candidates","Source"],importOverviewRows()),
-      "Full all-industry scans for two sample months, not a unique physical shipment count")+'</section>'+
+      "Full all-industry scans for verified months, not a unique physical shipment count")+'</section>'+
       '<section class="twocol equal">'+card("Countries reported in matched FDA lines",originSummary(),
       "Totals include FEI-confirmed and name-only candidates, separately identified in monthly audit")+
       card("FDA product codes in matched lines",table(["FDA code","Source month","Lines"],codesSummary()),
@@ -423,7 +423,7 @@
     const missing=all("coverage")?.missing_or_failed_months;
     const blockers=all("refusals").blocked_archive_groups||[];
     return '<section class="kpis">'+kpi("Registered source definitions",num(list("sources","sources").length),"Explicit implementation stages")+
-      kpi("FDA multi-month archive status",all("coverage")?.verified_month_count===undefined?"Incomplete":num(all("coverage").verified_month_count)+" / 130","CI outputs, not script existence")+
+      kpi("FDA multi-month archive status",all("coverage")?.verified_month_count===undefined?"Incomplete":num(all("coverage").verified_month_count)+" / "+num(all("coverage").required_month_count),"CI outputs, not script existence")+
       kpi("Unverified monthly archives",missing?.length===undefined?"Not measured":num(missing.length),"No inferred zeros for missing periods")+
       kpi("Historical refusal source blockers",all("refusals")?.records?" "+num(blockers.length):"Not measured","Access failures remain distinct from zero refusals")+'</section>'+
       card("Source coverage, measured records and blockers",table(["Source","Status / vintage","Source rows","Matched rows","Original evidence"],rows),
@@ -511,7 +511,7 @@
   }
   function options(){
     const countries=[...new Set(list("facilities","facilities").map(x=>x.country).concat(
-      [all("import2016"),all("import2026")].flatMap(d=>Object.keys(d.by_reported_origin||{}))))].filter(Boolean).sort();
+      list("importLines","confirmed").concat(list("importLines","review")).map(r=>r.reported_origin_country)))].filter(Boolean).sort();
     $("country").innerHTML='<option value="">All countries</option>'+countries.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
     const cats=[...new Set(list("materials","materials").flatMap(x=>x.categories||[]))].sort();
     $("category").innerHTML='<option value="">All material classes</option>'+cats.map(x=>'<option value="'+esc(x)+'">'+esc(x.replace(/_/g," "))+'</option>').join("");

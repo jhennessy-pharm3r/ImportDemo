@@ -27,7 +27,8 @@ original_fda_docs=load("data/stago/fda_documents/manifest.json")
 candidate_feis=load("data/stago/facility_candidate_feis.json")
 candidate_fda_current=load("data/stago/importer_relationships/candidate_fei_reconciliation.json")
 archive_coverage=load("data/stago/historical/coverage.json")
-months=[load("data/stago/historical/2016-01.json"),load("data/stago/historical/2026-10.json")]
+months=[x["manifest"] for x in archive_coverage.get("archive_audits",[])] or [load("data/stago/historical/2016-01.json"),load("data/stago/historical/2026-10.json")]
+import_lines=load("data/regulated/stago_import_lines.json")
 assert len(fac["facilities"])==fac["count"]>=41
 feis={str(x["fei"]) for x in fac["facilities"] if x.get("fei")}
 assert len(feis)>=10 and "3005261996" in feis
@@ -76,8 +77,8 @@ assert len(historical_composition["direct_composition"])==4
 assert all(x["material_id"] in ids for x in historical_composition["direct_composition"])
 assert historical_composition["current_product_composition_verified"] is False
 assert historical_composition["physical_shipment_verified"] is False
-assert crosswalk["exact_fei_and_product_code_overlap_lines"]==len(crosswalk["links"])==98
-assert crosswalk["raw_confirmed_FDA_line_rows"]==188
+assert crosswalk["exact_fei_and_product_code_overlap_lines"]==len(crosswalk["links"])>=98
+assert crosswalk["raw_confirmed_FDA_line_rows"]==len(import_lines["confirmed"])>=188
 assert crosswalk["unique_product_imports_confirmed"]==0
 assert all(x["evidence_grade"]=="D_company_commodity" and
            x["specific_commercial_product_import_verified"] is False for x in crosswalk["links"])
@@ -99,9 +100,16 @@ assert len(candidate_feis["records"])==candidate_feis["additional_distinct_candi
 assert sum(x["line_rows"] for x in candidate_feis["records"])==9
 assert candidate_fda_current["candidate_FEIs"]==5
 assert candidate_fda_current["candidate_current_registry_matches"]==0
-assert archive_coverage["verified_month_count"]==2
-assert archive_coverage["required_month_count"]==130
-assert len(archive_coverage["missing_or_failed_months"])==128
+assert archive_coverage["verified_month_count"]==len(archive_coverage["verified_months"])>=2
+assert archive_coverage["required_month_count"]==len(archive_coverage["required_periods"])>=130
+assert set(archive_coverage["verified_months"]) | set(archive_coverage["missing_or_failed_months"]) == set(archive_coverage["required_periods"])
+assert not set(archive_coverage["verified_months"]) & set(archive_coverage["missing_or_failed_months"])
+assert archive_coverage["partial"]==bool(archive_coverage["missing_or_failed_months"])
+assert set(import_lines["summary"]["source_periods"])==set(archive_coverage["verified_months"])
+assert len({x["evidence_id"] for x in import_lines["confirmed"]+import_lines["review"]})==len(import_lines["confirmed"])+len(import_lines["review"])
+assert len(import_lines["confirmed"])==archive_coverage["aggregate_source_rows"]["confirmed_manufacturer_fei"]
+assert len(import_lines["review"])==archive_coverage["aggregate_source_rows"].get("manufacturer_name_review",0)+archive_coverage["aggregate_source_rows"].get("filer_name_review",0)
+assert sum(x["counts"]["source_rows_scanned"] for x in months)==archive_coverage["aggregate_source_rows"]["source_rows_scanned"]
 assert "stago-k260214-2026" in {x["id"] for x in sources["sources"]}
 assert "stago-historical-candidate-feis" in {x["id"] for x in sources["sources"]}
 assert len(sources["sources"])>=25
@@ -112,7 +120,7 @@ for s in sources["sources"]:
 for s in months:
     assert all(m["crcValidated"] for m in s["source_members"])
     assert s["counts"]["source_rows_scanned"]==sum(x["rows_scanned"] for x in s["source_members"])
-    assert s["counts"]["confirmed_manufacturer_fei"]==sum(x["confirmed_fei"] for x in s["source_members"])
+    assert s["counts"].get("confirmed_manufacturer_fei",0)==sum(x["confirmed_fei"] for x in s["source_members"])
     assert s["counts"]["total_matched_and_review_rows"]==sum(x["confirmed_fei"]+x["name_or_filer_review"] for x in s["source_members"])
     assert s["official_archive_url"].startswith("https://datadashboard.fda.gov/")
     assert all(len(x["sourceMemberCompressedSha256"])==64 for x in s["source_members"])
@@ -138,7 +146,7 @@ print(json.dumps({
     "regulated_material_references":len(mat["materials"]),
     "curated_evidence_relationships":len(evidence["evidence"]),
     "verified_archive_periods":[x["month"] for x in months],
-    "verified_manufacturer_FEI_line_rows":sum(x["counts"]["confirmed_manufacturer_fei"] for x in months),
+    "verified_manufacturer_FEI_line_rows":sum(x["counts"].get("confirmed_manufacturer_fei",0) for x in months),
     "source_definitions":len(sources["sources"]),
     "FDA_importer_declared_rows":importers["declared_regulatory_source_rows"],
     "unique_registered_importer_pairs":len(importers["records"]),
