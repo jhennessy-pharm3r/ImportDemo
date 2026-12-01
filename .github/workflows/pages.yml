@@ -22,15 +22,44 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate HTML & Python scripts
         run: |
-          python -m py_compile scripts/prepare_fda.py
+          python -m py_compile scripts/prepare_fda.py scripts/fetch_fda_sample.py
           python scripts/verify_demo.py
-      - name: Check bundled provenance
+      - name: Check bundled FDA source provenance
         run: |
-          if [ -f data/fda_imports.json ]; then
-            python -c 'import json; d=json.load(open("data/fda_imports.json")); assert isinstance(d.get("rows"),list); assert d.get("metadata",{}).get("source")'
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("data/fda_imports.json")
+          if p.exists():
+              d=json.loads(p.read_text())
+              assert isinstance(d.get("rows"),list)
+              m=d["metadata"]
+              assert "fda.gov" in str(m.get("officialSourceUrls"))
+              assert len(m.get("partialArchiveRangeSha256",""))==64
+              assert m.get("coverage","").startswith("PARTIAL ONLY")
+              print("VALIDATED official FDA partial source rows:",len(d["rows"]))
+          else:
+              print("No official extract bundled; clear synthetic fallback only")
+          PY
+  pages_available:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.status.outputs.enabled }}
+    steps:
+      - id: status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CODE=$(curl -L -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/pages")
+          if [ "$CODE" = "200" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "GitHub Pages enabled"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "GitHub Pages is not enabled (HTTP $CODE). Enable under repository Settings > Pages > Source: GitHub Actions."
           fi
   deploy:
-    needs: check
+    needs: [check, pages_available]
+    if: needs.pages_available.outputs.enabled == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -38,8 +67,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
