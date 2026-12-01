@@ -11,7 +11,7 @@ on:
       - 'scripts/verify_regulated_browser.mjs'
       - '.github/workflows/regulated-materials-qa.yml'
   push:
-    branches: [feature/importdemo-production-readiness]
+    branches: [main, feature/importdemo-production-readiness]
     paths:
       - '.github/workflows/regulated-materials-qa.yml'
 permissions:

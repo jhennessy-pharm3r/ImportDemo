@@ -1,6 +1,8 @@
 name: Publish validated Stago historical checkpoints
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
   push:
     branches: [main]
     paths: ['.github/workflows/stago-validated-history-production.yml']
@@ -16,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   reconcile:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'feature/importdemo-production-readiness'))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event_name == 'schedule' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'feature/importdemo-production-readiness'))
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -27,7 +29,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Stop scheduled reconciliation when all required archive hashes are present
+        id: complete
+        run: |
+          python - <<'PY'
+          import json,os
+          d=json.load(open("data/stago/historical/coverage.json"))
+          complete=d.get("required_month_count",0)>0 and d.get("whole_zip_sha256_month_count")==d["required_month_count"]
+          scheduled=os.environ["GITHUB_EVENT_NAME"]=="schedule"
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("skip="+str(complete and scheduled).lower()+"\n")
+          print("Whole archive completion:",complete,"scheduled:",scheduled)
+          PY
       - name: Copy only regular, validated source checkpoint JSONs from the trusted source branch
+        if: steps.complete.outputs.skip != 'true'
         run: |
           set -euo pipefail
           git fetch origin main feature/importdemo-production-readiness
@@ -66,6 +80,7 @@ jobs:
           print("Validated source checkpoints:",len(records),"required periods:",len(periods))
           PY
       - name: Reconcile, verify, stage and commit only the compact public data
+        if: steps.complete.outputs.skip != 'true'
         id: publish
         run: |
           set -euo pipefail
@@ -111,7 +126,7 @@ jobs:
           gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
           echo "Dispatched production deployment for validated compact data commit ${{ steps.publish.outputs.commit }}"
       - name: Record measured reconciled coverage
-        if: always()
+        if: always() && steps.complete.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: stago-production-reconciliation
