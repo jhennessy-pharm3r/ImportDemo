@@ -4,6 +4,14 @@ on:
     branches: [feature/company-product-tariff-2026]
     paths:
       - data/intelligence/manifest.json
+      - data/tariff_reference.json
+      - index.html
+      - intelligence.js
+      - tariff.js
+      - intelligence.css
+      - scripts/verify_demo.py
+      - scripts/verify_intelligence.py
+      - scripts/test_feature_ui.cjs
       - .github/workflows/feature-qa.yml
   workflow_dispatch:
 permissions:
