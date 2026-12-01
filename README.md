@@ -28,6 +28,28 @@ Within the selected cohort, the largest FDA-reported origins are **United States
 
 Frequent product codes include **ANTI-MICROBIAL N.E.C., topical anti-infectives, povidone iodine, alcohol products, and in-vitro diagnostic products**. Consequently these FDA industry categories **do not isolate bulk APIs or manufacturing intermediates**. See the [executive report](reports/FDA_Import_Executive_Report_2026-10.md) for audited distributions and supplier examples.
 
+## Company, product and 2026 U.S. tariff intelligence (December 2026 extension)
+
+This release adds first-class **Companies** and **Products** directories and an interactive **U.S. Section 232 pharmaceutical tariff reference**.
+
+**Source-backed scale:** The full four-week FDA archive is reprocessed to capture exact observed manufacturer FEI × FDA product code × reported origin × FDA disposition × source-week associations, rather than inferring relationships from separate top-N rankings or the 10,000-row sample. Published data include 8,868 FEI-identified manufacturers, 7,430 distinct FDA product codes, 25,378 observed grouped associations, and 89,155 reconciled source rows.
+
+- `data/intelligence/companies.json`: searchable FDA manufacturer identity directory (all FEIs).
+- `data/intelligence/products.json`: complete FDA commodity-code directory.
+- `data/intelligence/company-links/` and `product-links/`: 16 lazy-loaded JSON shards each, with direct observed intersections and counts, never sample-estimated.
+- `data/intelligence/featured.json`: four verified example manufacturers and four FDA-code profiles from full source; visible on Overview.
+- `data/marketed_product_examples.json`: separately sourced **DailyMed** examples, with exact NDC, SPL Set ID, NDA/marketing identifier, ingredient UNII and documented labeler/packager roles. These **do not establish** that any particular FDA import source record equals the marketed NDC product, or that the FEI directly manufactured it.
+- `data/tariff_reference.json`: **149** ten-digit HTSUS pharmaceutical Annex I classifications from the September 23, 2026 Commerce amendment; source SHA-256; **USITC 2026 HTS Revision 23** published November 10, 2026, with official descriptions; conditional CBP Chapter 99 provision reference.
+- `tariff.js`: a conditional rules screener requiring a user-supplied HTSUS, origin, date and product/patent status. **It does not classify FDA codes to HTSUS or calculate an actual CBP duty obligation.**
+
+Use shareable routes: `#/companies`, `#/company/FEI%3A3004932373`, `#/products`, `#/product/65NCY64`, `#/tariff`.
+
+To reproduce the complete-source intersections, run the **Build complete FDA October 2026 pharmaceutical cohort** GitHub Actions workflow or locally run the verified weekly workflow followed by `scripts/build_company_product_intelligence.py`. The build validates each full weekly source member and reconciles all company/product relationships to the primary 89,155-row cohort.
+
+To refresh U.S. tariff references, run **Build official 2026 US pharmaceutical tariff reference**; verify that source dates and amendments are still current. The latest HTS schedule used for this 2026-12-01 demonstration is Revision 23 (November 10, 2026), which is not a guarantee that future HTS revisions will be unchanged.
+
+**Company/product relationship caveats:** FEI identity is an FDA-reported manufacturer; it is not an ultimate parent. FDA product codes are commodity classes and do not prove an actual NDC, active ingredient, formulation or API material. Independent SPL evidence has been deliberately segregated. Corporate owners, facility relationships, CAS/API identity and customs entry-specific tariff treatment require further linked source evidence.
+
 ## Dashboard
 
 - **Overview:** Complete-cohort totals for FDA product-line activity, origin countries, manufacturer FEIs and FDA action types, filterable by origin, product category and action grouping.

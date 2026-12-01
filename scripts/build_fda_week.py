@@ -137,6 +137,9 @@ def aggregate(path: pathlib.Path, year: int, month: int, week: int, sample_n: in
     cube=collections.defaultdict(lambda: {"count":0,"feis":set()})
     products=collections.Counter()
     manufacturers=collections.Counter()
+    company_product_links=collections.Counter()
+    company_identities=collections.Counter()
+    missing_fei_rows=0
     dispositions_raw=collections.Counter()
     days=collections.Counter()
     reservoir=[]
@@ -172,6 +175,13 @@ def aggregate(path: pathlib.Path, year: int, month: int, week: int, sample_n: in
             if fei:cell["feis"].add(fei)
             products[(p,row["description"])]+=1
             manufacturers[(fei,row["manufacturer"],row["manufacturerCountry"])]+=1
+            # Stable FEI identity. Unverified firms without FEIs remain separate,
+            # explicitly non-FEI buckets and are never assumed to be a legal parent.
+            identity_seed=(row["manufacturer"].strip().casefold()+"|"+row["manufacturerCountry"]).encode("utf-8")
+            company_key="FEI:"+fei if fei else "NO_FEI:"+hashlib.sha256(identity_seed).hexdigest()[:16]
+            if not fei:missing_fei_rows+=1
+            company_identities[(company_key,row["manufacturer"],row["manufacturerCountry"])]+=1
+            company_product_links[(company_key,p,origin,stat,f"W{week}")]+=1
             dispositions_raw[row["disposition"] or "Unknown"]+=1
             day=row["dispositionDate"]
             if day:
@@ -187,6 +197,7 @@ def aggregate(path: pathlib.Path, year: int, month: int, week: int, sample_n: in
     data={
         "metrics":{"allSourceRows":source_total,"includedRows":included,
                    "industry54ExcludedRows":ambiguous54,"includedMissingIdentity":missing_core,
+                   "missingManufacturerFeiRows":missing_fei_rows,
                    "sampleRecords":len(reservoir),"firstDispositionDate":first_date,
                    "lastDispositionDate":last_date},
         "cube":[{"origin":origin,"category":category,"disposition":disp,"week":w,
@@ -196,11 +207,20 @@ def aggregate(path: pathlib.Path, year: int, month: int, week: int, sample_n: in
                          for k,v in products.most_common()],
         "manufacturerCounts":[{"fei":k[0],"name":k[1],"country":k[2],"count":v}
                               for k,v in manufacturers.most_common()],
+        # Full-cohort intersections, NOT inferred from the browser sample.
+        # Each link is an observed FDA entry/document/line event group.
+        "companyProductLinks":[{"companyId":k[0],"productCode":k[1],"origin":k[2],
+                                "disposition":k[3],"week":k[4],"count":n}
+                               for k,n in sorted(company_product_links.items())],
+        "companyIdentities":[{"companyId":k[0],"name":k[1],"country":k[2],"count":n}
+                             for k,n in sorted(company_identities.items())],
         "rawDispositionCounts":dict(dispositions_raw.most_common()),
         "dayCounts":dict(sorted(days.items())),
         "rows":reservoir,
     }
     if source_total<=0 or included<=0 or sum(x["count"] for x in data["cube"])!=included:
+        raise ValueError("Invalid weekly source row counts")
+    if sum(x["count"] for x in data["companyProductLinks"])!=included or sum(x["count"] for x in data["companyIdentities"])!=included:
         raise ValueError("Invalid weekly source row counts")
     return data
 

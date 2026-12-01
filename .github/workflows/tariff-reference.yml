@@ -1,0 +1,40 @@
+name: Build official 2026 US pharmaceutical tariff reference
+on:
+  push:
+    branches: [feature/company-product-tariff-2026]
+    paths:
+      - scripts/build_tariff_reference.py
+      - .github/workflows/tariff-reference.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse official BIS 2026 Annex I and latest USITC HTS revision
+        run: python -u scripts/build_tariff_reference.py --output data/tariff_reference.json
+      - name: Validate evidence and source coverage
+        run: |
+          python - <<'PY'
+          import json,re
+          r=json.load(open('data/tariff_reference.json'))
+          assert 125<=r['annexI_count']<=190
+          assert len(set(r['annexI_codes']))==r['annexI_count']
+          assert all(re.fullmatch(r'(29|30)\d{2}\.\d{2}\.\d{4}',s) for s in r['annexI_codes'])
+          assert r['legalEffectiveDate']=='2026-09-29'
+          assert r['htsRevisionPublished']=='2026-11-10'
+          assert len(r['sources'])>=4
+          print('VALIDATED TARIFF REFERENCE:', r['annexI_count'],'codes, source SHA-256',r['annexI_source_sha256'])
+          PY
+      - name: Commit published official tariff reference
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/tariff_reference.json
+          git commit -m 'data: reference latest USITC tariff revision 23 and BIS pharmaceutical Annex I'
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
