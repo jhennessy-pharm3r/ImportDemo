@@ -62,10 +62,14 @@ function pager(id,total,page,kind){
 function directory(kind){
   const companiesView=kind==="companies",where=el("int-"+kind),all=companiesView?companies:products,filter=companiesView?companyFilter:productFilter,cat=companiesView?companyCountry:productCat;
   const page=companiesView?companyPage:productPage;
+  const shared=window.ImportDemoDashboard?.active?window.ImportDemoDashboard.getStats():null;
+  const selectedTotal=x=>shared?(companiesView?(shared.companies.get(x.id)||0):(shared.codes.get(x.code)||0)):x.count;
   const filtered=all.filter(x=>{
+    if(shared&&!selectedTotal(x))return false;
     const hay=companiesView?([x.name,x.fei,...(x.alternateReportedNames||[]).map(a=>a.name)].join(" ").toLowerCase()):([x.code,x.description,x.category,...(x.alternateDescriptions||[]).map(a=>a.description)].join(" ").toLowerCase());
     return (!filter||hay.includes(filter.toLowerCase()))&&(!cat||(companiesView?x.reportedCountry===cat:x.category===cat));
   });
+  if(shared)filtered.sort((a,b)=>selectedTotal(b)-selectedTotal(a));
   const fixedPage=Math.max(0,Math.min(page,Math.ceil(filtered.length/size)-1));
   if(companiesView)companyPage=fixedPage;else productPage=fixedPage;
   const options=companiesView?[...new Set(companies.map(x=>x.reportedCountry))].sort():[...new Set(products.map(x=>x.category))].sort();
@@ -75,23 +79,23 @@ function directory(kind){
     if(companiesView)return {id:x.id,cells:[
        '<strong>'+esc(x.name)+'</strong><div class="int-small">'+esc(x.identityStatus)+'</div>',
        esc(x.fei||'Unresolved'),esc(country(x.reportedCountry)),
-       '<strong>'+num(x.count)+'</strong>',num(x.productCodeCount),tag("View profile")]
+       '<strong>'+num(selectedTotal(x))+'</strong>',num(x.productCodeCount),tag("View profile")]
     };
     return {id:x.code,cells:[
       '<strong>'+esc(x.code)+'</strong>',esc(x.description),esc(x.category),
-      '<strong>'+num(x.count)+'</strong>',num(x.feiCount),tag("View profile")]
+      '<strong>'+num(selectedTotal(x))+'</strong>',num(x.feiCount),tag("View profile")]
     };
   });
-  const note=companiesView?"Every indexed FEI and separately flagged no-FEI identity is represented. Legal parents and subsidiary relationships are NOT inferred.":"Every distinct FDA product code is indexed. These codes are broad commodity classifications, not confirmed NDC products or API identities.";
+  const note=(shared?"GLOBAL FILTERS ACTIVE: This directory and all visible counts are narrowed to the same source records as the map and dashboard. ":"")+(companiesView?"Every indexed FEI and separately flagged no-FEI identity is represented. Legal parents and subsidiary relationships are NOT inferred.":"FDA product codes are commodity classifications, not confirmed NDC products or API identities.");
   const table=linksTable(companiesView?["FDA manufacturer","FEI","Country","FDA lines","Codes","Detail"]:["FDA code","Reported description","Category","FDA lines","FEIs","Detail"],rows,
        x=>'data-int-'+(companiesView?'company':'product')+'="'+esc(x.id)+'"');
   where.innerHTML=heading(companiesView?"Company intelligence":"Product-code intelligence",
     companiesView?"Investigate FDA-reported manufacturers, facilities and product-code intersections.":"Trace FDA product classifications to the manufacturers and countries observed in the same original records.")+
     '<div class="int-wrap"><div class="int-stats">'+
-    stat(companiesView?"Indexed manufacturer identities":"Distinct FDA product codes",num(all.length))+
-    stat("FDA product-line observations",num(manifest.totalFDAProductLineRecords))+
-    stat(companiesView?"FEIs with observed activity":"Observed manufacturer FEIs",num(manifest.uniqueFeis))+
-    stat("Source integrity","4 verified weeks")+
+    stat(companiesView?"Matched manufacturer identities":"Matched FDA product codes",num(filtered.length))+
+    stat("FDA product-line observations",num(shared?shared.total:manifest.totalFDAProductLineRecords))+
+    stat(companiesView?"FEIs with observed activity":"Observed manufacturer FEIs",num(shared?shared.distinctFeis:manifest.uniqueFeis))+
+    stat("Source integrity",shared?(window.ImportDemoDashboard.filters.period==="all"?"Verified FDA periods":window.ImportDemoDashboard.filters.period):"4 verified weeks")+
     '</div><div class="int-alert">'+esc(note)+'</div>'+
     '<div class="int-searchbox"><input type="search" id="int-query-'+kind+'" value="'+esc(filter)+'" placeholder="'+(companiesView?"Search manufacturer, alias or FEI":"Search code, product description or category")+'" aria-label="Search '+kind+'"><select id="int-filter-'+kind+'" aria-label="Filter '+kind+'">'+opt+'</select><span class="int-count">'+num(filtered.length)+' matches</span></div>'+
     table+pager(kind,filtered.length,fixedPage,kind)+'</div>';
