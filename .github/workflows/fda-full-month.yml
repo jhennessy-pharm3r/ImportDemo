@@ -1,0 +1,68 @@
+name: Build complete FDA October 2026 pharmaceutical cohort
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/fda-full-month.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  weekly:
+    name: Verify and aggregate WEEK-${{ matrix.week }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        week: [40, 41, 42, 43]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stream FDA official ZIP member; validate CRC, digest and schema
+        env:
+          WEEK: ${{ matrix.week }}
+        run: |
+          mkdir -p week-data
+          python -u scripts/build_fda_week.py --year 2026 --month 10 --week "$WEEK" --output "week-data/week-${WEEK}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fda-week-${{ matrix.week }}
+          path: week-data/*.json
+          retention-days: 7
+          if-no-files-found: error
+  combine:
+    name: Reconcile complete October period and publish web dataset
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: weekly
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fda-week-*
+          path: week-data
+          merge-multiple: true
+      - name: Check every expected weekly file and build complete cohort summary
+        run: |
+          ls -lh week-data
+          python -u scripts/combine_fda_month.py week-data/week-40.json week-data/week-41.json week-data/week-42.json week-data/week-43.json --output data/fda_imports.json
+          python scripts/verify_demo.py
+          python - <<'PY'
+          import json
+          d=json.load(open("data/fda_imports.json"))
+          assert d["metadata"]["fullArchiveCrcValidated"]
+          assert len(d["metadata"]["sourceFiles"])==4
+          assert d["aggregate"]["fullCohortRows"]==sum(x["count"] for x in d["aggregate"]["cube"])
+          assert len(d["rows"])<=10000
+          print("COMPLETE FDA PERIOD VALIDATION: PASS")
+          PY
+      - name: Commit independently verified full-month aggregate
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/fda_imports.json
+          git commit -m 'data: complete FDA October 2026 weekly archive aggregate with provenance'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
