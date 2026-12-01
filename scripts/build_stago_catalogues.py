@@ -62,12 +62,16 @@ def from_tables(page):
         for row in rows:
             if not row or len(row)<2:continue
             ref=clean(row[0])
-            name=clean(row[1]).split("\u2022")[0]
+            product_cell=str(row[1] or "")
+            # The first PDF cell line is the commercial name; subsequent
+            # lines in the SAME cell are descriptions/analytes, NOT part of SKU.
+            name=clean(product_cell.splitlines()[0]).split("\u2022")[0]
             if valid_ref_and_name(ref,name):
                 result.append({"reference_number":ref,
                                "product_name":name[:180],
                                "extraction_method":"pymupdf_table",
-                               "source_row_cells":len(row)})
+                               "source_row_cells":len(row),
+                               "detailed_product_row":bool(len(row)>=4 and "\n" in product_cell)})
     return result
 def from_text(page):
     result=[]
@@ -115,11 +119,19 @@ def extract(version,url):
                      "regulatory_ingredient_composition_status":"not_determined",
                      "import_shipment_link_status":"not_verified"})
                 rows.append(item)
-        unique={}
+        unique={};ambiguities=[]
         for item in rows:
-            key=(item["reference_number"].upper(),re.sub(r"[^A-Z0-9]","",item["product_name"].upper()))
-            if key not in unique:unique[key]=item
-            elif item["extraction_method"]=="pymupdf_table":unique[key]=item
+            key=item["reference_number"].upper()
+            if key not in unique:
+                unique[key]=item
+            else:
+                prior=unique[key]
+                rank=lambda x: (1 if x.get("detailed_product_row") else 0,
+                                1 if x.get("extraction_method")=="pymupdf_table" else 0)
+                if rank(item)>rank(prior):unique[key]=item
+                elif rank(item)==rank(prior) and item["product_name"]!=prior["product_name"]:
+                    ambiguities.append({"ref":key,"first":prior["product_name"],"other":item["product_name"],
+                                        "pages":[prior["source_page"],item["source_page"]]})
         records=sorted(unique.values(),key=lambda x:(x["reference_number"],x["product_name"]))
         return {"version":int(version),"source_url":url,"source_pdf_sha256":sha,
                 "source_pdf_bytes":nbytes,"pages_scanned":len(doc),
@@ -128,6 +140,7 @@ def extract(version,url):
                 "unique_product_reference_name_pairs":len(records),
                 "table_parse_candidate_rows":table_count,
                 "fallback_text_candidate_rows":text_count,
+                "ambiguous_top_rank_product_name_rows":ambiguities[:60],
                 "extraction_limitations":"Automatic detection can miss or misread catalog rows; validate against source pages before asserting full product catalogue coverage",
                 "products":records}
 def main():
