@@ -36,6 +36,7 @@ for period,d in sorted(archives.items()):
 country_list=[{"code":k,"counts":v,"total":sum(v.values())}
               for k,v in sorted(countries.items(),key=lambda x:-sum(x[1].values()))]
 overview={"source":"FDA Import Shipment Details: three complete monthly source archives",
+ "crossfilterReady":all(isinstance(d.get("linkCounts"),list) and sum(x[5] for x in d["linkCounts"])==d["totals"]["selectedRows"] for d in archives.values()),
  "generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
  "archivePeriods":periods,"countries":country_list,
  "distinctCompanyIdentities":len(all_companies),"distinctFdaCodes":len(all_code),
