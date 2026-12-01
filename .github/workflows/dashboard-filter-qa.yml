@@ -11,6 +11,9 @@ on:
       - scripts/test_dashboard_filters.cjs
       - scripts/test_feature_ui.cjs
       - intelligence.js
+      - tariff.js
+      - tariff-layout.css
+      - scripts/test_tariff_layout.cjs
       - scripts/verify_demo.py
       - .github/workflows/dashboard-filter-qa.yml
   workflow_dispatch:
@@ -44,6 +47,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/importdemo_dashboard_server.log 2>&1 &
           node scripts/test_dashboard_filters.cjs
           node scripts/test_feature_ui.cjs
+          node scripts/test_tariff_layout.cjs
       - name: Save full-page desktop/atlas/mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
