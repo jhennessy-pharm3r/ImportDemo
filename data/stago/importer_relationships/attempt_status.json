@@ -2,6 +2,6 @@
   "source": "FDA official registration and device importer declaration ZIPs",
   "status": "blocked",
   "exit_code": 1,
-  "diagnostics_tail": "Traceback (most recent call last):\n  File \"/home/runner/work/ImportDemo/ImportDemo/scripts/build_stago_importer_relationships.py\", line 162, in <module>\n    if __name__==\"__main__\":main()\n                            ~~~~^^\n  File \"/home/runner/work/ImportDemo/ImportDemo/scripts/build_stago_importer_relationships.py\", line 128, in main\n    raise RuntimeError(\"None of the verified Stago registration numbers resolved to FDA registration keys\")\nRuntimeError: None of the verified Stago registration numbers resolved to FDA registration keys\n",
+  "diagnostics_tail": "Traceback (most recent call last):\n  File \"/home/runner/work/ImportDemo/ImportDemo/scripts/build_stago_importer_relationships.py\", line 171, in <module>\n    if __name__==\"__main__\":main()\n                            ~~~~^^\n  File \"/home/runner/work/ImportDemo/ImportDemo/scripts/build_stago_importer_relationships.py\", line 137, in main\n    raise RuntimeError(\"FDA Stago registration key mapping unresolved; see discovery_diagnostic.json\")\nRuntimeError: FDA Stago registration key mapping unresolved; see discovery_diagnostic.json\n",
   "note": "A failed download means unavailable or processing blocked, not zero declared importer relationships."
 }
