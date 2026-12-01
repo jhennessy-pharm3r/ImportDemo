@@ -1,0 +1,42 @@
+name: Stago final evidence gate source audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/stago-final-source-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf==1.26.6
+      - name: Recheck exact candidate FEIs and original dated catalogue and USITC archive sources
+        run: python -u scripts/audit_stago_final_sources.py
+      - name: Commit measured source audit outside Pages allowlist
+        run: |
+          git config user.name 'Pharm3r evidence audit'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/regulated/final-source-gate-audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: final source-gate audit of FDA FEIs, catalogue pages and USITC structured archives'
+          for attempt in $(seq 1 8); do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stago-final-source-audit
+          path: reports/regulated/final-source-gate-audit.json
+          if-no-files-found: error
