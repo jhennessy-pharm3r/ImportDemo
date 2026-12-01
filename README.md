@@ -2,7 +2,7 @@
 
 A preliminary, data-backed interactive dashboard for pharmaceutical supply-chain screening. The website reports **FDA import entry/product-line events**, country of origin, manufacturer identities, FDA commodity codes and FDA actions. It does not claim to classify exports or calculate U.S. pharmaceutical tariffs.
 
-[Interactive report source](index.html) | [FDA Imports Entry Search](https://datadashboard.fda.gov/oii/cd/impentry-table.htm) | [FDA Monthly Shipment Details](https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm)
+[**Live interactive report**](https://jhennessy-pharm3r.github.io/ImportDemo/) | [**Full executive report**](reports/FDA_Import_Executive_Report_2026-10.md) | [Interactive report source](index.html) | [FDA Imports Entry Search](https://datadashboard.fda.gov/oii/cd/impentry-table.htm) | [FDA Monthly Shipment Details](https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm)
 
 ## Verified data: October 2026 FDA monthly archive
 
@@ -21,6 +21,12 @@ A preliminary, data-backed interactive dashboard for pharmaceutical supply-chain
 **Scope:** Includes FDA industries 55 (pharmaceutical necessities), 56 (antibiotics), 57 (biologics), and 60-66 (drugs). These broad FDA product-code categories do **not** establish material CAS numbers, commercial pharmaceutical use, patent status or API identity. Industry 54 was excluded because it includes food, dietary supplements and drug categories that cannot be reliably separated by the two-digit industry code alone.
 
 **Important denominators:** The 12.88 million counts reflect the complete FDA source archive, while the 89,155 rows reflect the selected FDA code cohort. These are not unique physical shipments, imports by weight, U.S. customs entries, dollar value, or the partner's catalogue of 600 materials or 49 countries. Some October source file records have earlier arrival dates.
+
+## Important preliminary findings
+
+Within the selected cohort, the largest FDA-reported origins are **United States (29,362 lines), India (18,157), Canada (8,814), China (7,202), and Germany (4,322)**. The **United States accounts for 32.9%** of the cohort; this is a reported FDA field, not proof of customs origin or foreign import value.
+
+Frequent product codes include **ANTI-MICROBIAL N.E.C., topical anti-infectives, povidone iodine, alcohol products, and in-vitro diagnostic products**. Consequently these FDA industry categories **do not isolate bulk APIs or manufacturing intermediates**. See the [executive report](reports/FDA_Import_Executive_Report_2026-10.md) for audited distributions and supplier examples.
 
 ## Dashboard
 
