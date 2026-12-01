@@ -262,5 +262,5 @@ async function renderFeatured(){
 renderFeatured();
 
 window.addEventListener("hashchange",route);
-if(location.hash.startsWith("#/company")||location.hash.startsWith("#/product"))route();
+if(/^#\/(?:companies|company\/|products|product\/)/.test(location.hash))route();
 })();
