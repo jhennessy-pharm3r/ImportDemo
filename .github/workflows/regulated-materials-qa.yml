@@ -20,8 +20,25 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Verify normalized source counts, IDs, evidence boundaries and original FDA ZIP audits
-        run: python -u scripts/verify_regulated_materials.py
+      - name: Verify source evidence, always record source-validation outcome
+        run: |
+          mkdir -p qa-regulated-materials
+          set +e
+          python -u scripts/verify_regulated_materials.py > qa-regulated-materials/source-validation.log 2>&1
+          STATUS=$?
+          set -e
+          REGULATED_QA_EXIT="$STATUS" python - <<'PY'
+          import json,os,pathlib
+          code=int(os.environ["REGULATED_QA_EXIT"])
+          log=pathlib.Path("qa-regulated-materials/source-validation.log").read_text(errors="replace")
+          p=pathlib.Path("qa-regulated-materials/source_report.json")
+          p.write_text(json.dumps({"status":"PASS" if code==0 else "FAIL",
+              "exit_code":code,"source_validation_log_tail":log[-6000:],
+              "provenance":"GitHub Actions source verification, original uploaded source data",
+              "note":"Browser QA remains separate from this data-level source validation"},indent=2)+"\n")
+          print(log[-2000:])
+          PY
+          exit "$STATUS"
       - name: Validate client app Javascript syntax
         run: |
           node --check regulated-materials.js
@@ -58,13 +75,14 @@ jobs:
       - name: Save measured desktop/mobile browser result and screenshots to QA branch
         if: always()
         run: |
-          if [ ! -f qa-regulated-materials/report.json ]; then
-            echo 'No browser report: source or test installation failed before browser verification'
+          if [ ! -f qa-regulated-materials/source_report.json ] && [ ! -f qa-regulated-materials/report.json ]; then
+            echo 'No QA source/browser report written yet'
             exit 0
           fi
           git config user.name 'pharm3r-import-demo[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add qa-regulated-materials/report.json
+          git add qa-regulated-materials/source_report.json qa-regulated-materials/report.json 2>/dev/null || true
+          git add qa-regulated-materials/source-validation.log 2>/dev/null || true
           find qa-regulated-materials -maxdepth 1 -name '*.png' -print0 | xargs -0 -r git add
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'qa: actual desktop/mobile regulated-materials browser verification evidence'
