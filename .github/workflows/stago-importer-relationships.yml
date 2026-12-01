@@ -16,9 +16,30 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check all relationship ingestion code
         run: python -m py_compile scripts/build_stago_importer_relationships.py
-      - name: Download exact official FDA registration and importer ZIPs
-        run: python -u scripts/build_stago_importer_relationships.py
+      - name: Download official FDA registration/importer ZIPs and preserve failure diagnostics
+        run: |
+          mkdir -p data/stago/importer_relationships
+          set +e
+          python -u scripts/build_stago_importer_relationships.py > /tmp/stago-importer-download.log 2>&1
+          STATUS=$?
+          set -e
+          STAGO_INGEST_STATUS="$STATUS" python - <<'PY'
+          import json,os,pathlib
+          log=pathlib.Path('/tmp/stago-importer-download.log').read_text(errors='replace')[-5000:]
+          code=int(os.environ['STAGO_INGEST_STATUS'])
+          path=pathlib.Path('data/stago/importer_relationships/attempt_status.json')
+          path.write_text(json.dumps({
+            'source':'FDA official registration and device importer declaration ZIPs',
+            'status':'success' if code==0 else 'blocked',
+            'exit_code':code,
+            'diagnostics_tail':log,
+            'note':'A failed download means unavailable or processing blocked, not zero declared importer relationships.'
+          },indent=2)+'\n')
+          print(log[-2000:])
+          print('FDA_IMPORTER_INGEST_EXIT',code)
+          PY
       - name: Source audit and type-specific relationship checks
+        if: ${{ hashFiles('data/stago/importer_relationships/relationships.json') != '' }}
         run: |
           python - <<'PY'
           import json
@@ -36,7 +57,7 @@ jobs:
           name: stago-fda-manufacturer-importer-source-relationships
           path: data/stago/importer_relationships/
           retention-days: 30
-      - name: Commit only verified FDA public relations into Stago feature branch
+      - name: Commit verified results or factual blocked-source diagnostics to Stago feature branch
         run: |
           git config user.name 'pharm3r-import-demo[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -46,3 +67,12 @@ jobs:
           git fetch origin "$GITHUB_REF_NAME"
           git rebase "origin/$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - name: Fail CI after committing unresolved importer-source errors
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open('data/stago/importer_relationships/attempt_status.json'))
+          if d['status']!='success':
+              raise SystemExit('Manufacturer-importer FDA extraction blocked; inspect committed attempt_status.json')
+          PY
