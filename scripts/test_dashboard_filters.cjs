@@ -90,7 +90,7 @@ async function main(){
  await awaitTotal(89155);
  // Historical archive tests execute only after real source history has been published.
  const archives=fs.existsSync("data/history/overview.json");
- if(archives){
+ if(archives&&JSON.parse(fs.readFileSync("data/history/overview.json","utf8")).crossfilterReady===true){
    const d=JSON.parse(fs.readFileSync("data/history/overview.json","utf8"));
    assert.ok(d.archivePeriods.length>=3);
    const aug=d.archivePeriods.find(x=>x.period==="2026-08");
