@@ -72,3 +72,16 @@ jobs:
           with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=20) as r: js=r.read().decode('utf-8','replace')
           print('FDA shipment script:',js,flush=True)
           PY
+
+      - name: Read official monthly FDA shipment download manifest
+        run: |
+          python - <<'PY'
+          import urllib.request,json
+          u='https://datadashboard.fda.gov/content/sdata/shipment-data.json'
+          with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=25) as resp: data=json.load(resp)
+          for year in data.get('data',[]):
+            months=year.get('months',[])
+            print('YEAR',year.get('year'),'MONTHS',len(months))
+            for m in months[-3:]: print('  MONTH',repr(m))
+          print('TOTAL_YEARS',len(data.get('data',[])))
+          PY
