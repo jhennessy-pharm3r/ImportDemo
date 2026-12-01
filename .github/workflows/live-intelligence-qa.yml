@@ -38,7 +38,7 @@ jobs:
       - name: Install browser tooling
         run: |
           npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Verify live company/product and tariff workflows
         env:
           TEST_URL: https://jhennessy-pharm3r.github.io/ImportDemo/
