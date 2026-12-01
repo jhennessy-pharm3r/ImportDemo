@@ -1,0 +1,53 @@
+name: Verify live company, product and tariff pages
+on:
+  workflow_run:
+    workflows:
+      - Validate and deploy ImportDemo
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-browser:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify deployed source files on GitHub Pages
+        run: |
+          python - <<'PY'
+          import json,urllib.request
+          root='https://jhennessy-pharm3r.github.io/ImportDemo/'
+          for path in ('index.html','intelligence.js','intelligence.css','tariff.js','data/intelligence/manifest.json','data/intelligence/companies.json','data/intelligence/products.json','data/marketed_product_examples.json','data/tariff_reference.json'):
+            with urllib.request.urlopen(urllib.request.Request(root+path,headers={'User-Agent':'Pharm3r-ImportDemo-Live-QA','Cache-Control':'no-cache'}),timeout=40) as r:
+              data=r.read(13000000)
+              print(path, r.status, len(data), 'bytes')
+              assert r.status==200 and len(data)>0
+              if path.endswith('manifest.json'):
+                m=json.loads(data)
+                assert m['totalFDAProductLineRecords']==89155
+                assert m['uniqueFeis']==8868
+              if path.endswith('tariff_reference.json'):
+                m=json.loads(data)
+                assert m['annexI_count']==149 and m['htsListedInRevision23Count']==149
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install browser tooling
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Verify live company/product and tariff workflows
+        env:
+          TEST_URL: https://jhennessy-pharm3r.github.io/ImportDemo/
+        run: node scripts/test_feature_ui.cjs
+      - name: Save client-facing live screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: importdemo-live-company-product-tariff-screenshots
+          path: screenshots/
+          retention-days: 14
+          if-no-files-found: warn
