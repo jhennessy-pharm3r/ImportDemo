@@ -1,0 +1,39 @@
+{
+  "as_of": "2026-12-01T15:57:57.646657+00:00",
+  "sources": [
+    {
+      "version": 2025,
+      "source_url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "source_pdf_sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
+      "source_pdf_bytes": 14511099,
+      "pages_scanned": 55,
+      "pages_with_detected_product_refs": 35,
+      "raw_product_reference_candidates": 188,
+      "unique_product_reference_name_pairs": 165,
+      "table_parse_candidate_rows": 174,
+      "fallback_text_candidate_rows": 14,
+      "extraction_limitations": "Automatic detection can miss or misread catalog rows; validate against source pages before asserting full product catalogue coverage",
+      "status": "verified_parsed"
+    },
+    {
+      "version": 2024,
+      "source_url": "https://www.stago-us.com/sites/stago_us/files/2024-04/US_Product_Catalog.pdf",
+      "source_pdf_sha256": "6b2079265ebff5ceaef6741ab74faf0dfe61de5500335997db29673dbbd70126",
+      "source_pdf_bytes": 15445983,
+      "pages_scanned": 57,
+      "pages_with_detected_product_refs": 35,
+      "raw_product_reference_candidates": 179,
+      "unique_product_reference_name_pairs": 156,
+      "table_parse_candidate_rows": 167,
+      "fallback_text_candidate_rows": 12,
+      "extraction_limitations": "Automatic detection can miss or misread catalog rows; validate against source pages before asserting full product catalogue coverage",
+      "status": "verified_parsed"
+    }
+  ],
+  "distinct_latest_reference_numbers": 129,
+  "limitations": [
+    "Products with a reference may change composition between editions",
+    "Catalogue inclusion is neither proof of import nor an HTSUS/DEA/APHIS permit determination",
+    "If there are duplicate reference codes with different names, version-specific source records control"
+  ]
+}
