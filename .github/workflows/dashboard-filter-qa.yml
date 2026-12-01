@@ -9,6 +9,8 @@ on:
       - data/geo/**
       - data/history/**
       - scripts/test_dashboard_filters.cjs
+      - scripts/test_feature_ui.cjs
+      - intelligence.js
       - scripts/verify_demo.py
       - .github/workflows/dashboard-filter-qa.yml
   workflow_dispatch:
@@ -41,6 +43,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/importdemo_dashboard_server.log 2>&1 &
           node scripts/test_dashboard_filters.cjs
+          node scripts/test_feature_ui.cjs
       - name: Save full-page desktop/atlas/mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
