@@ -34,6 +34,26 @@
       "product_link_status": "none_verified"
     },
     {
+      "id": "mat-bovine-factor-xa",
+      "name": "Bovine Factor Xa",
+      "type": "biological",
+      "categories": [
+        "animal_origin_documented_in_2026_FDA_reagent_component",
+        "animal_origin"
+      ],
+      "synonyms": [
+        "Factor Xa bovine"
+      ],
+      "cas": null,
+      "species": "Bos taurus",
+      "source": "https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260214.pdf",
+      "product_link_status": "FDA_2026_K260214_subject_reagent_component_confirmed",
+      "regulatory": {
+        "authority": "USDA APHIS",
+        "applicability": "Species description bovine is established in FDA product source; tissue origin, process, country and product-specific permit applicability unknown."
+      }
+    },
+    {
       "id": "mat-bovine-plasma",
       "name": "Bovine plasma",
       "type": "biological",
@@ -274,8 +294,28 @@
         "applicability": "not a product-specific determination"
       },
       "product_link_status": "none_verified"
+    },
+    {
+      "id": "mat-chromogenic-substrate",
+      "name": "Synthetic chromogenic substrate",
+      "type": "chemical",
+      "categories": [
+        "FDA_2026_subject_reagent_component"
+      ],
+      "synonyms": [
+        "Chromogenic substrate"
+      ],
+      "cas": null,
+      "species": null,
+      "source": "https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260214.pdf",
+      "product_link_status": "FDA_2026_K260214_subject_reagent_component_confirmed",
+      "regulatory": {
+        "authority": "FDA/DOT",
+        "applicability": "Exact structure, concentration, hazardous status and transport classification require full technical dossier/SDS."
+      }
     }
   ],
   "critical_note": "Classification of a material does not establish its presence in a specific finished product or that importing the product violates law. Do not infer permits, tariffs, exemptions or wildlife protection status from generic names.",
-  "verified_historical_fda_K061805_components": 4
+  "verified_historical_fda_K061805_components": 4,
+  "verified_recent_fda_K260214_reagent_components": 2
 }
