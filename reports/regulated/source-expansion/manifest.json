@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-01T17:37:48.086857+00:00",
+  "as_of": "2026-12-01T17:41:08.338703+00:00",
   "status": "partial_audit_results",
   "sources": [
     {
@@ -214,18 +214,93 @@
       ]
     },
     {
-      "id": "us-2019",
-      "url": "https://www.stago-us.com/sites/stago_us/files/2022-12/2019_USProduct_Catalog_lowres.pdf",
-      "status": "blocked_or_validation_failed",
-      "reason": "AttributeError: 'NoneType' object has no attribute 'tables'",
-      "http_status": null
+      "version": 2019,
+      "source_url": "https://www.stago-us.com/sites/stago_us/files/2022-12/2019_USProduct_Catalog_lowres.pdf",
+      "source_pdf_sha256": "5655efc7656c2c732b5f694508df0a0662d1e5d253d092fbe1dcb5a52a31b0a4",
+      "source_pdf_bytes": 8195528,
+      "pages_scanned": 74,
+      "pages_with_detected_product_refs": 42,
+      "raw_product_reference_candidates": 198,
+      "unique_product_reference_name_pairs": 144,
+      "table_parse_candidate_rows": 198,
+      "fallback_text_candidate_rows": 0,
+      "ambiguous_top_rank_product_name_rows": [
+        {
+          "ref": "00741",
+          "first": "STA®-Microcontainer",
+          "other": "STA®-Microcontainers",
+          "pages": [
+            20,
+            22
+          ]
+        },
+        {
+          "ref": "00741",
+          "first": "STA®-Microcontainer",
+          "other": "STA®-Microtainer",
+          "pages": [
+            20,
+            24
+          ]
+        },
+        {
+          "ref": "26555",
+          "first": "Magnetic Ball extractor",
+          "other": "Ball Extractor",
+          "pages": [
+            23,
+            26
+          ]
+        },
+        {
+          "ref": "00973",
+          "first": "STA®-Cleaner Solution",
+          "other": "STA-Cleaner Solution",
+          "pages": [
+            20,
+            27
+          ]
+        },
+        {
+          "ref": "39356",
+          "first": "Sample Needle",
+          "other": "Equipped Needle",
+          "pages": [
+            24,
+            27
+          ]
+        },
+        {
+          "ref": "00851",
+          "first": "Stachrom® Heparin Cofactor II",
+          "other": "Stachrom® HCII",
+          "pages": [
+            57,
+            64
+          ]
+        }
+      ],
+      "extraction_limitations": "Automatic detection can miss or misread catalog rows; validate against source pages before asserting full product catalogue coverage",
+      "jurisdiction": "US",
+      "status": "candidate_extraction_complete_not_verified_master",
+      "id": "us-2019"
     },
     {
-      "id": "ca-2022",
-      "url": "https://webca.stago.com/sites/stago_ca/files/2022-12/Catalogue-Stago-English-2022.pdf",
-      "status": "blocked_or_validation_failed",
-      "reason": "AttributeError: 'NoneType' object has no attribute 'tables'",
-      "http_status": null
+      "version": 2022,
+      "source_url": "https://webca.stago.com/sites/stago_ca/files/2022-12/Catalogue-Stago-English-2022.pdf",
+      "source_pdf_sha256": "9a103e45b37912340b8ecdb8a9b4d1eb54ff6bb6818ab53dc96f64265eaf0965",
+      "source_pdf_bytes": 5502508,
+      "pages_scanned": 76,
+      "pages_with_detected_product_refs": 41,
+      "raw_product_reference_candidates": 214,
+      "unique_product_reference_name_pairs": 141,
+      "table_parse_candidate_rows": 179,
+      "fallback_text_candidate_rows": 35,
+      "ambiguous_top_rank_product_name_rows": [],
+      "extraction_limitations": "Automatic detection can miss or misread catalog rows; validate against source pages before asserting full product catalogue coverage",
+      "jurisdiction": "CA",
+      "status": "candidate_extraction_complete_not_verified_master",
+      "id": "ca-2022"
     },
     {
       "version": 2025,
@@ -245,11 +320,21 @@
       "id": "ca-2025"
     },
     {
-      "id": "it-2022",
-      "url": "https://webit.stago.com/sites/stago_it/files/2023-01/Catalogue-Stago-EN-2022.pdf",
-      "status": "blocked_or_validation_failed",
-      "reason": "AttributeError: 'NoneType' object has no attribute 'tables'",
-      "http_status": null
+      "version": 2022,
+      "source_url": "https://webit.stago.com/sites/stago_it/files/2023-01/Catalogue-Stago-EN-2022.pdf",
+      "source_pdf_sha256": "074bc6e9fa05a72e2b71c3e402cc933f19a67bde5d655466a9835b4fc1d36fb1",
+      "source_pdf_bytes": 5562626,
+      "pages_scanned": 76,
+      "pages_with_detected_product_refs": 41,
+      "raw_product_reference_candidates": 210,
+      "unique_product_reference_name_pairs": 139,
+      "table_parse_candidate_rows": 175,
+      "fallback_text_candidate_rows": 35,
+      "ambiguous_top_rank_product_name_rows": [],
+      "extraction_limitations": "Automatic detection can miss or misread catalog rows; validate against source pages before asserting full product catalogue coverage",
+      "jurisdiction": "IT",
+      "status": "candidate_extraction_complete_not_verified_master",
+      "id": "it-2022"
     },
     {
       "id": "refusals-2014-2018",
