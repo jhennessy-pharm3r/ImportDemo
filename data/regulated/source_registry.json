@@ -145,7 +145,7 @@
       "source_rows": 393113,
       "matched_rows": 2,
       "evidence_role": "Two original exact-FEI FDA import refusal line records, 2012 and 2026",
-      "limitations": "Four of six official archives scanned; 2014–2018 and 2019–2023 ZIP links returned HTTP 404. No denominator or refusal percentage. Refusal charges preserved as raw IDs only."
+      "limitations": "Four original archive groups verified; legacy 2014–2018 and 2019–2023 requests returned HTTP 404. Alternate public dashboard export timed out without a file. Current charge dictionary resolved all four observed charge IDs; historical text validity and missing refusal periods remain unresolved."
     },
     {
       "id": "fda-reg-list",

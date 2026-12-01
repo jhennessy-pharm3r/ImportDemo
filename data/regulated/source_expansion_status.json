@@ -184,6 +184,18 @@
       "url": "https://www.stago-us.com/sites/stago_us/files/2022-12/2019_USProduct_Catalog_lowres.pdf",
       "status": "all_candidates_audited_manual_conflicts_remain",
       "reason": "Original machine audit: 556 observations (327 pair corroborations, 218 name conflicts, 11 unresolved). Source-page corrections: 8 corrected and 8 omitted observations recovered. Current dated history: 564 observations (343 pair corroborations, 218 name conflicts, 3 unresolved). No current product identity inferred."
+    },
+    {
+      "id": "fda-public-refusal-export",
+      "url": "https://datadashboard.fda.gov/oii/cd/imprefusals.htm",
+      "status": "source_access_blocked",
+      "reason": "Public FDA dashboard returned HTTP 200 and visible Entire Dataset control, but no file downloaded within bounded browser attempt. Legacy 2014–2018 and 2019–2023 ZIPs remain inaccessible. No missing data treated as zero."
+    },
+    {
+      "id": "stago-public-ifu-sds-ref-search",
+      "url": "https://ifu.stago.com/detail/",
+      "status": "initial_control_audit_complete_corrected_search_pending",
+      "reason": "Initial public form pilot verified the visible REF input and custom country button, but did not execute a product query. Corrected public menu interaction is executing separately. No original individual IFU/SDS or formulation verified by the first attempt."
     }
   ],
   "limitations": "Candidate catalogue extractions are separate jurisdiction/date records, not additions to verified product master. Original PDFs and ZIPs not committed. No undocumented permit, tariff or shipment relationship inferred."
