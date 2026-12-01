@@ -11,7 +11,7 @@ jobs:
   live:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 17
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Confirm published official FDA source files and local mapping assets
@@ -22,7 +22,9 @@ jobs:
           for path in ('index.html','dashboard-filters.js','intelligence.js','vendor/leaflet/leaflet.js',
               'data/geo/countries_110m.geojson','data/history/overview.json',
               'data/history/master_manifest.json','data/history/master_companies.json',
-              'data/history/master_products.json','data/tariff_reference.json'):
+              'data/history/master_products.json','data/tariff_reference.json',
+              'registry.js','tariff-enrichment.js','data/tariff_catalog.json',
+              'data/registries/manifest.json','data/registries/ndc_index.json'):
             raw=None
             for attempt in range(7):
               try:
@@ -44,6 +46,13 @@ jobs:
             if path.endswith('tariff_reference.json'):
               m=json.loads(raw)
               assert m['annexI_count']==149
+            if path.endswith('tariff_catalog.json'):
+              m=json.loads(raw)
+              assert m['coverage']['amendedAnnexICodeCount']==149
+            if path.endswith('registries/manifest.json'):
+              m=json.loads(raw)
+              assert m['counts']['ndcProductNameMatched']==30433
+              assert m['counts']['matchedOrangeBookApplications']==5875
           PY
       - uses: actions/setup-node@v4
         with:
@@ -51,7 +60,7 @@ jobs:
       - name: Install Playwright Chromium
         run: |
           npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Test all published global filters, maps and company/product pages
         env:
           TEST_URL: https://jhennessy-pharm3r.github.io/ImportDemo/
@@ -59,6 +68,7 @@ jobs:
           node scripts/test_dashboard_filters.cjs
           node scripts/test_feature_ui.cjs
           node scripts/test_tariff_layout.cjs
+          node scripts/test_registry_tariff.cjs
       - name: Archive desktop, atlas, company, product and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
