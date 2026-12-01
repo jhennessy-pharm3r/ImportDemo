@@ -1,0 +1,66 @@
+{
+  "as_of": "2026-12-01T16:28:14.339543+00:00",
+  "source": "FDA original Registration.zip REG_KEY/FEI_NUMBER source master",
+  "source_url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+  "source_zip_sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+  "fda_registrations_scanned": 45129,
+  "candidate_FEIs": 5,
+  "candidate_current_registry_matches": 0,
+  "records": [
+    {
+      "fei": "3005646812",
+      "source_reported_names": [
+        "Thrombinoscope Bv"
+      ],
+      "original_fda_import_line_rows": 5,
+      "current_fda_registration_rows": [],
+      "current_fda_registration_match_count": 0,
+      "group_ownership_and_current_operation_verified": false
+    },
+    {
+      "fei": "3010833378",
+      "source_reported_names": [
+        "Diagnostica Stago Sas"
+      ],
+      "original_fda_import_line_rows": 1,
+      "current_fda_registration_rows": [],
+      "current_fda_registration_match_count": 0,
+      "group_ownership_and_current_operation_verified": false
+    },
+    {
+      "fei": "3009856291",
+      "source_reported_names": [
+        "Stago Canada"
+      ],
+      "original_fda_import_line_rows": 1,
+      "current_fda_registration_rows": [],
+      "current_fda_registration_match_count": 0,
+      "group_ownership_and_current_operation_verified": false
+    },
+    {
+      "fei": "1000174108",
+      "source_reported_names": [
+        "Diagnostica Stago"
+      ],
+      "original_fda_import_line_rows": 1,
+      "current_fda_registration_rows": [],
+      "current_fda_registration_match_count": 0,
+      "group_ownership_and_current_operation_verified": false
+    },
+    {
+      "fei": "3002519602",
+      "source_reported_names": [
+        "Biocytex Biotechnology"
+      ],
+      "original_fda_import_line_rows": 1,
+      "current_fda_registration_rows": [],
+      "current_fda_registration_match_count": 0,
+      "group_ownership_and_current_operation_verified": false
+    }
+  ],
+  "limitations": [
+    "A current FDA REG_KEY listing is not proof of historic validity, physical site ownership, or imports.",
+    "No exact current registration match means unobserved in this snapshot, not an invalid historical FDA manufacturer FEI.",
+    "Candidate links remain name-review only until separately corroborated as group facilities."
+  ]
+}
