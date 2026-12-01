@@ -1,0 +1,29 @@
+{
+  "source": "https://datadashboard.fda.gov/oii/cd/imprefusals.htm",
+  "as_of": "2026-12-01T18:13:11.730Z",
+  "status": "public_export_not_verified",
+  "source_coverage_claim": "FDA publishes refusals from 2016-10-01 onward on the dashboard; this attempt does not establish coverage before that date",
+  "steps": [
+    {
+      "step": "public_dashboard_navigation",
+      "http_status": 200,
+      "url": "https://datadashboard.fda.gov/oii/cd/imprefusals.htm"
+    },
+    {
+      "step": "public_download_control",
+      "control": {
+        "tag": "A",
+        "href": "#"
+      }
+    },
+    {
+      "step": "public_entire_dataset_control",
+      "control": {
+        "tag": "A",
+        "href": "#"
+      }
+    }
+  ],
+  "download": null,
+  "error": "TimeoutError: page.waitForEvent: Timeout 180000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================"
+}
