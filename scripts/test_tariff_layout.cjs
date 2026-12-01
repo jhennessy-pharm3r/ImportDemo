@@ -17,7 +17,8 @@ async function main(){
  for(const view of views){
   await page.setViewportSize(view);
   const response=await page.goto(base+"#/tariff",{waitUntil:"domcontentloaded",timeout:60000});
-  assert.equal(response.status(),200);
+  if(response)assert.equal(response.status(),200);
+  else assert.equal(new URL(page.url()).hash,"#/tariff","Hash-only navigation must preserve the tariff route");
   await page.locator("#tariff-hts").waitFor({state:"visible",timeout:60000});
   await page.locator("#tariff-reference-heading").waitFor({state:"visible",timeout:60000});
   const measured=await page.evaluate(()=>{
