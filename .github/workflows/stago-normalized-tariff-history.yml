@@ -1,0 +1,51 @@
+name: Normalize verified historical tariff PDF duty columns
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/stago-normalized-tariff-history.yml']
+permissions:
+  contents: write
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf==1.26.6
+      - name: Extract official dated rate columns and benchmark all current statistical codes
+        run: python -u scripts/normalize_stago_hts_history.py
+        continue-on-error: true
+      - name: Reopen affected current US catalogue order-reference blocks
+        run: python -u scripts/audit_stago_us_catalogue_orders.py
+        continue-on-error: true
+      - name: Retain measured evidence reports
+        run: |
+          git config user.name 'Pharm3r evidence audit'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/regulated/hts-normalized-history-audit.json
+          if test -f reports/regulated/us-catalogue-order-block-audit.json; then git add reports/regulated/us-catalogue-order-block-audit.json; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: benchmark historical HTS printed duty columns and audit current US catalogue order blocks'
+          for attempt in $(seq 1 8); do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: normalized-tariff-history-and-catalogue-order-audit
+          path: |
+            reports/regulated/hts-normalized-history-audit.json
+            reports/regulated/us-catalogue-order-block-audit.json
+          if-no-files-found: error
+      - name: Require full requested source table extraction and benchmark
+        run: python -c 'import json; d=json.load(open("reports/regulated/hts-normalized-history-audit.json")); assert d["benchmark"]["status"]=="PASS"; assert d["complete_extracted_chapter_documents"]==d["requested_chapter_documents"]'
