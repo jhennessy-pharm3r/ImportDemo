@@ -1,0 +1,84 @@
+{
+  "as_of": "2026-12-01",
+  "source_portal": "https://www.accessdata.fda.gov/scripts/importrefusals/index.cfm",
+  "source_period_min": "2002-01",
+  "source_period_max": "2026-09",
+  "verified_source_archive_groups": [
+    "2002-2006",
+    "2007-2010",
+    "2011-2013",
+    "2024-present"
+  ],
+  "blocked_archive_groups": [
+    {
+      "period": "2014-2018",
+      "url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2014-2018.zip",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "period": "2019-2023",
+      "url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2019-2023.zip",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    }
+  ],
+  "source_rows_scanned_verified_groups": 393113,
+  "direct_known_FEI_refusal_line_rows": 2,
+  "name_only_review_rows": 0,
+  "records": [
+    {
+      "source_id": "FDA_IRR_2011-2013_97577",
+      "date": "2012-07-13",
+      "manufacturer_fei": "3003565434",
+      "establishment_name": "Diagnostica Stago - Taverny Site",
+      "manufacturer_country": "FR",
+      "product_code": "81GGN",
+      "product_description": "PLASMA, COAGULATION CONTROL",
+      "refusal_charge_ids": "2020",
+      "source_district": "NYK-DO",
+      "entry_number": "234-0133096-6",
+      "document_id": "1",
+      "line_number": "1",
+      "line_suffix": null,
+      "source_zip_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2011-2013.zip",
+      "source_zip_sha256": "5fa927c5e8702772b4584495c75685081f58175697f705e49e90539a01f05638",
+      "source_member": "REFUSAL_ENTRY_2011_2013.csv",
+      "source_csv_row": 97577,
+      "match_type": "confirmed_manufacturer_fei",
+      "source_role": "FDA declared manufacturer",
+      "legal_trade_notes": "FDA refusal is a final admission decision for a product line, not a finding about unrelated products. Manufacturer role does not prove importer-of-record.",
+      "analyst_review_status": "not_independently_manual_reviewed",
+      "unrelated_product_claims": false
+    },
+    {
+      "source_id": "FDA_IRR_2024-present_50319",
+      "date": "2026-04-21",
+      "manufacturer_fei": "3009022753",
+      "establishment_name": "Tcoag Ireland Limited",
+      "manufacturer_country": "IE",
+      "product_code": "81GFO",
+      "product_description": "ACTIVATED PARTIAL THROMBOPLASTIN",
+      "refusal_charge_ids": "118, 508, 3280",
+      "source_district": "DNEI",
+      "entry_number": "234-0421953-9",
+      "document_id": "90002",
+      "line_number": "1",
+      "line_suffix": null,
+      "source_zip_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2024-present.zip",
+      "source_zip_sha256": "3600b9473c27352272a1abb58593331681cda5f3bf6260fdd5438212e33b164a",
+      "source_member": "REFUSAL_ENTRY_2024-Oct2026.csv",
+      "source_csv_row": 50319,
+      "match_type": "confirmed_manufacturer_fei",
+      "source_role": "FDA declared manufacturer",
+      "legal_trade_notes": "FDA refusal is a final admission decision for a product line, not a finding about unrelated products. Manufacturer role does not prove importer-of-record.",
+      "analyst_review_status": "not_independently_manual_reviewed",
+      "unrelated_product_claims": false
+    }
+  ],
+  "limitations": [
+    "The 2014-2018 and 2019-2023 FDA source files returned 404 and cannot be counted as no refusals.",
+    "No denominator of same-period total entries is established; do not report an import refusal rate.",
+    "Refusal charge IDs are preserved verbatim; no inferred statute or exact violation category until official charge crosswalk is ingested.",
+    "FDA product code is not HTSUS and FDA declared manufacturer is not importer-of-record.",
+    "Refusal may concern a specific lot/label or documentary deficiency and should not be generalized to every marketed product."
+  ]
+}
