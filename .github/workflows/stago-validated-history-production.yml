@@ -1,0 +1,119 @@
+name: Publish validated Stago historical checkpoints
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Stago complete historical FDA shipment extraction"]
+    branches: [feature/importdemo-production-readiness]
+    types: [completed]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: stago-validated-history-production
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'feature/importdemo-production-readiness')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Copy only regular, validated source checkpoint JSONs from the trusted source branch
+        run: |
+          set -euo pipefail
+          git fetch origin main feature/importdemo-production-readiness
+          SOURCE_SHA=$(git rev-parse origin/feature/importdemo-production-readiness)
+          export SOURCE_SHA
+          echo "Pinned checkpoint source commit: $SOURCE_SHA"
+          python - <<'PY'
+          import json,os,pathlib,re,subprocess,sys
+          sys.path.insert(0,"scripts")
+          from publish_stago_history import validate_checkpoint
+          root=pathlib.Path("data/stago/history_checkpoints")
+          assert not subprocess.check_output(["git","ls-files",str(root)]).strip(), "Raw checkpoint files must not be tracked in main"
+          root.mkdir(parents=True,exist_ok=True)
+          ref=os.environ["SOURCE_SHA"]
+          tree=subprocess.check_output(["git","ls-tree","-r",ref,"--",str(root)],text=True)
+          records=[line for line in tree.splitlines() if line]
+          assert 0<len(records)<=256
+          known={str(x["fei"]) for x in json.load(open("data/stago/facility_registry.json"))["facilities"] if x.get("fei")}
+          for line in records:
+              meta,path=line.split("\t",1)
+              mode,kind,sha=meta.split()
+              assert mode=="100644" and kind=="blob" and re.fullmatch(r"data/stago/history_checkpoints/\d{4}-(?:0[1-9]|1[0-2])\.json",path),path
+              size=int(subprocess.check_output(["git","cat-file","-s",sha]))
+              assert 0<size<=16*1024*1024
+              raw=subprocess.check_output(["git","cat-file","blob",sha])
+              d=validate_checkpoint(json.loads(raw))
+              assert d["month"]==pathlib.Path(path).stem
+              assert all(str(row["reported_manufacturer_fei"]) in known for row in d["confirmed"]), "Unknown FEI promoted to direct evidence"
+              (root/pathlib.Path(path).name).write_bytes(raw)
+          prior=json.load(open("data/stago/archive_availability.json"))["periods"]
+          incoming=json.loads(subprocess.check_output(["git","show",ref+":data/stago/archive_availability.json"]))["periods"]
+          periods=sorted(set(prior)|set(incoming))
+          assert 130<=len(periods)<=256
+          assert all(re.fullmatch(r"\d{4}-(?:0[1-9]|1[0-2])",p) for p in periods)
+          pathlib.Path(os.environ["RUNNER_TEMP"],"stago-periods.json").write_text(json.dumps(periods))
+          print("Validated source checkpoints:",len(records),"required periods:",len(periods))
+          PY
+      - name: Reconcile, verify, stage and commit only the compact public data
+        id: publish
+        run: |
+          set -euo pipefail
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in $(seq 1 8); do
+            git fetch origin main
+            git reset --hard origin/main
+            if python - <<'PY'
+          import json,pathlib,os
+          d=json.load(open("data/stago/historical/coverage.json"))
+          cp={p.stem for p in pathlib.Path("data/stago/history_checkpoints").glob("*.json")}
+          periods=set(json.load(open(pathlib.Path(os.environ["RUNNER_TEMP"],"stago-periods.json"))))
+          raise SystemExit(0 if cp<=set(d.get("whole_zip_sha256_months",[])) and periods<=set(d["required_periods"]) else 1)
+          PY
+            then
+              echo "No newly verified periods or full ZIP hashes; no change to production"
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            python -u scripts/publish_stago_history.py --periods-json "$(cat "$RUNNER_TEMP/stago-periods.json")"
+            python scripts/test_stago_history.py
+            python scripts/verify_regulated_materials.py
+            node scripts/test_regulated_relationships.cjs
+            node --check regulated-materials.js
+            python scripts/stage_site.py --output "$RUNNER_TEMP/stago-site-$attempt"
+            git add data/stago/historical/coverage.json data/stago/archive_availability.json data/regulated/stago_import_lines.json data/regulated/stago_import_audit.json data/regulated/stago_fda_code_crosswalk.json data/regulated/stago_historical_fei_review.json data/regulated/source_registry.json
+            if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+            git commit -m 'data: publish newly validated FDA historical archive observations'
+            if git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
+      - name: Dispatch the existing protected Pages deployment
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+          echo "Dispatched production deployment for validated compact data commit ${{ steps.publish.outputs.commit }}"
+      - name: Record measured reconciled coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stago-production-reconciliation
+          path: |
+            data/stago/historical/coverage.json
+            data/regulated/stago_import_audit.json
+            data/regulated/stago_historical_fei_review.json
+          if-no-files-found: error
