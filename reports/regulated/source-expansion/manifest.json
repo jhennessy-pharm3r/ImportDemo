@@ -1,0 +1,282 @@
+{
+  "as_of": "2026-12-01T17:35:45.514216+00:00",
+  "status": "partial_audit_results",
+  "sources": [
+    {
+      "id": "drap",
+      "url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
+      "final_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
+      "http_status": 200,
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "source_bytes": 3331352,
+      "pages": 227,
+      "text_pages": 227,
+      "status": "downloaded_hashed_text_audited",
+      "row_checks": [
+        {
+          "id": "drap-20250630-00539",
+          "reference_number": "00539",
+          "page": 5,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00745",
+          "reference_number": "00745",
+          "page": 6,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00743",
+          "reference_number": "00743",
+          "page": 6,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00655",
+          "reference_number": "00655",
+          "page": 7,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00654",
+          "reference_number": "00654",
+          "page": 7,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00728",
+          "reference_number": "00728",
+          "page": 7,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00734",
+          "reference_number": "00734",
+          "page": 7,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00759",
+          "reference_number": "00759",
+          "page": 7,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00315",
+          "reference_number": "00315",
+          "page": 7,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00649",
+          "reference_number": "00649",
+          "page": 8,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00339",
+          "reference_number": "00339",
+          "page": 8,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00333",
+          "reference_number": "00333",
+          "page": 8,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00334",
+          "reference_number": "00334",
+          "page": 8,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00747",
+          "reference_number": "00747",
+          "page": 9,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00746",
+          "reference_number": "00746",
+          "page": 9,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00611",
+          "reference_number": "00611",
+          "page": 9,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00600",
+          "reference_number": "00600",
+          "page": 10,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00744",
+          "reference_number": "00744",
+          "page": 10,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00738",
+          "reference_number": "00738",
+          "page": 10,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00527",
+          "reference_number": "00527",
+          "page": 11,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00721",
+          "reference_number": "00721",
+          "page": 12,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        },
+        {
+          "id": "drap-20250630-00520",
+          "reference_number": "00520",
+          "page": 12,
+          "ref_present_near_page": true,
+          "declared_address_present_near_page": true
+        }
+      ],
+      "rows_passing_bounded_text_check": 22,
+      "limitations": "Nearby text markers corroborate source identity, not independent semantic re-review of each relationship."
+    },
+    {
+      "id": "dea",
+      "url": "https://www.deadiversion.usdoj.gov/schedules/exempt/exempt_chemlist.pdf",
+      "final_url": "https://www.deadiversion.usdoj.gov/schedules/exempt/exempt_chemlist.pdf",
+      "http_status": 200,
+      "source_sha256": "16ba94846d8cf634bd129e007c93fc1d032f78008ed43c5075b2f214acfa26b8",
+      "source_bytes": 4474945,
+      "pages": 253,
+      "text_pages": 253,
+      "status": "downloaded_hashed_text_audited",
+      "manufacturer_name_screen": {
+        "stago": [],
+        "tcoag": [],
+        "biocytex": [],
+        "diagnostica stago": []
+      },
+      "limitations": "Name-screen only; scanned text, other legal names, formulations and exemptions after list cutoff may be missed. No product-specific exemption determination."
+    },
+    {
+      "id": "pool-norm",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf14/K142132.pdf",
+      "final_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf14/K142132.pdf",
+      "http_status": 200,
+      "source_sha256": "0a37d5d83f0970835e0b89ff0ab134c23967c335844d014514ecc37d3be42eea",
+      "source_bytes": 156624,
+      "pages": 7,
+      "text_pages": 7,
+      "status": "downloaded_hashed_text_audited",
+      "pool_norm_name_pages": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "human_plasma_context_pages": [
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "us-2019",
+      "url": "https://www.stago-us.com/sites/stago_us/files/2022-12/2019_USProduct_Catalog_lowres.pdf",
+      "status": "blocked_or_validation_failed",
+      "reason": "IndexError: list index out of range",
+      "http_status": null
+    },
+    {
+      "id": "ca-2022",
+      "url": "https://webca.stago.com/sites/stago_ca/files/2022-12/Catalogue-Stago-English-2022.pdf",
+      "status": "blocked_or_validation_failed",
+      "reason": "IndexError: list index out of range",
+      "http_status": null
+    },
+    {
+      "id": "ca-2025",
+      "url": "https://webca.stago.com/sites/stago_ca/files/2025-04/SCL%20Product%20Catalog_0.pdf",
+      "status": "blocked_or_validation_failed",
+      "reason": "IndexError: list index out of range",
+      "http_status": null
+    },
+    {
+      "id": "it-2022",
+      "url": "https://webit.stago.com/sites/stago_it/files/2023-01/Catalogue-Stago-EN-2022.pdf",
+      "status": "blocked_or_validation_failed",
+      "reason": "IndexError: list index out of range",
+      "http_status": null
+    },
+    {
+      "id": "refusals-2014-2018",
+      "url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2014-2018.zip",
+      "status": "blocked_or_validation_failed",
+      "reason": "HTTPError: HTTP Error 404: Not Found",
+      "http_status": 404
+    },
+    {
+      "id": "refusals-2019-2023",
+      "url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2019-2023.zip",
+      "status": "blocked_or_validation_failed",
+      "reason": "HTTPError: HTTP Error 404: Not Found",
+      "http_status": 404
+    },
+    {
+      "id": "ifu-sds-portal",
+      "url": "https://ifu.stago.com/detail/",
+      "final_url": "https://ifu.stago.com/detail/",
+      "http_status": 200,
+      "source_sha256": "f53cc2f10ed736d07cc2272c1063a0cdb8bef7fa0aa4f818ed598ce89bb090af",
+      "status": "public_landing_page_audited",
+      "public_forms": [
+        {
+          "action": "https://mypersonal.stago.com/",
+          "method": "post"
+        }
+      ],
+      "public_pdf_links": [
+        "fileadmin/user_upload/10-Stago_Corporate/pdf/Flyer_reactif.pdf",
+        "fileadmin/user_upload/10-Stago_Corporate/IFU___SDS/Glossary-of-Symbols.pdf",
+        "fileadmin/user_upload/10-Stago_Corporate/IFU___SDS/LIST1_FDS_MSDS_EUROPE_EN_20251216.pdf",
+        "fileadmin/user_upload/10-Stago_Corporate/IFU___SDS/LIST1_FDS_MSDS_EUROPE_EN_20230427.pdf"
+      ],
+      "individual_IFU_SDS_verified": 0,
+      "limitations": "Public landing page only. No inferred hidden endpoints, access bypass or product-level document match."
+    }
+  ],
+  "limitations": "Candidate catalogue extractions are separate jurisdiction/date records, not additions to verified product master. Original PDFs and ZIPs not committed. No undocumented permit, tariff or shipment relationship inferred."
+}
