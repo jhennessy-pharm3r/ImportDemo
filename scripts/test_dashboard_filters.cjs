@@ -103,6 +103,42 @@ async function main(){
    await awaitTotal(sep.selectedRows);
    await page.locator("#periodFilter").selectOption("all");
    await awaitTotal(d.archivePeriods.reduce((n,x)=>n+x.selectedRows,0));
+   // Directories must contain all source-observed companies/product codes,
+   // including entities that appear in earlier months but never in October.
+   if(fs.existsSync("data/history/master_manifest.json")){
+     const master=JSON.parse(fs.readFileSync("data/history/master_manifest.json","utf8"));
+     const allCompanies=JSON.parse(fs.readFileSync("data/history/master_companies.json","utf8"));
+     const allProducts=JSON.parse(fs.readFileSync("data/history/master_products.json","utf8"));
+     assert.equal(master.companyIdentities,19029);
+     assert.equal(master.fdaProductCodes,13957);
+     const historicCompany=allCompanies.find(x=>x.periodCounts?.["2026-08"]>0&&!x.periodCounts?.["2026-10"]&&x.fei);
+     const historicProduct=allProducts.find(x=>x.periodCounts?.["2026-08"]>0&&!x.periodCounts?.["2026-10"]);
+     assert.ok(historicCompany&&historicProduct,"Need genuine source-only historical FEI/product cases");
+     await page.locator("#nav-companies").click();
+     await page.waitForFunction(()=>document.querySelector("#int-companies .int-searchbox input"),null,{timeout:60000});
+     await page.waitForFunction(()=>document.querySelector("#int-companies .int-stat strong")?.textContent?.trim()==="19,029",null,{timeout:60000});
+     await page.locator("#int-query-companies").fill(historicCompany.fei);
+     await page.waitForFunction(fei=>document.querySelector("#int-companies tr[data-int-company]")?.getAttribute("data-int-company")==="FEI:"+fei,historicCompany.fei,{timeout:60000});
+     await page.locator("#int-companies tr[data-int-company]").first().click();
+     await page.waitForFunction(()=>document.querySelector("#int-companies .int-panel h3")?.textContent?.includes("FDA product-code portfolio"),null,{timeout:60000});
+     assert.match(await page.locator("#int-companies").innerText(),new RegExp(historicCompany.periodCounts["2026-08"].toLocaleString("en-US")));
+     await page.locator("#nav-products").click();
+     await page.waitForFunction(()=>document.querySelector("#int-products .int-stat strong")?.textContent?.trim()==="13,957",null,{timeout:60000});
+     await page.locator("#int-query-products").fill(historicProduct.code);
+     await page.waitForFunction(code=>document.querySelector("#int-products tr[data-int-product]")?.getAttribute("data-int-product")==code,historicProduct.code,{timeout:60000});
+     await page.locator("#int-products tr[data-int-product]").first().click();
+     await page.waitForFunction(()=>document.querySelector("#int-products .int-panel h3")?.textContent?.includes("Companies reporting this FDA classification"),null,{timeout:60000});
+     assert.match(await page.locator("#int-products").innerText(),new RegExp(historicProduct.periodCounts["2026-08"].toLocaleString("en-US")));
+     // Switching to October must exclude historical-only profiles and refresh
+     // the currently visible product page without leaving stale counts.
+     await page.locator("#periodFilter").selectOption("2026-10");
+     await awaitTotal(89155);
+     await page.waitForFunction(()=>document.querySelector("#int-products .int-stat strong")?.textContent?.trim()==="0",null,{timeout:60000});
+     await page.locator("#periodFilter").selectOption("all");
+     await awaitTotal(master.selectedFdaProductLineRows);
+     await page.locator("#nav-overview").click();
+     console.log("MASTER DIRECTORY QA PASS: 19,029 companies / 13,957 FDA codes, historic-only FEI and code profiles, live zero-filter semantics");
+   }
    console.log("HISTORY QA PASS: August, September and combined exact archive intersections");
  }else console.log("HISTORY QA SKIPPED: archives have not been published; October full-source crossfilter passed");
  await page.locator("#nav-overview").click();
