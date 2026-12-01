@@ -1,0 +1,78 @@
+{
+  "current_public_api": {
+    "status": "blocked_or_validation_failed",
+    "sources": [],
+    "release_metadata": {
+      "name": "2026HTSRev23",
+      "description": "2026 HTS Revision 23",
+      "title": "Revision 23 (2026)"
+    },
+    "release_metadata_sha256": "a7995ca8b689bcfd041246385994f033bb24d6a7ea73ee06ef208d0bc1a1a681",
+    "error": "ValueError: No 10-digit records in 3822",
+    "http_status": null
+  },
+  "as_of": "2026-12-01T17:40:35.742360+00:00",
+  "status": "reference_snapshots_only",
+  "headings": [
+    "3822",
+    "9018",
+    "9027"
+  ],
+  "versions": [
+    {
+      "release": "2025 revision 32",
+      "publication_date": "2025-12-05",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2025_revision_32_json.json",
+      "official_release_page": "https://www.usitc.gov/2025_hts_revision_32",
+      "status": "blocked_or_validation_failed",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "records": []
+    },
+    {
+      "release": "2026 revision 3",
+      "publication_date": "2026-02-11",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_revision_3_json.json",
+      "official_release_page": "https://www.usitc.gov/2026_hts_revision_3",
+      "status": "blocked_or_validation_failed",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "records": []
+    },
+    {
+      "release": "2026 revision 4",
+      "publication_date": "2026-02-25",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_revision_4_json.json",
+      "official_release_page": "https://www.usitc.gov/2026_hts_revision_4",
+      "status": "blocked_or_validation_failed",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "records": []
+    },
+    {
+      "release": "2026 revision 20",
+      "publication_date": "2026-09-28",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_revision_20_json.json",
+      "official_release_page": "https://www.usitc.gov/2026_hts_revision_20",
+      "status": "blocked_or_validation_failed",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "records": []
+    },
+    {
+      "release": "2026 revision 23",
+      "publication_date": "2026-11-10",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_revision_23_json.json",
+      "official_release_page": "https://www.usitc.gov/2026_hts_revision_23",
+      "status": "blocked_or_validation_failed",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "records": []
+    }
+  ],
+  "limitations": [
+    "Selected publication snapshots, not exhaustive effective-date legal tariff history.",
+    "Column 1 and 2 text does not establish Chapter 99 duties, special origin eligibility or payable duty.",
+    "No Stago SKU, FDA product code, shipment or ACE PGA flag is assigned an HTSUS code."
+  ]
+}
