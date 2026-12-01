@@ -68,6 +68,7 @@ def main():
             seed[n]={"fei":str(info.get("fei_number") or x.get("fei") or ""),
                      "name":info.get("name"),"country":info.get("iso_country_code")}
     if not seed:raise ValueError("No FDA Stago registration numbers available")
+    known_feis={v["fei"] for v in seed.values() if v.get("fei")}
     OUT.mkdir(parents=True,exist_ok=True)
     archives={}
     matches={};reg_keys=set();registration_by_key={};fda_rows={}
@@ -85,18 +86,25 @@ def main():
                     if any(token in str(get(row,"Name")).upper() for token in ("STAGO","TCOAG","DSRV","HEMOSONICS","BIOCYTEX")) and len(related_name_rows)<60:
                         related_name_rows.append({str(k):str(v)[:200] for k,v in row.items()})
                     number=get(row,"Registration Number","RegistrationNumber")
-                    key=get(row,"Registration Key","RegistrationKey")
+                    key=get(row,"Registration Key","RegistrationKey","REG_KEY")
+                    source_fei=get(row,"FEI_NUMBER","FEINumber")
                     if key:
                         registration_by_key[key]={"registration_key":key,"registration_number":number,
                             "establishment_name":get(row,"Name"),"establishment_country":get(row,"ISO Country Code","ISOCountryCode"),
                             "establishment_address":get(row,"Address Line 1","AddressLine1"),
-                            "establishment_city":get(row,"City")}
-                    if number in seed and key:
+                            "establishment_city":get(row,"City"),"source_fei_number":source_fei}
+                    if key and source_fei and source_fei in known_feis:
                         reg_keys.add(key)
-                        registration_by_key[key]["fei"]=seed[number]["fei"]
+                        registration_by_key[key]["fei"]=source_fei
+                        registration_by_key[key]["identity_evidence"]="direct_FDA_FEI_NUMBER"
+                        found.append(registration_by_key[key])
+                    elif key and number in seed and source_fei==seed[number]["fei"]:
+                        reg_keys.add(key)
+                        registration_by_key[key]["fei"]=source_fei
+                        registration_by_key[key]["identity_evidence"]="FDA_registration_number_and_FEI_match"
                         found.append(registration_by_key[key])
                 elif kind=="non_registered_importers":
-                    key=get(row,"Establishment Registration Key","EstablishmentRegistrationKey")
+                    key=get(row,"Establishment Registration Key","EstablishmentRegistrationKey","EST_REG_KEY","ESTABLISHMENT_REG_KEY")
                     if key in reg_keys:
                         found.append({"source_relationship_type":"non_registered_importer_identified_by_manufacturer",
                             "manufacturer_registration_key":key,
@@ -107,20 +115,20 @@ def main():
                             "importer_state":get(row,"State"),"source_file":file_name,"fda_record_id":get(row,"Importer Address ID","ImporterAddressID"),
                             "file_id":get(row,"File ID","FileID")})
                 elif kind=="registered_importers_identified_by_manufacturers":
-                    key=get(row,"Establishment Registration Key","EstablishmentRegistrationKey")
+                    key=get(row,"Establishment Registration Key","EstablishmentRegistrationKey","EST_REG_KEY","ESTABLISHMENT_REG_KEY")
                     if key in reg_keys:
                         found.append({"source_relationship_type":"registered_importer_identified_by_manufacturer",
                           "manufacturer_registration_key":key,
                           "manufacturer_fei":registration_by_key[key]["fei"],
-                          "importer_registration_key":get(row,"Importer Registration Key","ImporterRegistrationKey"),
+                          "importer_registration_key":get(row,"Importer Registration Key","ImporterRegistrationKey","IMPORTER_REG_KEY","IMP_REG_KEY"),
                           "file_id":get(row,"File ID","FileID"),"source_file":file_name})
                 elif kind=="manufacturers_identified_by_importers":
-                    manufacturer_key=get(row,"Manufacturer Registration Key","ManufacturerRegistrationKey")
+                    manufacturer_key=get(row,"Manufacturer Registration Key","ManufacturerRegistrationKey","MANU_REG_KEY","MANUFACTURER_REG_KEY","MFR_REG_KEY")
                     if manufacturer_key in reg_keys:
                         found.append({"source_relationship_type":"manufacturer_identified_by_importer",
                           "manufacturer_registration_key":manufacturer_key,
                           "manufacturer_fei":registration_by_key[manufacturer_key]["fei"],
-                          "importer_registration_key":get(row,"Registration Key","RegistrationKey"),
+                          "importer_registration_key":get(row,"Registration Key","RegistrationKey","REG_KEY"),
                           "file_id":get(row,"File ID","FileID"),"source_file":file_name})
             archives[kind]={"source_url":url,"sha256":sha,"bytes":nbytes,
                 "rows_processed":count,"matching_rows":len(found),"column_names":sample_header,
@@ -132,6 +140,7 @@ def main():
         diagnostic={"status":"unresolved_registration_key_mapping",
           "seed_registration_numbers":list(seed),
           "registration_source_audit":archives.get("registration"),
+          "fda_registration_column_fei_support":True,
           "safe_next_step":"Inspect actual FDA Registration.zip header and candidate rows; do not invent manufacturer-to-importer relationships."}
         (OUT/"discovery_diagnostic.json").write_text(json.dumps(diagnostic,indent=2)+"\n",encoding="utf-8")
         raise RuntimeError("FDA Stago registration key mapping unresolved; see discovery_diagnostic.json")
