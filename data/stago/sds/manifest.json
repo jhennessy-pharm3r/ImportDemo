@@ -1,0 +1,47 @@
+{
+  "generated_utc": "2026-12-01T16:10:27.009453+00:00",
+  "source_list_count": 2,
+  "verified_list_count": 2,
+  "source_lists": [
+    {
+      "source": {
+        "id": "stago_2025",
+        "company": "Stago",
+        "date": "2025-12-16",
+        "url": "https://ifu.stago.com/fileadmin/user_upload/10-Stago_Corporate/IFU___SDS/LIST1_FDS_MSDS_EUROPE_EN_20251216.pdf"
+      },
+      "pdf_sha256": "897b18c9770c28064f4f87dcfbcce4d1348d9d0037c210c864707f9e085dd1bc",
+      "pdf_bytes": 137324,
+      "pdf_pages": 2,
+      "candidate_source_lines": 57,
+      "index_rows": 63,
+      "limitation": "Product catalogue refs and hazard-list status only; ingredient and legal status require original SDS PDF",
+      "status": "source_pdf_verified"
+    },
+    {
+      "source": {
+        "id": "biocytex_2023",
+        "company": "BioCytex",
+        "date": "2023-04-27",
+        "url": "https://ifu.stago.com/fileadmin/user_upload/10-Stago_Corporate/IFU___SDS/LIST1_FDS_MSDS_EUROPE_EN_20230427.pdf"
+      },
+      "pdf_sha256": "804c0cd6285b6bb27492f7d58650d22363d436c0bfa2788ab70f0122e17823d5",
+      "pdf_bytes": 1126984,
+      "pdf_pages": 2,
+      "candidate_source_lines": 50,
+      "index_rows": 55,
+      "limitation": "Product catalogue refs and hazard-list status only; ingredient and legal status require original SDS PDF",
+      "status": "source_pdf_verified"
+    }
+  ],
+  "total_index_rows": 118,
+  "unique_catalogue_references": 73,
+  "actual_SDS_documents_downloaded": 0,
+  "verified_ingredient_relationships_from_SDS": 0,
+  "evidence_limitations": [
+    "Source is a manufacturer SDS-required kit list, not the individual SDSs.",
+    "No Stago product is asserted to contain barbital, sodium azide, snake venom or animal products solely from this list.",
+    "Not every SDS-required kit is necessarily actively imported to the US.",
+    "The Stago and BioCytex directories can overlap and are different revisions."
+  ]
+}
