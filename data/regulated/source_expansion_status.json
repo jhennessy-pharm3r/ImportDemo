@@ -183,7 +183,7 @@
       "id": "catalogue-source-page-audit",
       "url": "https://www.stago-us.com/sites/stago_us/files/2022-12/2019_USProduct_Catalog_lowres.pdf",
       "status": "all_candidates_audited_manual_conflicts_remain",
-      "reason": "556 edition observations audited: 327 source-pair corroborations, 218 name conflict review, 11 unresolved. No current product identity inferred."
+      "reason": "Original machine audit: 556 observations (327 pair corroborations, 218 name conflicts, 11 unresolved). Source-page corrections: 8 corrected and 8 omitted observations recovered. Current dated history: 564 observations (343 pair corroborations, 218 name conflicts, 3 unresolved). No current product identity inferred."
     }
   ],
   "limitations": "Candidate catalogue extractions are separate jurisdiction/date records, not additions to verified product master. Original PDFs and ZIPs not committed. No undocumented permit, tariff or shipment relationship inferred."
