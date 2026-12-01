@@ -1,0 +1,48 @@
+name: Retry July 2021 original FDA archive CRC validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/importdemo-production-readiness]
+    paths: ['.github/workflows/stago-crc-retry-2021-07.yml']
+permissions:
+  contents: write
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Retry independent full downloads and preserve source integrity
+        run: python -u scripts/retry_stago_crc_2021_07.py
+        continue-on-error: true
+      - name: Commit measured retry result and only a fully validated checkpoint
+        run: |
+          git config user.name 'Pharm3r evidence audit'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          test -f reports/regulated/fda-archive-crc-retry-2021-07.json
+          git add reports/regulated/fda-archive-crc-retry-2021-07.json
+          if test -f data/stago/history_checkpoints/2021-07.json; then
+            python scripts/publish_stago_history.py --validate data/stago/history_checkpoints/2021-07.json
+            git add data/stago/history_checkpoints/2021-07.json
+          fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: measured July 2021 original FDA CRC retry'
+          for attempt in $(seq 1 8); do
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME" || { git rebase --abort; exit 1; }
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fda-original-crc-retry-2021-07
+          path: |
+            reports/regulated/fda-archive-crc-retry-2021-07.json
+            data/stago/history_checkpoints/2021-07.json
+          if-no-files-found: error
+      - name: Require successful original source verification
+        run: python -c 'import json; assert json.load(open("reports/regulated/fda-archive-crc-retry-2021-07.json"))["status"]=="verified_original_archive_after_retry"'
