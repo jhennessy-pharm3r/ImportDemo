@@ -9,6 +9,9 @@ on:
       - tariff.js
       - tariff-enrichment.js
       - registry.js
+      - regulated-materials.html
+      - regulated-materials.css
+      - regulated-materials.js
       - registry.css
       - tariff-layout.css
       - dashboard-filters.js
@@ -36,6 +39,8 @@ jobs:
           python scripts/verify_demo.py
           python scripts/verify_intelligence.py
           python scripts/verify_history.py
+          python scripts/verify_regulated_materials.py
+          node --check regulated-materials.js
           python -m py_compile scripts/build_history_master.py scripts/build_geo_data.py scripts/combine_fda_history.py
           node --check intelligence.js
           node --check dashboard-filters.js
