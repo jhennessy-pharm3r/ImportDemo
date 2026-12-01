@@ -1,0 +1,56 @@
+name: Verify regulated materials demo source evidence and interactive pages
+on:
+  push:
+    branches: [feature/stago-all-products-fei-scope]
+    paths:
+      - regulated-materials.html
+      - regulated-materials.css
+      - regulated-materials.js
+      - scripts/verify_regulated_materials.py
+      - scripts/verify_regulated_browser.mjs
+      - data/regulated/**
+      - data/stago/catalogues/**
+      - .github/workflows/regulated-materials-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-and-browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify normalized source counts, IDs, evidence boundaries and original FDA ZIP audits
+        run: python -u scripts/verify_regulated_materials.py
+      - name: Validate client app Javascript syntax
+        run: |
+          node --check regulated-materials.js
+          node --check scripts/verify_regulated_browser.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated Playwright browser test dependency
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start static GitHub Pages-compatible source server
+        run: |
+          python -m http.server 8000 --bind 127.0.0.1 > /tmp/importdemo-regulated-server.log 2>&1 &
+          for n in $(seq 1 25); do
+            if curl -fsS http://127.0.0.1:8000/regulated-materials.html > /dev/null; then
+              echo 'Static source server verified'; break
+            fi
+            sleep 1
+          done
+      - name: Execute desktop and mobile browser interactions, screenshots and navigation validation
+        run: node scripts/verify_regulated_browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regulated-materials-browser-qa-screenshots
+          path: qa-regulated-materials/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Show source server log for failed runs
+        if: failure()
+        run: tail -n 60 /tmp/importdemo-regulated-server.log || true
