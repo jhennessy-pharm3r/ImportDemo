@@ -46,13 +46,17 @@
 
 | Priority | Source | Current status | Authorized next avenue |
 |---|---|---|---|
-| 1 | FDA manufacturer/importer relationship ZIPs | Exact official keys parsed, relationship totals pending verified output | Correct REG_KEY/FEI_NUMBER joins, produce original source SHA and group counts |
-| 1 | Full FDA monthly source history 2016-2026 | Two months verified, 128 unverified | Partitioned 130-month job, bounded GitHub Actions or local pipeline; publish coverage gaps |
+| Completed | FDA manufacturer/importer relationship ZIPs | Four original ZIPs parsed, 303 Stago manufacturer/importer declaration rows, deduplicated to 4 FEI→Diagnostica Stago Inc pairs | Historical validity, exact SKU and customs importer-of-record still unverified |
+| 1 | Full FDA monthly source history 2016-2026 | January 2016 and October 2026 verified, with 188 FEI-confirmed lines; 128 months unverified | Partitioned 130-month job, bounded GitHub Actions or local pipeline; publish coverage gaps |
 | 1 | Stago individual SDS/IFU documents | 118 entries from two source lists, 0 individual SDSs downloaded | Official Stago IFU and SDS portals, public access only; retain market/vintage and source PDF SHA |
-| 2 | FDA historical refusals from 2002 | Source archive ingestion not validated | Correct official IRR bulk link; alternative FDA data dashboard credential request only if authorized |
+| 2 | FDA historical refusals from 2002 | Four official archive groups parsed, 2 exact-FEI refused lines; 2014–2018 and 2019–2023 official ZIP links returned HTTP 404 | Seek FDA restored original ZIPs or lawfully authorized mirror with source provenance, or FDA release; do not count missing years as zero |
 | 2 | FDA pre-2016 full import lines | No official monthly ZIP manifest coverage | FDA FOIA/reading room data, not invented API backfill |
 | 2 | Product-specific DEA exempt chemical preparations | Direct verified matching to Stago products unavailable | DEA public exempt list and Federal Register effective dates; no automatic exemption |
 | 3 | Wildlife LEMIS, CITES, ESA | No source-backed Stago shipment or species | Public release/FOIA and official historical protected species list, avoiding generic venom inference |
 | 3 | Historical 10-digit tariff/PGA flags | No Stago product-specific customs classification | USITC historical revisions, CBP public flag guides, qualified tariff classification review |
 
 Use only publicly accessible files, supported official APIs, or sources authorized/licensed for this project. Do not bypass website authentication, export private contact details or request paid services without prior approval.
+
+## Evidence collected before sending any request
+
+All requests above remain unsent. The FDA manufacturer/importer relationship data is now available as direct source-keyed relationships, so that portion does not require a FOIA request for its **current** snapshot. The FDA 510(k) original PDF retrieval verified 28 documents, and the Stago/BioCytex SDS list source PDFs document 73 distinct catalogue refs; neither supplies a complete source-country/ingredient ledger. The FDA has 2014–2023 import refusal archive source-access gaps (two official ZIP paths returned HTTP 404); they are suitable for a narrow official-source repair or FOIA request. Five additional name-associated FEIs from original import lines have not been matched in the current FDA registration master and should be researched historically before any claim of additional current manufacturing facilities.
