@@ -61,5 +61,10 @@
     "The manufacturer catalogue alone described the dilute venom assay principle; FDA submission supports historical reagent contents.",
     "This evidence does not establish CITES/USFWS/APHIS applicability without verified exact species, biological source, derivative, country and entry date.",
     "This is a regulatory product description, not evidence of U.S. import shipments, customs classifications or chemical quantities."
-  ]
+  ],
+  "source_pdf_sha256": "69b478c5a154cfd1704bf6f93a00bbf2d09134061447f04e76cc2b772f5aaabd",
+  "source_pdf_verified_page_count": 5,
+  "source_pdf_bytes": 139741,
+  "pdf_identity_status": "verified_pdf_and_K_number",
+  "pdf_parsing_confirmation": "manual visual inspection of original FDA PDF composition table on page 2"
 }
