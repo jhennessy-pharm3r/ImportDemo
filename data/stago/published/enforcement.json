@@ -1,0 +1,443 @@
+{
+ "source_kind": "enforcement",
+ "source": "https://api.fda.gov/download.json",
+ "source_record_file": "data/stago/regulatory/enforcement.json",
+ "source_export_date": "2026-11-30",
+ "records": [
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "99531",
+    "recall_number": "Z-3047-2026",
+    "product_type": "Devices",
+    "product_description": "STA Staclot Protein S, Model/Catalog Number: 00746-Reagent Lot number 273074;   qualitative and quantitative factor deficiency test",
+    "reason_for_recall": "A positive drift in QC values within the reagent's stated 4-hour onboard stability period was identified",
+    "recall_initiation_date": "20260729",
+    "report_date": "20260909",
+    "classification": "Class II",
+    "status": "Ongoing"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "63270",
+    "recall_number": "Z-0252-2013",
+    "product_type": "Devices",
+    "product_description": "STA Satellite Automated Multi-Parameter Analyzer    This system is a fully automatic clinical instrument indicated and intended for the performance of tests on human plasma, the results of which aid in the diagnosis of coagulation abnormalities or in monitoring anticoagulant therapy.",
+    "reason_for_recall": "Following a single customer complaint that incorrect INR values were occasionally printed for PT tests, even though the primary units (seconds) were correct, the firm investigated and confirmed the potential for printing incorrect secondary units when using an external printer and the customer printout mode on the STA SatelliteÂ¿.",
+    "recall_initiation_date": "20120615",
+    "report_date": "20121114",
+    "classification": "Class II",
+    "status": "Terminated"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "98163",
+    "recall_number": "Z-1084-2026",
+    "product_type": "Devices",
+    "product_description": "Asserachrom HPIA.   Model/Catalog Number: 00615.    The Asserachrom HPIA kit is intended for the qualitative detection in plasma or serum of the anti-heparin-platelet factor 4 (PF4) antibodies generated during the type II heparin-induced thrombocytopenia (HIT type II) by ELISA.",
+    "reason_for_recall": "Potential for defect for Asserachrom HPIA lot 271288, which can affect every well in the impacted strip and produce negative results.",
+    "recall_initiation_date": "20251215",
+    "report_date": "20260121",
+    "classification": "Class II",
+    "status": "Ongoing"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "97287",
+    "recall_number": "Z-2475-2025",
+    "product_type": "Devices",
+    "product_description": "STA-Liquid Anti-Xa 8. Model/Catalog Number: 00322US.     The STA - Liquid Anti-Xa kits are intended for use with STA-R, STA Compact and STA Satellite analyzers, for the quantitative determination of the plasma levels of unfractionated (UFH) and low molecular weight (LMWH) heparins by measuring their anti-Xa activity on antithrombin in a competitive assay using a synthetic chromogenic substrate.",
+    "reason_for_recall": "Potential for contamination of STA-LIQUID ANTI-Xa by Stago Fibrinogen reagents in UFH and LMWH applications.",
+    "recall_initiation_date": "20250721",
+    "report_date": "20250903",
+    "classification": "Class II",
+    "status": "Ongoing"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "97287",
+    "recall_number": "Z-2476-2025",
+    "product_type": "Devices",
+    "product_description": "STA - Fibrinogen 5. Model/Catalog Number: 00674.     The STA - Fibrinogen 5 kit is intended for use with the analyzers of the STA-R, STA Compact and STA Satellite families for the quantitative determination of fibrinogen levels in human citrated plasma by the clotting   method of Clauss.",
+    "reason_for_recall": "Potential for contamination of STA-LIQUID ANTI-Xa by Stago Fibrinogen reagents in UFH and LMWH applications.",
+    "recall_initiation_date": "20250721",
+    "report_date": "20250903",
+    "classification": "Class II",
+    "status": "Ongoing"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "97287",
+    "recall_number": "Z-2474-2025",
+    "product_type": "Devices",
+    "product_description": "STA-Liquid Anti-Xa 4. Model/Catalog Number: 00311US.    The STA - Liquid Anti-Xa kits are intended for use with STA-R, STA Compact and STA Satellite analyzers, for the quantitative determination of the plasma levels of unfractionated (UFH) and low molecular weight (LMWH) heparins by measuring their anti-Xa activity on antithrombin in a competitive assay using a synthetic chromogenic substrate.",
+    "reason_for_recall": "Potential for contamination of STA-LIQUID ANTI-Xa by Stago Fibrinogen reagents in UFH and LMWH applications.",
+    "recall_initiation_date": "20250721",
+    "report_date": "20250903",
+    "classification": "Class II",
+    "status": "Ongoing"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "97287",
+    "recall_number": "Z-2473-2025",
+    "product_type": "Devices",
+    "product_description": "STA Satellite. Product Code: All references. All software versions.    The STA Satellite is a fully automated benchtop analyzer capable of simultaneously performing clotting, chromogenic, and immunologic assays.",
+    "reason_for_recall": "Potential for contamination of STA-LIQUID ANTI-Xa by Stago Fibrinogen reagents in UFH and LMWH applications.",
+    "recall_initiation_date": "20250721",
+    "report_date": "20250903",
+    "classification": "Class II",
+    "status": "Ongoing"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "96937",
+    "recall_number": "Z-1993-2025",
+    "product_type": "Devices",
+    "product_description": "STA - Owren Koller. Model/Catalog Number: 00360    STA - Owren-Koller is a buffer solution intended for use as a diluent for reagents and human plasmas in coagulation tests performed with analyzers of the STA-R, STA Compact, STA Satellite and ST art families.",
+    "reason_for_recall": "Potential for shorter clotting times in clotting tests which have a dilution, leading to possible overestimate of around 1%",
+    "recall_initiation_date": "20250521",
+    "report_date": "20250625",
+    "classification": "Class II",
+    "status": "Ongoing"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "97596",
+    "recall_number": "Z-0205-2026",
+    "product_type": "Devices",
+    "product_description": "Product: STA Liatest D-Di;  REF: 00515;",
+    "reason_for_recall": "A potential risk of underestimation of D-Dimer (D-Di) levels with the two listed lots.",
+    "recall_initiation_date": "20250912",
+    "report_date": "20251022",
+    "classification": "Class II",
+    "status": "Ongoing"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "69070",
+    "recall_number": "Z-2650-2014",
+    "product_type": "Devices",
+    "product_description": "Stago IVD, Liquid Anti-Xa, NDC 3607450003116.    The STA - Liquid Anti-Xa kits are intended for use with STA-R, STA Compact and STA Satellite Analyzers for the quantitative determination of the plasma levels of unfractionated (UFH) and low molecular weight (LMWH) heparins by measuring their anti-Xa activity on antithrombin in a competitive assay using a synthetic chromogenic substrate.",
+    "reason_for_recall": "Diagnostica Stago Inc. received some customer complaints regarding a misreading of Reagent 1 (substrate) barcode on STA analyzers.",
+    "recall_initiation_date": "20140718",
+    "report_date": "20140924",
+    "classification": "Class III",
+    "status": "Terminated"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "92007",
+    "recall_number": "Z-1576-2023",
+    "product_type": "Devices",
+    "product_description": "STA Compact Automated Multi-Parametric Analyzer, Reference Numbers 58602 and 58612",
+    "reason_for_recall": "An internal investigation identified a bug in this firmware version, resulting in the following:Intermittent shortened coagulation times and an increased frequency of occurrence of a technical error reported by the analyzer (error 13).",
+    "recall_initiation_date": "20230322",
+    "report_date": "20230517",
+    "classification": "Class II",
+    "status": "Ongoing"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "92007",
+    "recall_number": "Z-1575-2023",
+    "product_type": "Devices",
+    "product_description": "STA R Max fully automatic clinical instrument designed to perform tests on human plasmas, Reference Numbers 59013 and 59026",
+    "reason_for_recall": "An internal investigation identified a bug in this firmware version, resulting in the following:Intermittent shortened coagulation times and an increased frequency of occurrence of a technical error reported by the analyzer (error 13).",
+    "recall_initiation_date": "20230322",
+    "report_date": "20230517",
+    "classification": "Class II",
+    "status": "Ongoing"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "92007",
+    "recall_number": "Z-1577-2023",
+    "product_type": "Devices",
+    "product_description": "STA Compact Max fully automatic clinical analyzer, Reference Numbers 58602 and 58612",
+    "reason_for_recall": "An internal investigation identified a bug in this firmware version, resulting in the following:Intermittent shortened coagulation times and an increased frequency of occurrence of a technical error reported by the analyzer (error 13).",
+    "recall_initiation_date": "20230322",
+    "report_date": "20230517",
+    "classification": "Class II",
+    "status": "Ongoing"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "84402",
+    "recall_number": "Z-0737-2020",
+    "product_type": "Devices",
+    "product_description": "STA   UNICALIBRATOR (ref. 00675)",
+    "reason_for_recall": "A positive bias was confirmed to exists on the STA - Unicalibrator levels with STA - Deficient IX and STA - Deficient VIII when compared to the International Standard (IS) for factor VIII or IX. This bias is also observed on several External Quality Assessment (EQA) results.",
+    "recall_initiation_date": "20191118",
+    "report_date": "20200101",
+    "classification": "Class II",
+    "status": "Terminated"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "84402",
+    "recall_number": "Z-0738-2020",
+    "product_type": "Devices",
+    "product_description": "STA  SYSTEM CONROL N + P (ref. 00678)",
+    "reason_for_recall": "A positive bias was confirmed to exists on the STA - Unicalibrator levels with STA - Deficient IX and STA - Deficient VIII when compared to the International Standard (IS) for factor VIII or IX. This bias is also observed on several External Quality Assessment (EQA) results.",
+    "recall_initiation_date": "20191118",
+    "report_date": "20200101",
+    "classification": "Class II",
+    "status": "Terminated"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "80826",
+    "recall_number": "Z-2993-2018",
+    "product_type": "Devices",
+    "product_description": "Diagnostica Stago STA   NÂ¿oplastineÂ¿ CI Plus, 10 ml vial. In-Vitro Diagnostic for determination of the prothrombin time (PT) in plasma.  (REF 00667)    The STAÂ¿ - NÂ¿oplastineÂ¿ CI Plus kits provide reagents for the determination of the prothrombin time (PT) in plasma with STA-RÂ¿, STA CompactÂ¿ and STA SatelliteÂ¿. (In the USA this procedure has been assigned to the moderate complexity category per CLIA 1988 - CDC Analyte Code 4922; CDC Test System Codes 4677 and 4875).",
+    "reason_for_recall": "QC values outside of the assigned ranges (prolonged Prothrombin time / decreased PT %)",
+    "recall_initiation_date": "20180724",
+    "report_date": "20180919",
+    "classification": "Class II",
+    "status": "Terminated"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "64320",
+    "recall_number": "Z-0951-2013",
+    "product_type": "Devices",
+    "product_description": "Vial Label:    1) LIATEST VWF:Ag Buffer - 5 ml Diagnostica Stago    2) LIATEST VWF:Ag Latex + 4 ml R3 Diagnostica Stago    3) LIATEST VWF:Ag Latex Diluent 4 mL Diagnostica Stago    Model, catalogue, number 00518  - 58978 - 58979    Kit Label:    LIATEST VWF:Ag  DIAGNOSTICA STAGO S.A.S.  92600 AsniÂ¿res sur Seine (France)    Coagulation Assay",
+    "reason_for_recall": "Diagnostica Stago has confirmed that sometimes the delta OD measured can be changed leading to a lowered percentage result.",
+    "recall_initiation_date": "20130128",
+    "report_date": "20130320",
+    "classification": "Class II",
+    "status": "Terminated"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "80826",
+    "recall_number": "Z-2994-2018",
+    "product_type": "Devices",
+    "product_description": "Diagnostica Stago STA  NÂ¿oplastineÂ¿ CI, 10 ml vial. In-Vitro Diagnostic for determination of the prothrombin time (PT) in plasma.  REF: 00666    The STAÂ¿ - NÂ¿oplastineÂ¿ CI kits provide reagents for the determination of the prothrombin time (PT) in plasma with STA-RÂ¿, STA CompactÂ¿ and STA SatelliteÂ¿. (In the USA this procedure has been assigned to the moderate complexity category per CLIA 1988 - CDC Analyte Code 4922; CDC Test System Codes 4677 and 4875).",
+    "reason_for_recall": "QC values outside of the assigned ranges (prolonged Prothrombin time / decreased PT %)",
+    "recall_initiation_date": "20180724",
+    "report_date": "20180919",
+    "classification": "Class II",
+    "status": "Terminated"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "79292",
+    "recall_number": "Z-1067-2018",
+    "product_type": "Devices",
+    "product_description": "NeoplastineÂ¿ Cl Plus Â¿ (ref. 00375)     Product Usage:  Manual or automated determination of the prothrombin time (PT).",
+    "reason_for_recall": "Confirmed defect of homogeneity where some reagent vials will give prolonged Prothrombin Time (decreased PT%).",
+    "recall_initiation_date": "20171025",
+    "report_date": "20180321",
+    "classification": "Class II",
+    "status": "Terminated"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "98362",
+    "recall_number": "Z-1585-2026",
+    "product_type": "Devices",
+    "product_description": "Brand Name: STA Liatest D-Di  Product Name: STA Liatest D-Di  Model/Catalog Number: REF 00515  Product Description: in vitro diagnostic. The STA - Liatest D-Di kit is an assay for the quantitative determination of D-dimer in venous plasma for use on STA-R, STA Compact and STA Satellite analyzers by professional laboratory personnel.",
+    "reason_for_recall": "After receiving customer complaints, investigations confirmed the presence of a positive bias in D-Dimer measurements throughout the entire analytical range.",
+    "recall_initiation_date": "20260205",
+    "report_date": "20260325",
+    "classification": "Class II",
+    "status": "Ongoing"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "98394",
+    "recall_number": "Z-1491-2026",
+    "product_type": "Devices",
+    "product_description": "Brand Name: STA Liatest Free Protein S  Product Name: STA Liatest Free Protein S  Model/Catalog Number (REF): 00516  Product Description: The STAÂ¿ - LiatestÂ¿ Free Protein S kits are intended for use on STA-RÂ¿ and STA CompactÂ¿ for the quantitative antigenic assay of free protein S in human citrated plasma by the immuno-turbidimetric method.  Component: Not Applicable",
+    "reason_for_recall": "The potential of out-of-range results and an underestimation of the free protein S level in normal patient plasmas. The defect only affects normal-range values.",
+    "recall_initiation_date": "20260204",
+    "report_date": "20260311",
+    "classification": "Class II",
+    "status": "Ongoing"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "79292",
+    "recall_number": "Z-1069-2018",
+    "product_type": "Devices",
+    "product_description": "STA - NeoplastineÂ¿ Cl Plus Â¿ (ref. 00606)    Product Usage:  Manual or automated determination of the prothrombin time (PT).",
+    "reason_for_recall": "Confirmed defect of homogeneity where some reagent vials will give prolonged Prothrombin Time (decreased PT%).",
+    "recall_initiation_date": "20171025",
+    "report_date": "20180321",
+    "classification": "Class II",
+    "status": "Terminated"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "79292",
+    "recall_number": "Z-1066-2018",
+    "product_type": "Devices",
+    "product_description": "NeoplastineÂ¿ Cl Plus @ (ref.00374)     Product Usage:  Manual or automated determination of the prothrombin time (PT).",
+    "reason_for_recall": "Confirmed defect of homogeneity where some reagent vials will give prolonged Prothrombin Time (decreased PT%).",
+    "recall_initiation_date": "20171025",
+    "report_date": "20180321",
+    "classification": "Class II",
+    "status": "Terminated"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "81678",
+    "recall_number": "Z-0611-2019",
+    "product_type": "Devices",
+    "product_description": "Staclot LA 20 (REF 00594)     The StaclotÂ¿ LA and StaclotÂ¿ LA 20 test kits are reagent systems designed for the qualitative detection of lupus anticoagulants (LA) in plasma by the use of hexagonal HII phase phospholipid molecules (1, 2).",
+    "reason_for_recall": "There have been reports of shortened (T1-T2) results, where some instances of result recovery outside of the range of less than or equal to 15 seconds.",
+    "recall_initiation_date": "20181114",
+    "report_date": "20181226",
+    "classification": "Class II",
+    "status": "Terminated"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "85167",
+    "recall_number": "Z-1699-2020",
+    "product_type": "Devices",
+    "product_description": "STA - Deficient VIII, Product Code: 00725.  STA - Deficient VIII is an immuno-depleted human plasma intended for use in tests for the determination of factor VIII activity in plasma on STA-R and STA Compact analyzer platforms as follows:  (A) STA-R Max, Product Codes: 58989, 58990  (B) STA-R Evolution, Product Codes: 58986, 58987, 58988  (C) STA Compact Max, Product Codes: 59026, 59027  (D) STA Compact, Product Codes: 58978, 58979",
+    "reason_for_recall": "A risk of sample-to-sample cross-contamination of Emicizumab for factor VIII assays on Stago instruments,  clotting times will be shortened that may cause factor VIII levels reported to be falsely increased",
+    "recall_initiation_date": "20200304",
+    "report_date": "20200422",
+    "classification": "Class II",
+    "status": "Terminated"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "81678",
+    "recall_number": "Z-0610-2019",
+    "product_type": "Devices",
+    "product_description": "StaclotÂ¿ LA (REF 00600)     The StaclotÂ¿ LA and StaclotÂ¿ LA 20 test kits are reagent systems designed for the qualitative detection of lupus anticoagulants (LA) in plasma by the use of hexagonal HII phase phospholipid molecules (1, 2).",
+    "reason_for_recall": "There have been reports of shortened (T1-T2) results, where some instances of result recovery outside of the range of less than or equal to 15 seconds.",
+    "recall_initiation_date": "20181114",
+    "report_date": "20181226",
+    "classification": "Class II",
+    "status": "Terminated"
+   }
+  },
+  {
+   "type": "direct_recalling_firm_name_review",
+   "fei": null,
+   "record": {
+    "recalling_firm": "Diagnostica Stago, Inc.",
+    "event_id": "79292",
+    "recall_number": "Z-1068-2018",
+    "product_type": "Devices",
+    "product_description": "STA - NeoplastineÂ¿ Cl Â¿ (ref. 00605)    Product Usage:  Manual or automated determination of the prothrombin time (PT).",
+    "reason_for_recall": "Confirmed defect of homogeneity where some reagent vials will give prolonged Prothrombin Time (decreased PT%).",
+    "recall_initiation_date": "20171025",
+    "report_date": "20180321",
+    "classification": "Class II",
+    "status": "Terminated"
+   }
+  }
+ ],
+ "match_type_note": "Direct recalling-firm source rows; do not assume unique recall events",
+ "safety": "Public subset omits individual FDA regulatory correspondent/contact details and source openFDA harmonized arrays.",
+ "publication_date": "2026-12-01"
+}
