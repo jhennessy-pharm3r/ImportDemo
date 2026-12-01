@@ -77,6 +77,7 @@ def main():
         else:rows=[]
         if not rows or not isinstance(rows[0],dict):
             raise ValueError("Unable to locate USITC tariff row list")
+        print("USITC_JSON_SAMPLE",json.dumps({"rootType":type(decoded).__name__,"rootKeys":list(decoded.keys())[:15] if isinstance(decoded,dict) else [],"rowCount":len(rows),"firstRows":rows[:3]},ensure_ascii=False)[:4000],flush=True)
         for r in rows:
             x=str(r.get("htsno","") or r.get("htsNo","") or r.get("HTS Number","") or "").strip()
             if re.fullmatch(r"\d{4}\.\d{2}\.\d{4}",x):
