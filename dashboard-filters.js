@@ -209,18 +209,21 @@ function renderTariffOrigins(stats){
 function filterSample(base){
  const f=readFilters();
  const samples=data.selectedSamples.length?data.selectedSamples:base.map(x=>({...x,sourcePeriod:PERIOD}));
+ const rq=norm($("recordSearch")?.value);
  return samples.filter(x=>{
-  const period=x.sourcePeriod||PERIOD;
-  const cid=x.fei?"FEI:"+x.fei:null;
-  const mappedCid=cid||[...data.companyNames].find(([id,c])=>id.startsWith("NO_FEI:")&&norm(c.name)===norm(x.manufacturer))?.[0]||"";
+  const period=x.sourcePeriod||PERIOD,code=x.productCode||"",origin=x.origin||"Unknown";
   if(f.period!=="all"&&period!==f.period)return false;
-  if(f.country&&x.origin!==f.country)return false;
-  if(f.region&&regionOf(x.origin)!==f.region)return false;
-  if(f.category&&categoryFor(x.productCode)!==f.category)return false;
+  if(f.country&&origin!==f.country)return false;
+  if(f.region&&regionOf(origin)!==f.region)return false;
+  if(f.category&&categoryFor(code)!==f.category)return false;
   if(f.disposition&&sampleAction(x.disposition)!==f.disposition)return false;
-  if(!matchText(mappedCid,x.productCode,f))return false;
-  const rq=norm($("recordSearch")?.value);
-  return !rq||Object.values(x).some(value=>norm(value).includes(rq));
+  const company=norm([x.manufacturer,x.fei,data.companyNames.get("FEI:"+x.fei)?.name].join(" "));
+  const product=norm([code,x.description,data.productNames.get(code)?.description].join(" "));
+  if(f.manufacturer&&!company.includes(f.manufacturer))return false;
+  if(f.product&&!product.includes(f.product))return false;
+  if(f.search&&!company.includes(f.search)&&!product.includes(f.search))return false;
+  if(rq&&!Object.values(x).some(value=>norm(value).includes(rq)))return false;
+  return true;
  });
 }
 function renderPreview(){
