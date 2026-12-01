@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/fda-history-full.yml
       - scripts/combine_fda_history.py
+      - scripts/build_fda_week.py
   workflow_dispatch:
 permissions:
   contents: write
