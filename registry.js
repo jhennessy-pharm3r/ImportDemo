@@ -9,7 +9,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&
 const fmt=v=>Number(v||0).toLocaleString("en-US");
 const norm=v=>String(v??"").toLowerCase().trim();
 const base="data/registries/";
-let loaded=null,manifest=null,companyData=null,index=[],page=0,query="",mode="all",activeId=null;
+let loaded=null,manifest=null,companyData=null,index=[],indexByNdc=new Map(),page=0,query="",mode="all",activeId=null;
 let appsPromise=null,orangePromise=null,routeLock=false;
 const cache=new Map(),pageSize=40;
 const sourceNdc="https://open.fda.gov/apis/drug/ndc/";
@@ -27,7 +27,7 @@ async function ensure(){
   .then(([m,c,i])=>{
    if(m.counts.ndcProductNameMatched!==i.length)throw Error("NDC index fails official source reconciliation");
    if(!m.meta?.sources?.ndc?.zipSHA256)throw Error("Missing original FDA source hash");
-   manifest=m;companyData=c;index=i;
+   manifest=m;companyData=c;index=i;indexByNdc=new Map(i.map(x=>[x.productNdc,x]));
    return true;
   }).catch(e=>{loaded=null;throw e});
  return loaded;
@@ -114,13 +114,13 @@ function ingredientRows(ings){
 }
 async function showProduct(ndc){
  const target=el("ndc-browser");
- const idx=index.find(x=>x.productNdc===ndc);
+ const idx=indexByNdc.get(ndc);
  if(!idx){target.innerHTML='<div class="int-alert">This NDC was not in the independently name-matched FDA listing cohort.</div>';return}
  target.innerHTML='<div class="int-skeleton">Loading official NDC product and application evidence…</div>';
  const [item,app]=await Promise.all([detailFor(idx),approvalFor(idx.application)]);
  if(!item)throw Error("Official FDA NDC index and company shard do not reconcile");
  const drugsfda=app.approved,orange=app.orange;
- const sourceLink="https://api.fda.gov/drug/ndc.json?search=product_ndc%3A%22"+encodeURIComponent(ndc)+"%22%26limit=1";
+ 
  target.innerHTML='<div class="int-wrap"><div class="int-breadcrumb"><button id="ndc-back">← NDC directory</button><span> / '+esc(ndc)+'</span></div>'+
  '<div class="int-hero"><div><div class="int-kicker">Official FDA product listing · separate from import line data</div>'+
  '<h2>'+esc(item.brandName||item.genericName||item.productNdc)+'</h2>'+
@@ -164,7 +164,7 @@ async function companyPanel(cid){
   await ensure();
   const company=companyData[cid];
   if(!company){panel.innerHTML='<div class="int-panel"><h3>Independent drug registry enrichment</h3><p>No unique exact labeler/recalling-firm name association was identified in these FDA registry datasets. This is not evidence that this firm lacks marketed products or recalls.</p></div>';return}
-  const ndcs=(company.labelerNdcs||[]).map(id=>index.find(x=>x.productNdc===id)).filter(Boolean);
+  const ndcs=(company.labelerNdcs||[]).map(id=>indexByNdc.get(id)).filter(Boolean);
   const tops=ndcs.slice(0,18);
   panel.innerHTML='<div class="int-panel"><div class="int-kicker">FDA NDC · Drugs@FDA · Orange Book · Enforcement</div>'+
    '<h3>Independent drug-product and regulatory evidence</h3>'+
