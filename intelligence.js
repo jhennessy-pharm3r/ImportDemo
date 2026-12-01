@@ -1,0 +1,236 @@
+/* Pharm3r Company & Product Intelligence.
+ * Full FDA W40-43 source intersections, never inferred from sampled rows.
+ * Profiles describe FDA-reported identities and commodity codes, NOT a
+ * confirmed NDA/NDC, API manufacturer or corporate ownership relationship.
+ */
+(()=>{
+"use strict";
+const base="data/intelligence/";
+const el=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const num=n=>Number(n||0).toLocaleString("en-US");
+const fname="https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm";
+const productBuilder="https://www.fda.gov/industry/import-program-tools/product-codes-and-product-code-builder";
+const names={};
+const country=c=>{if(!c||c==="Unknown")return "Unknown";if(names[c])return names[c];try{const n=new Intl.DisplayNames(["en"],{type:"region"}).of(c);return names[c]=n===c?c:n+" ("+c+")"}catch(e){return c}};
+let companies=[],products=[],manifest=null,loaded=false,loading=null,routing=false;
+let companyFilter="",productFilter="",companyPage=0,productPage=0,companyCountry="",productCat="";
+const companyMap=new Map(),productMap=new Map(),cache=new Map();
+const size=28;
+function url(path){location.hash="#/"+path}
+async function getJson(path){
+  const response=await fetch(base+path,{cache:"no-cache"});
+  if(!response.ok)throw Error(path+" returned HTTP "+response.status);
+  return response.json();
+}
+async function ensure(){
+  if(loaded)return;
+  if(loading)return loading;
+  loading=Promise.all([getJson("manifest.json"),getJson("companies.json"),getJson("products.json")]).then(([m,c,p])=>{
+    if(!m.totalFDAProductLineRecords||!Array.isArray(c)||!Array.isArray(p))throw Error("Invalid intelligence dataset");
+    manifest=m;companies=c;products=p;
+    c.forEach(x=>companyMap.set(x.id,x));p.forEach(x=>productMap.set(x.code,x));
+    loaded=true;
+  }).catch(err=>{loading=null;throw err});
+  return loading;
+}
+function stat(label,value){return '<div class="int-stat"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>'}
+function tag(label,style=""){return '<span class="int-tag '+style+'">'+esc(label)+'</span>'}
+function heading(title,subtitle){return '<div class="int-hero"><div><div class="int-kicker">FDA Import Intelligence / October 2026</div><h2>'+esc(title)+'</h2><p>'+esc(subtitle)+'</p></div>'+tag("Official FDA source","")+'</div>'}
+function breadcrumb(kind,slug){
+  return '<div class="int-breadcrumb"><button data-back="'+esc(kind)+'">← Back to '+(kind==="companies"?"company directory":"product directory")+'</button><span>/</span><span>'+esc(slug)+'</span></div>';
+}
+function bars(obj,pretty,limit=8){
+  const list=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]).slice(0,limit);
+  if(!list.length)return '<div class="int-skeleton">No reported source observations</div>';
+  const top=list[0][1]||1;
+  return list.map(([k,n])=>'<div class="barline"><span class="name" title="'+esc(pretty(k))+'">'+esc(pretty(k))+'</span><div class="bartrack"><div class="barfill" style="width:'+Math.max(2,Math.round(100*n/top))+'%"></div></div><span class="barvalue">'+num(n)+'</span></div>').join("");
+}
+function group(edges,ix){const counts=new Map();edges.forEach(x=>counts.set(x[ix],(counts.get(x[ix])||0)+x[5]));return [...counts.entries()].sort((a,b)=>b[1]-a[1])}
+function intoObj(pairs){return Object.fromEntries(pairs)}
+function linksTable(headers,rows,attr){
+  if(!rows.length)return '<div class="int-skeleton">No associations in verified FDA cohort</div>';
+  return '<div class="int-table"><table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+
+    rows.map(x=>'<tr '+(attr?attr(x):'')+'>'+x.cells.map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+}
+function pager(id,total,page,kind){
+  if(total<=size)return "";
+  const pages=Math.ceil(total/size);
+  return '<div class="int-pager"><span>'+num(total)+' matching entries · page '+(page+1)+' of '+pages+'</span><div><button data-pager="'+kind+'" data-delta="-1" '+(page===0?'disabled':'')+'>Previous</button> <button data-pager="'+kind+'" data-delta="1" '+(page>=pages-1?'disabled':'')+'>Next</button></div></div>';
+}
+function directory(kind){
+  const companiesView=kind==="companies",where=el("int-"+kind),all=companiesView?companies:products,filter=companiesView?companyFilter:productFilter,cat=companiesView?companyCountry:productCat;
+  const page=companiesView?companyPage:productPage;
+  const filtered=all.filter(x=>{
+    const hay=companiesView?([x.name,x.fei,...(x.alternateReportedNames||[]).map(a=>a.name)].join(" ").toLowerCase()):([x.code,x.description,x.category,...(x.alternateDescriptions||[]).map(a=>a.description)].join(" ").toLowerCase());
+    return (!filter||hay.includes(filter.toLowerCase()))&&(!cat||(companiesView?x.reportedCountry===cat:x.category===cat));
+  });
+  const fixedPage=Math.max(0,Math.min(page,Math.ceil(filtered.length/size)-1));
+  if(companiesView)companyPage=fixedPage;else productPage=fixedPage;
+  const options=companiesView?[...new Set(companies.map(x=>x.reportedCountry))].sort():[...new Set(products.map(x=>x.category))].sort();
+  const opt='<option value="">'+(companiesView?"All reported manufacturer countries":"All FDA industry categories")+'</option>'+options.map(x=>'<option value="'+esc(x)+'" '+(x===cat?'selected':'')+'>'+esc(companiesView?country(x):x)+'</option>').join("");
+  const visible=filtered.slice(fixedPage*size,(fixedPage+1)*size);
+  const rows=visible.map(x=>{
+    if(companiesView)return {id:x.id,cells:[
+       '<strong>'+esc(x.name)+'</strong><div class="int-small">'+esc(x.identityStatus)+'</div>',
+       esc(x.fei||'Unresolved'),esc(country(x.reportedCountry)),
+       '<strong>'+num(x.count)+'</strong>',num(x.productCodeCount),tag("View profile")]
+    };
+    return {id:x.code,cells:[
+      '<strong>'+esc(x.code)+'</strong>',esc(x.description),esc(x.category),
+      '<strong>'+num(x.count)+'</strong>',num(x.feiCount),tag("View profile")]
+    };
+  });
+  const note=companiesView?"Every indexed FEI and separately flagged no-FEI identity is represented. Legal parents and subsidiary relationships are NOT inferred.":"Every distinct FDA product code is indexed. These codes are broad commodity classifications, not confirmed NDC products or API identities.";
+  const table=linksTable(companiesView?["FDA manufacturer","FEI","Country","FDA lines","Codes","Detail"]:["FDA code","Reported description","Category","FDA lines","FEIs","Detail"],rows,
+       x=>'data-int-'+(companiesView?'company':'product')+'="'+esc(x.id)+'"');
+  where.innerHTML=heading(companiesView?"Company intelligence":"Product-code intelligence",
+    companiesView?"Investigate FDA-reported manufacturers, facilities and product-code intersections.":"Trace FDA product classifications to the manufacturers and countries observed in the same original records.")+
+    '<div class="int-wrap"><div class="int-stats">'+
+    stat(companiesView?"Indexed manufacturer identities":"Distinct FDA product codes",num(all.length))+
+    stat("FDA product-line observations",num(manifest.totalFDAProductLineRecords))+
+    stat(companiesView?"FEIs with observed activity":"Observed manufacturer FEIs",num(manifest.uniqueFeis))+
+    stat("Source integrity","4 verified weeks")+
+    '</div><div class="int-alert">'+esc(note)+'</div>'+
+    '<div class="int-searchbox"><input type="search" id="int-query-'+kind+'" value="'+esc(filter)+'" placeholder="'+(companiesView?"Search manufacturer, alias or FEI":"Search code, product description or category")+'" aria-label="Search '+kind+'"><select id="int-filter-'+kind+'" aria-label="Filter '+kind+'">'+opt+'</select><span class="int-count">'+num(filtered.length)+' matches</span></div>'+
+    table+pager(kind,filtered.length,fixedPage,kind)+'</div>';
+  el("int-query-"+kind).addEventListener("input",e=>{
+    if(companiesView){companyFilter=e.target.value;companyPage=0}else{productFilter=e.target.value;productPage=0}directory(kind);
+    const input=el("int-query-"+kind);input.focus();input.setSelectionRange(input.value.length,input.value.length);
+  });
+  el("int-filter-"+kind).addEventListener("change",e=>{if(companiesView){companyCountry=e.target.value;companyPage=0}else{productCat=e.target.value;productPage=0}directory(kind)});
+}
+async function shardFor(kind,id){
+  const obj=kind==="companies"?companyMap.get(id):productMap.get(id);
+  if(!obj)throw Error("Profile identity not found in verified cohort");
+  const name=(kind==="companies"?"company-links/":"product-links/")+obj.shard+".json";
+  if(!cache.has(name))cache.set(name,getJson(name).catch(e=>{cache.delete(name);throw e}));
+  const records=await cache.get(name);
+  return records.filter(x=>x[kind==="companies"?0:1]===id);
+}
+function evidences(){
+ return '<div class="int-panel"><h3>Regulatory data and verification</h3><p>These are direct observations from FDA import entry/product-line records. Relationships to NDA, NDC, CAS, API supplier, ultimate parent and customs HTS have not been established by this source.</p><div class="int-source">'+
+ '<a href="'+fname+'" target="_blank" rel="noopener">FDA original monthly Shipment Details</a><br>'+
+ '<a href="https://datadashboard.fda.gov/oii/cd/impentry-table.htm" target="_blank" rel="noopener">FDA entry-level search</a><br>'+
+ '<a href="'+productBuilder+'" target="_blank" rel="noopener">FDA Product Code Builder and classification guidance</a><br>'+
+ '<a href="https://www.fda.gov/drugs/drug-approvals-and-databases/drug-establishments-current-registration-site-decrs" target="_blank" rel="noopener">FDA establishment registration (additional research)</a><br>'+
+ '<a href="https://www.accessdata.fda.gov/scripts/cder/daf/" target="_blank" rel="noopener">FDA Drugs@FDA (application research)</a>'+
+ '</div><div class="int-alert" style="margin-top:15px">Source quality: exact reported FEI and FDA commodity-code intersections; not confirmed manufacturer-to-marketed-product, patent, material source or corporate ownership.</div></div>';
+}
+async function companyProfile(id){
+  const c=companyMap.get(id);if(!c){el("int-companies").innerHTML='<div class="int-alert">Company not found in selected FDA cohort.</div>';return}
+  el("int-companies").innerHTML='<div class="int-skeleton">Loading verified company-to-FDA product relationships…</div>';
+  const edges=await shardFor("companies",id);
+  const total=edges.reduce((n,x)=>n+x[5],0);
+  if(total!==c.count)throw Error("Profile source counts do not reconcile; refusing to render");
+  const productCounts=group(edges,1),origins=group(edges,2),dispositions=group(edges,3),weeks=group(edges,4);
+  const rows=productCounts.map(([code,n])=>{const p=productMap.get(code);return {id:code,cells:[
+     '<strong>'+esc(code)+'</strong>',esc(p?.description||"Unverified FDA code"),
+     esc(p?.category||"Not classified"),'<strong>'+num(n)+'</strong>',tag("Open code profile")]
+  }});
+  const alt=(c.alternateReportedNames||[]).map(x=>'<div class="int-listentry"><span>'+esc(x.name||'Name not reported')+' <span class="int-small">('+esc(x.country||'unknown country')+')</span></span><strong>'+num(x.count)+'</strong></div>').join("");
+  el("int-companies").innerHTML='<div class="int-wrap">'+breadcrumb("companies",c.name)+
+    '<div class="int-hero"><div><div class="int-kicker">Company / FDA manufacturer identity</div><h2>'+esc(c.name)+'</h2>'+
+    '<p>Reported manufacturer country: '+esc(country(c.reportedCountry))+' · '+esc(c.fei?'FDA Manufacturer FEI '+c.fei:'FEI not provided')+
+    '</p><div class="int-small">Record scope: complete October FDA W40–W43 selected-industry cohort. This page is not a corporate parent profile.</div></div>'+
+    tag(c.identityStatus,c.fei?'':'secondary')+'</div>'+
+    '<div class="int-stats">'+stat("FDA product-line records",num(c.count))+stat("Observed FDA product codes",num(c.productCodeCount))+
+    stat("Reported origin countries",num(origins.filter(x=>x[0]!=="Unknown").length))+stat("Manufacturer identifier",esc(c.fei||"Not available"))+'</div>'+
+    '<div class="int-actions"><button class="int-action" data-int-route="products">Explore all FDA product codes</button><button class="int-action" data-tariff-company="'+esc(id)+'">Screen U.S. tariff rules →</button></div>'+
+    '<div class="int-grid"><div class="int-panel"><h3>FDA product-code portfolio</h3><p>Verified intersections within original entry-line records, not a list of approved commercial products.</p>'+
+    linksTable(["FDA code","Source description","FDA industry","Records","Open"],rows,x=>'data-int-product="'+esc(x.id)+'"')+'</div>'+
+    '<div class="int-panel"><h3>Observed source countries</h3><p>FDA-reported country of origin, not validated customs origin or the location of this manufacturer.</p>'+
+    bars(intoObj(origins),country,10)+'</div></div>'+
+    '<div class="int-grid"><div class="int-panel"><h3>FDA disposition actions</h3><p>FDA outcomes are distinct from CBP customs duties or legal shipment restrictions.</p>'+bars(intoObj(dispositions),x=>x,9)+'</div>'+
+    '<div class="int-panel"><h3>Reported aliases and site identities</h3><p>Names linked to this exact FEI in the archive; ownership and facility roles need separate validation.</p>'+alt+
+    '<p style="margin-top:14px">Observed weekly periods: '+esc(weeks.map(x=>x[0]).sort().join(", "))+'</p></div></div>'+
+    evidences()+'</div>';
+}
+async function productProfile(code){
+  const p=productMap.get(code);if(!p){el("int-products").innerHTML='<div class="int-alert">FDA product code not found in verified cohort.</div>';return}
+  el("int-products").innerHTML='<div class="int-skeleton">Loading FDA product-to-manufacturer intersections…</div>';
+  const edges=await shardFor("products",code);
+  const total=edges.reduce((n,x)=>n+x[5],0);
+  if(total!==p.count)throw Error("FDA product-code counts do not reconcile; refusing to render");
+  const companiesList=group(edges,0),origins=group(edges,2),dispositions=group(edges,3),weeks=group(edges,4);
+  const rows=companiesList.map(([id,n])=>{const c=companyMap.get(id);return {id,cells:[
+    '<strong>'+esc(c?.name||"Unresolved manufacturer")+'</strong>',esc(c?.fei||"FEI not provided"),
+    esc(country(c?.reportedCountry||"Unknown")),'<strong>'+num(n)+'</strong>',tag("View company")]
+  }});
+  const aliases=(p.alternateDescriptions||[]).map(x=>'<div class="int-listentry"><span>'+esc(x.description)+'</span><strong>'+num(x.count)+'</strong></div>').join("");
+  el("int-products").innerHTML='<div class="int-wrap">'+breadcrumb("products",code)+
+    '<div class="int-hero"><div><div class="int-kicker">FDA commodity / product code</div><h2>'+esc(code)+' — '+esc(p.description)+'</h2>'+
+    '<p>'+esc(p.category)+' · Observed in FDA import entry-line records</p>'+
+    '<div class="int-small">This is an FDA classification, not a specific FDA-approved medicine, NDC, API, CAS or customs HTSUS code.</div></div>'+
+    tag("Source-verified FDA code")+'</div>'+
+    '<div class="int-stats">'+stat("FDA product-line records",num(p.count))+
+    stat("Reported manufacturer identities",num(p.companyCount))+
+    stat("Manufacturers with FEI",num(p.feiCount))+
+    stat("Reported source countries",num(origins.filter(x=>x[0]!=="Unknown").length))+'</div>'+
+    '<div class="int-actions"><button class="int-action" data-tariff-product="'+esc(code)+'">Review U.S. tariff rules →</button>'+
+    '<a class="int-action" href="'+productBuilder+'" target="_blank" rel="noopener">FDA code definitions ↗</a></div>'+
+    '<div class="int-grid"><div class="int-panel"><h3>Companies reporting this FDA classification</h3>'+
+    '<p>Actual same-row manufacturer FEI × FDA code associations across four complete weekly source files.</p>'+
+    linksTable(["Manufacturer as reported","FEI","Country","Records","Open"],rows,x=>'data-int-company="'+esc(x.id)+'"')+'</div>'+
+    '<div class="int-panel"><h3>Observed country of origin</h3><p>These origin values describe FDA import lines, not physical shipping routes.</p>'+
+    bars(intoObj(origins),country,10)+'</div></div>'+
+    '<div class="int-grid"><div class="int-panel"><h3>FDA processing outcomes</h3><p>Not customs, tariffs or material export-control decisions.</p>'+
+    bars(intoObj(dispositions),x=>x,9)+'</div>'+
+    '<div class="int-panel"><h3>Official description variants</h3><p>As reported in the FDA source for this single code.</p>'+aliases+
+    '<p style="margin-top:14px">Observed source periods: '+esc(weeks.map(x=>x[0]).sort().join(", "))+'</p></div></div>'+
+    evidences()+'</div>';
+}
+async function route(){
+  const hash=decodeURIComponent(location.hash.replace(/^#\/?/,""));
+  if(!/^(companies|products|company\/|product\/)/.test(hash))return;
+  const parts=hash.split("/"),profile=parts.length>1;
+  const kind=parts[0]==="company"?"companies":parts[0]==="product"?"products":parts[0];
+  routing=true;
+  const button=el("nav-"+kind);
+  button?.click();
+  routing=false;
+  const area=el("int-"+kind);
+  area.innerHTML='<div class="int-skeleton">Loading source-verified FDA intelligence…</div>';
+  try{
+    await ensure();
+    if(location.hash!== "#/"+hash)return;
+    if(profile){
+      if(kind==="companies")await companyProfile(parts.slice(1).join("/"));
+      else await productProfile(parts.slice(1).join("/"));
+    }else directory(kind);
+  }catch(e){
+    area.innerHTML='<div class="int-alert"><strong>Unable to load verified data.</strong> '+esc(e.message)+
+      '. This section cannot be represented as complete until the source index is published.</div>';
+  }
+}
+["companies","products"].forEach(kind=>{
+  el("nav-"+kind)?.addEventListener("click",()=>{if(!routing)url(kind)});
+});
+document.addEventListener("click",event=>{
+  const t=event.target.closest("[data-int-company],[data-int-product],[data-back],[data-pager],[data-int-route],[data-tariff-company],[data-tariff-product]");
+  if(!t)return;
+  if(t.dataset.intCompany){url("company/"+encodeURIComponent(t.dataset.intCompany));return}
+  if(t.dataset.intProduct){url("product/"+encodeURIComponent(t.dataset.intProduct));return}
+  if(t.dataset.back){url(t.dataset.back);return}
+  if(t.dataset.intRoute){url(t.dataset.intRoute);return}
+  if(t.dataset.pager){
+    const kind=t.dataset.pager,delta=Number(t.dataset.delta)||0;
+    if(kind==="companies")companyPage=Math.max(0,companyPage+delta);
+    else productPage=Math.max(0,productPage+delta);
+    directory(kind);el("int-"+kind).scrollIntoView({block:"start"});return;
+  }
+  if(t.dataset.tariffCompany){
+    const c=companyMap.get(t.dataset.tariffCompany);
+    const origin=c?.topOrigins?.[0]?.value||"";
+    url("tariff?origin="+encodeURIComponent(origin)+"&fei="+encodeURIComponent(c?.fei||""));
+    return;
+  }
+  if(t.dataset.tariffProduct){
+    const p=productMap.get(t.dataset.tariffProduct),origin=p?.topOrigins?.[0]?.value||"";
+    url("tariff?origin="+encodeURIComponent(origin)+"&fda="+encodeURIComponent(p?.code||""));
+    return;
+  }
+});
+window.addEventListener("hashchange",route);
+if(location.hash.startsWith("#/company")||location.hash.startsWith("#/product"))route();
+})();
