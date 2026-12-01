@@ -156,7 +156,11 @@ async function companyProfile(id){
   const [edges,examples]=await Promise.all([shardFor("companies",id),loadLabels()]);
   const total=edges.reduce((n,x)=>n+x[5],0);
   if(total!==c.count)throw Error("Profile source counts do not reconcile; refusing to render");
-  const productCounts=group(edges,1),origins=group(edges,2),dispositions=group(edges,3),weeks=group(edges,4);
+  const controller=window.ImportDemoDashboard;
+  const scoped=controller?.active?controller.getFilteredRows().filter(r=>r[1]===id)
+     .map(r=>[r[1],r[2],r[3],r[4],r[0]+" "+r[5],r[6]]):edges;
+  const scopedTotal=scoped.reduce((n,r)=>n+r[5],0);
+  const productCounts=group(scoped,1),origins=group(scoped,2),dispositions=group(scoped,3),weeks=group(scoped,4);
   const rows=productCounts.map(([code,n])=>{const p=productMap.get(code);return {id:code,cells:[
      '<strong>'+esc(code)+'</strong>',esc(p?.description||"Unverified FDA code"),
      esc(p?.category||"Not classified"),'<strong>'+num(n)+'</strong>',tag("Open code profile")]
@@ -165,12 +169,12 @@ async function companyProfile(id){
   el("int-companies").innerHTML='<div class="int-wrap">'+breadcrumb("companies",c.name)+
     '<div class="int-hero"><div><div class="int-kicker">Company / FDA manufacturer identity</div><h2>'+esc(c.name)+'</h2>'+
     '<p>Reported manufacturer country: '+esc(country(c.reportedCountry))+' · '+esc(c.fei?'FDA Manufacturer FEI '+c.fei:'FEI not provided')+
-    '</p><div class="int-small">Record scope: complete October FDA W40–W43 selected-industry cohort. This page is not a corporate parent profile.</div></div>'+
+    '</p><div class="int-small">Record scope: '+esc(controller?.active?"CURRENT GLOBAL FILTERS ("+controller.filters.period+")":"October 2026 selected FDA archive")+'. Verified FDA manufacturer identity; not a corporate-parent profile.</div></div>'+
     tag(c.identityStatus,c.fei?'':'secondary')+'</div>'+
-    '<div class="int-stats">'+stat("FDA product-line records",num(c.count))+stat("Observed FDA product codes",num(c.productCodeCount))+
+    '<div class="int-stats">'+stat("Matched FDA product-line records",num(scopedTotal))+stat("Matched FDA product codes",num(productCounts.length))+
     stat("Reported origin countries",num(origins.filter(x=>x[0]!=="Unknown").length))+stat("Manufacturer identifier",esc(c.fei||"Not available"))+'</div>'+
     '<div class="int-actions"><button class="int-action" data-int-route="products">Explore all FDA product codes</button><button class="int-action" data-tariff-company="'+esc(id)+'">Screen U.S. tariff rules →</button></div>'+
-    '<div class="int-grid"><div class="int-panel"><h3>FDA product-code portfolio</h3><p>Verified intersections within original entry-line records, not a list of approved commercial products.</p>'+
+    '<div class="int-grid"><div class="int-panel"><h3>FDA product-code portfolio</h3><p>Verified, globally filtered company × FDA code intersections; not a list of approved commercial products.</p>'+
     linksTable(["FDA code","Source description","FDA industry","Records","Open"],rows,x=>'data-int-product="'+esc(x.id)+'"')+'</div>'+
     '<div class="int-panel"><h3>Observed source countries</h3><p>FDA-reported country of origin, not validated customs origin or the location of this manufacturer.</p>'+
     bars(intoObj(origins),country,10)+'</div></div>'+
@@ -185,7 +189,11 @@ async function productProfile(code){
   const [edges,examples]=await Promise.all([shardFor("products",code),loadLabels()]);
   const total=edges.reduce((n,x)=>n+x[5],0);
   if(total!==p.count)throw Error("FDA product-code counts do not reconcile; refusing to render");
-  const companiesList=group(edges,0),origins=group(edges,2),dispositions=group(edges,3),weeks=group(edges,4);
+  const controller=window.ImportDemoDashboard;
+  const scoped=controller?.active?controller.getFilteredRows().filter(r=>r[2]===code)
+     .map(r=>[r[1],r[2],r[3],r[4],r[0]+" "+r[5],r[6]]):edges;
+  const scopedTotal=scoped.reduce((n,r)=>n+r[5],0);
+  const companiesList=group(scoped,0),origins=group(scoped,2),dispositions=group(scoped,3),weeks=group(scoped,4);
   const rows=companiesList.map(([id,n])=>{const c=companyMap.get(id);return {id,cells:[
     '<strong>'+esc(c?.name||"Unresolved manufacturer")+'</strong>',esc(c?.fei||"FEI not provided"),
     esc(country(c?.reportedCountry||"Unknown")),'<strong>'+num(n)+'</strong>',tag("View company")]
@@ -194,17 +202,17 @@ async function productProfile(code){
   el("int-products").innerHTML='<div class="int-wrap">'+breadcrumb("products",code)+
     '<div class="int-hero"><div><div class="int-kicker">FDA commodity / product code</div><h2>'+esc(code)+' — '+esc(p.description)+'</h2>'+
     '<p>'+esc(p.category)+' · Observed in FDA import entry-line records</p>'+
-    '<div class="int-small">This is an FDA classification, not a specific FDA-approved medicine, NDC, API, CAS or customs HTSUS code.</div></div>'+
+    '<div class="int-small">This is an FDA classification, not a specific NDA/NDC, API, CAS or HTSUS code. '+esc(controller?.active?"Counts reflect the current global source filters ("+controller.filters.period+").":"October 2026 source scope.")+'</div></div>'+
     tag("Source-verified FDA code")+'</div>'+
-    '<div class="int-stats">'+stat("FDA product-line records",num(p.count))+
-    stat("Reported manufacturer identities",num(p.companyCount))+
-    stat("Manufacturers with FEI",num(p.feiCount))+
+    '<div class="int-stats">'+stat("Matched FDA product-line records",num(scopedTotal))+
+    stat("Matched manufacturer identities",num(companiesList.length))+
+    stat("Matched manufacturers with FEI",num(companiesList.filter(([id])=>id.startsWith("FEI:")).length))+
     stat("Reported source countries",num(origins.filter(x=>x[0]!=="Unknown").length))+'</div>'+
     (code==="65NCY64"?'<div class="int-alert"><strong>Potential specialty-pharmaceutical review:</strong> Commerce\&#39;s September 23, 2026 notice identifies nuclear medicines among possible specialty treatment categories. This FDA radioactive-agent code does not itself prove product qualification or any tariff exemption. See the <a href="https://www.govinfo.gov/content/pkg/FR-2026-09-23/html/2026-19498.htm" target="_blank" rel="noopener">official Commerce definition</a>.</div>':'')+
     '<div class="int-actions"><button class="int-action" data-tariff-product="'+esc(code)+'">Review U.S. tariff rules →</button>'+
     '<a class="int-action" href="'+productBuilder+'" target="_blank" rel="noopener">FDA code definitions ↗</a></div>'+
     '<div class="int-grid"><div class="int-panel"><h3>Companies reporting this FDA classification</h3>'+
-    '<p>Actual same-row manufacturer FEI × FDA code associations across four complete weekly source files.</p>'+
+    '<p>Actual, globally filtered same-row FDA manufacturer FEI × FDA product-code observations. October source integrity verified; historical archive records shown only when fully validated.</p>'+
     linksTable(["Manufacturer as reported","FEI","Country","Records","Open"],rows,x=>'data-int-company="'+esc(x.id)+'"')+'</div>'+
     '<div class="int-panel"><h3>Observed country of origin</h3><p>These origin values describe FDA import lines, not physical shipping routes.</p>'+
     bars(intoObj(origins),country,10)+'</div></div>'+
@@ -294,6 +302,9 @@ async function renderFeatured(){
 }
 renderFeatured();
 
+window.addEventListener("pharm3r:filtered",()=>{
+ if(/^#\/(?:companies|company\/|products|product\/)/.test(location.hash))route();
+});
 window.addEventListener("hashchange",route);
 if(/^#\/(?:companies|company\/|products|product\/)/.test(location.hash))route();
 })();
