@@ -2702,5 +2702,3776 @@
     "No Stago SKU, FDA product code, shipment or ACE PGA flag is assigned an HTSUS code."
   ],
   "statistical_10_digit_rows": 94,
-  "reference_rows": 125
+  "reference_rows": 125,
+  "historical_archive_documents": {
+    "source_release_list_url": "https://hts.usitc.gov/reststop/releaseList",
+    "source_release_list_sha256": "7a0ecc1aed6d9e54d10c483bd6d73b893ee0f0c01bcc37ff1c1e8f19671bbb6c",
+    "published_release_count": 186,
+    "release_inventory_count": 180,
+    "requested_chapter_documents": 10,
+    "verified_chapter_documents": 10,
+    "records": [
+      {
+        "release": "2025HTSRev32",
+        "release_title": "Revision 32 (2025)",
+        "release_start_date": "12/05/2025",
+        "release_end_date": "12/31/2025",
+        "chapter": "38",
+        "source_url": "https://hts.usitc.gov/reststop/file?filename=Chapter+38&release=2025HTSRev32",
+        "status": "verified_dated_official_chapter_pdf",
+        "records": [
+          {
+            "htsus": "3822",
+            "digits": "3822",
+            "source_pdf_pages": [
+              1,
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.11.00",
+            "digits": "38221100",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.12.00",
+            "digits": "38221200",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.13.00",
+            "digits": "38221300",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.19.00",
+            "digits": "38221900",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.90.00",
+            "digits": "38229000",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          }
+        ],
+        "http_status": 200,
+        "source_bytes": 1386777,
+        "source_sha256": "5cf3843e939b88eb3431bc8b5dbff6e6d2a7dfad1c238eb84357d08ca3eb5e2f",
+        "pages": 32,
+        "release_header_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "reference_records": 6
+      },
+      {
+        "release": "2025HTSRev32",
+        "release_title": "Revision 32 (2025)",
+        "release_start_date": "12/05/2025",
+        "release_end_date": "12/31/2025",
+        "chapter": "90",
+        "source_url": "https://hts.usitc.gov/reststop/file?filename=Chapter+90&release=2025HTSRev32",
+        "status": "verified_dated_official_chapter_pdf",
+        "records": [
+          {
+            "htsus": "9018",
+            "digits": "9018",
+            "source_pdf_pages": [
+              20,
+              21,
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11",
+            "digits": "901811",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.30",
+            "digits": "90181130",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.60",
+            "digits": "90181160",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.90",
+            "digits": "90181190",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.12.00",
+            "digits": "90181200",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.13.00",
+            "digits": "90181300",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.14.00",
+            "digits": "90181400",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19",
+            "digits": "901819",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.40",
+            "digits": "90181940",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.55",
+            "digits": "90181955",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.75",
+            "digits": "90181975",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.95",
+            "digits": "90181995",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.20.00",
+            "digits": "90182000",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.31.00",
+            "digits": "90183100",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.32.00",
+            "digits": "90183200",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.39.00",
+            "digits": "90183900",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.41.00",
+            "digits": "90184100",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49",
+            "digits": "901849",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49.40",
+            "digits": "90184940",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49.80",
+            "digits": "90184980",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.50.00",
+            "digits": "90185000",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90",
+            "digits": "901890",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.10",
+            "digits": "90189010",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.20",
+            "digits": "90189020",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.30",
+            "digits": "90189030",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.40",
+            "digits": "90189040",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.50",
+            "digits": "90189050",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.60",
+            "digits": "90189060",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.64",
+            "digits": "90189064",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.68",
+            "digits": "90189068",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.75",
+            "digits": "90189075",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.80",
+            "digits": "90189080",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027",
+            "digits": "9027",
+            "source_pdf_pages": [
+              29,
+              30,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10",
+            "digits": "902710",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.20",
+            "digits": "90271020",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.40",
+            "digits": "90271040",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.60",
+            "digits": "90271060",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20",
+            "digits": "902720",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20.50",
+            "digits": "90272050",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20.80",
+            "digits": "90272080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30",
+            "digits": "902730",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30.40",
+            "digits": "90273040",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30.80",
+            "digits": "90273080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50",
+            "digits": "902750",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.10",
+            "digits": "90275010",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.40",
+            "digits": "90275040",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.80",
+            "digits": "90275080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.81",
+            "digits": "902781",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.81.00",
+            "digits": "90278100",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89",
+            "digits": "902789",
+            "source_pdf_pages": [
+              30,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.25",
+            "digits": "90278925",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.45",
+            "digits": "90278945",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.80",
+            "digits": "90278980",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90",
+            "digits": "902790",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.20",
+            "digits": "90279020",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.45",
+            "digits": "90279045",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.54",
+            "digits": "90279054",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.56",
+            "digits": "90279056",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.59",
+            "digits": "90279059",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.64",
+            "digits": "90279064",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.68",
+            "digits": "90279068",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.84",
+            "digits": "90279084",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.88",
+            "digits": "90279088",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          }
+        ],
+        "http_status": 200,
+        "source_bytes": 1010678,
+        "source_sha256": "cb1b772d749286024019045af0eb7c4f4dd07017288e86e6e964e2939b88d9d1",
+        "pages": 40,
+        "release_header_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "reference_records": 64
+      },
+      {
+        "release": "2026HTSRev3",
+        "release_title": "Revision 3 (2026)",
+        "release_start_date": "02/12/2026",
+        "release_end_date": "02/25/2026",
+        "chapter": "38",
+        "source_url": "https://hts.usitc.gov/reststop/file?filename=Chapter+38&release=2026HTSRev3",
+        "status": "verified_dated_official_chapter_pdf",
+        "records": [
+          {
+            "htsus": "3822",
+            "digits": "3822",
+            "source_pdf_pages": [
+              1,
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.11.00",
+            "digits": "38221100",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.12.00",
+            "digits": "38221200",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.13.00",
+            "digits": "38221300",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.19.00",
+            "digits": "38221900",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.90.00",
+            "digits": "38229000",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          }
+        ],
+        "http_status": 200,
+        "source_bytes": 1387075,
+        "source_sha256": "d03063e156bfb1a717cd5577f6f0aaef1fd64f7f0a831101b3eaede9cfabd7fc",
+        "pages": 32,
+        "release_header_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "reference_records": 6
+      },
+      {
+        "release": "2026HTSRev3",
+        "release_title": "Revision 3 (2026)",
+        "release_start_date": "02/12/2026",
+        "release_end_date": "02/25/2026",
+        "chapter": "90",
+        "source_url": "https://hts.usitc.gov/reststop/file?filename=Chapter+90&release=2026HTSRev3",
+        "status": "verified_dated_official_chapter_pdf",
+        "records": [
+          {
+            "htsus": "9018",
+            "digits": "9018",
+            "source_pdf_pages": [
+              20,
+              21,
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11",
+            "digits": "901811",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.30",
+            "digits": "90181130",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.60",
+            "digits": "90181160",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.90",
+            "digits": "90181190",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.12.00",
+            "digits": "90181200",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.13.00",
+            "digits": "90181300",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.14.00",
+            "digits": "90181400",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19",
+            "digits": "901819",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.40",
+            "digits": "90181940",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.55",
+            "digits": "90181955",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.75",
+            "digits": "90181975",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.95",
+            "digits": "90181995",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.20.00",
+            "digits": "90182000",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.31.00",
+            "digits": "90183100",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.32.00",
+            "digits": "90183200",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.39.00",
+            "digits": "90183900",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.41.00",
+            "digits": "90184100",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49",
+            "digits": "901849",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49.40",
+            "digits": "90184940",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49.80",
+            "digits": "90184980",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.50.00",
+            "digits": "90185000",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90",
+            "digits": "901890",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.10",
+            "digits": "90189010",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.20",
+            "digits": "90189020",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.30",
+            "digits": "90189030",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.40",
+            "digits": "90189040",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.50",
+            "digits": "90189050",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.60",
+            "digits": "90189060",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.64",
+            "digits": "90189064",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.68",
+            "digits": "90189068",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.75",
+            "digits": "90189075",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.80",
+            "digits": "90189080",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027",
+            "digits": "9027",
+            "source_pdf_pages": [
+              29,
+              30,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10",
+            "digits": "902710",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.20",
+            "digits": "90271020",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.40",
+            "digits": "90271040",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.60",
+            "digits": "90271060",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20",
+            "digits": "902720",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20.50",
+            "digits": "90272050",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20.80",
+            "digits": "90272080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30",
+            "digits": "902730",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30.40",
+            "digits": "90273040",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30.80",
+            "digits": "90273080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50",
+            "digits": "902750",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.10",
+            "digits": "90275010",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.40",
+            "digits": "90275040",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.80",
+            "digits": "90275080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.81",
+            "digits": "902781",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.81.00",
+            "digits": "90278100",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89",
+            "digits": "902789",
+            "source_pdf_pages": [
+              30,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.25",
+            "digits": "90278925",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.45",
+            "digits": "90278945",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.80",
+            "digits": "90278980",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90",
+            "digits": "902790",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.20",
+            "digits": "90279020",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.45",
+            "digits": "90279045",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.54",
+            "digits": "90279054",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.56",
+            "digits": "90279056",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.59",
+            "digits": "90279059",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.64",
+            "digits": "90279064",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.68",
+            "digits": "90279068",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.84",
+            "digits": "90279084",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.88",
+            "digits": "90279088",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          }
+        ],
+        "http_status": 200,
+        "source_bytes": 1010720,
+        "source_sha256": "68b79dcdfedbf06123118a7f650589f19220e4a11268cc0d52a2b6995df5157e",
+        "pages": 40,
+        "release_header_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "reference_records": 64
+      },
+      {
+        "release": "2026HTSRev4",
+        "release_title": "Revision 4 (2026)",
+        "release_start_date": "02/25/2026",
+        "release_end_date": "04/08/2026",
+        "chapter": "38",
+        "source_url": "https://hts.usitc.gov/reststop/file?filename=Chapter+38&release=2026HTSRev4",
+        "status": "verified_dated_official_chapter_pdf",
+        "records": [
+          {
+            "htsus": "3822",
+            "digits": "3822",
+            "source_pdf_pages": [
+              1,
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.11.00",
+            "digits": "38221100",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.12.00",
+            "digits": "38221200",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.13.00",
+            "digits": "38221300",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.19.00",
+            "digits": "38221900",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.90.00",
+            "digits": "38229000",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          }
+        ],
+        "http_status": 200,
+        "source_bytes": 1387080,
+        "source_sha256": "9f748bd64813e3a8cca67d36f8b0e4d3ef223b15b1c0833410d970679710f463",
+        "pages": 32,
+        "release_header_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "reference_records": 6
+      },
+      {
+        "release": "2026HTSRev4",
+        "release_title": "Revision 4 (2026)",
+        "release_start_date": "02/25/2026",
+        "release_end_date": "04/08/2026",
+        "chapter": "90",
+        "source_url": "https://hts.usitc.gov/reststop/file?filename=Chapter+90&release=2026HTSRev4",
+        "status": "verified_dated_official_chapter_pdf",
+        "records": [
+          {
+            "htsus": "9018",
+            "digits": "9018",
+            "source_pdf_pages": [
+              20,
+              21,
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11",
+            "digits": "901811",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.30",
+            "digits": "90181130",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.60",
+            "digits": "90181160",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.90",
+            "digits": "90181190",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.12.00",
+            "digits": "90181200",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.13.00",
+            "digits": "90181300",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.14.00",
+            "digits": "90181400",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19",
+            "digits": "901819",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.40",
+            "digits": "90181940",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.55",
+            "digits": "90181955",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.75",
+            "digits": "90181975",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.95",
+            "digits": "90181995",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.20.00",
+            "digits": "90182000",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.31.00",
+            "digits": "90183100",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.32.00",
+            "digits": "90183200",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.39.00",
+            "digits": "90183900",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.41.00",
+            "digits": "90184100",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49",
+            "digits": "901849",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49.40",
+            "digits": "90184940",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49.80",
+            "digits": "90184980",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.50.00",
+            "digits": "90185000",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90",
+            "digits": "901890",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.10",
+            "digits": "90189010",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.20",
+            "digits": "90189020",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.30",
+            "digits": "90189030",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.40",
+            "digits": "90189040",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.50",
+            "digits": "90189050",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.60",
+            "digits": "90189060",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.64",
+            "digits": "90189064",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.68",
+            "digits": "90189068",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.75",
+            "digits": "90189075",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.80",
+            "digits": "90189080",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027",
+            "digits": "9027",
+            "source_pdf_pages": [
+              29,
+              30,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10",
+            "digits": "902710",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.20",
+            "digits": "90271020",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.40",
+            "digits": "90271040",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.60",
+            "digits": "90271060",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20",
+            "digits": "902720",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20.50",
+            "digits": "90272050",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20.80",
+            "digits": "90272080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30",
+            "digits": "902730",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30.40",
+            "digits": "90273040",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30.80",
+            "digits": "90273080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50",
+            "digits": "902750",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.10",
+            "digits": "90275010",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.40",
+            "digits": "90275040",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.80",
+            "digits": "90275080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.81",
+            "digits": "902781",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.81.00",
+            "digits": "90278100",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89",
+            "digits": "902789",
+            "source_pdf_pages": [
+              30,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.25",
+            "digits": "90278925",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.45",
+            "digits": "90278945",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.80",
+            "digits": "90278980",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90",
+            "digits": "902790",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.20",
+            "digits": "90279020",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.45",
+            "digits": "90279045",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.54",
+            "digits": "90279054",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.56",
+            "digits": "90279056",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.59",
+            "digits": "90279059",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.64",
+            "digits": "90279064",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.68",
+            "digits": "90279068",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.84",
+            "digits": "90279084",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.88",
+            "digits": "90279088",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          }
+        ],
+        "http_status": 200,
+        "source_bytes": 1010505,
+        "source_sha256": "9f33862200717fabbb7d2ffe361f31f7d5a8417f87761b53cb7abf6c0058c733",
+        "pages": 40,
+        "release_header_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "reference_records": 64
+      },
+      {
+        "release": "2026HTSRev20",
+        "release_title": "Revision 20 (2026)",
+        "release_start_date": "09/28/2026",
+        "release_end_date": "10/09/2026",
+        "chapter": "38",
+        "source_url": "https://hts.usitc.gov/reststop/file?filename=Chapter+38&release=2026HTSRev20",
+        "status": "verified_dated_official_chapter_pdf",
+        "records": [
+          {
+            "htsus": "3822",
+            "digits": "3822",
+            "source_pdf_pages": [
+              1,
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.11.00",
+            "digits": "38221100",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.12.00",
+            "digits": "38221200",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.13.00",
+            "digits": "38221300",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.19.00",
+            "digits": "38221900",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.90.00",
+            "digits": "38229000",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          }
+        ],
+        "http_status": 200,
+        "source_bytes": 1358230,
+        "source_sha256": "9a74ea57cdfaaddb82b2a6dfcd7850f98621d8c9fb1dbbfc562bf9f219853e2b",
+        "pages": 32,
+        "release_header_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "reference_records": 6
+      },
+      {
+        "release": "2026HTSRev20",
+        "release_title": "Revision 20 (2026)",
+        "release_start_date": "09/28/2026",
+        "release_end_date": "10/09/2026",
+        "chapter": "90",
+        "source_url": "https://hts.usitc.gov/reststop/file?filename=Chapter+90&release=2026HTSRev20",
+        "status": "verified_dated_official_chapter_pdf",
+        "records": [
+          {
+            "htsus": "9018",
+            "digits": "9018",
+            "source_pdf_pages": [
+              20,
+              21,
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11",
+            "digits": "901811",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.30",
+            "digits": "90181130",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.60",
+            "digits": "90181160",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.90",
+            "digits": "90181190",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.12.00",
+            "digits": "90181200",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.13.00",
+            "digits": "90181300",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.14.00",
+            "digits": "90181400",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19",
+            "digits": "901819",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.40",
+            "digits": "90181940",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.55",
+            "digits": "90181955",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.75",
+            "digits": "90181975",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.95",
+            "digits": "90181995",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.20.00",
+            "digits": "90182000",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.31.00",
+            "digits": "90183100",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.32.00",
+            "digits": "90183200",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.39.00",
+            "digits": "90183900",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.41.00",
+            "digits": "90184100",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49",
+            "digits": "901849",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49.40",
+            "digits": "90184940",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49.80",
+            "digits": "90184980",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.50.00",
+            "digits": "90185000",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90",
+            "digits": "901890",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.10",
+            "digits": "90189010",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.20",
+            "digits": "90189020",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.30",
+            "digits": "90189030",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.40",
+            "digits": "90189040",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.50",
+            "digits": "90189050",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.60",
+            "digits": "90189060",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.64",
+            "digits": "90189064",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.68",
+            "digits": "90189068",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.75",
+            "digits": "90189075",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.80",
+            "digits": "90189080",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027",
+            "digits": "9027",
+            "source_pdf_pages": [
+              29,
+              30,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10",
+            "digits": "902710",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.20",
+            "digits": "90271020",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.40",
+            "digits": "90271040",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.60",
+            "digits": "90271060",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20",
+            "digits": "902720",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20.50",
+            "digits": "90272050",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20.80",
+            "digits": "90272080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30",
+            "digits": "902730",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30.40",
+            "digits": "90273040",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30.80",
+            "digits": "90273080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50",
+            "digits": "902750",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.10",
+            "digits": "90275010",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.40",
+            "digits": "90275040",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.80",
+            "digits": "90275080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.81",
+            "digits": "902781",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.81.00",
+            "digits": "90278100",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89",
+            "digits": "902789",
+            "source_pdf_pages": [
+              30,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.25",
+            "digits": "90278925",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.45",
+            "digits": "90278945",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.80",
+            "digits": "90278980",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90",
+            "digits": "902790",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.20",
+            "digits": "90279020",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.45",
+            "digits": "90279045",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.54",
+            "digits": "90279054",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.56",
+            "digits": "90279056",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.59",
+            "digits": "90279059",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.64",
+            "digits": "90279064",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.68",
+            "digits": "90279068",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.84",
+            "digits": "90279084",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.88",
+            "digits": "90279088",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          }
+        ],
+        "http_status": 200,
+        "source_bytes": 961527,
+        "source_sha256": "45fedc7a0bb60c5e6d63e0880c7a4717890397bcfb1a590784a2ae0600abad27",
+        "pages": 40,
+        "release_header_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "reference_records": 64
+      },
+      {
+        "release": "2026HTSRev23",
+        "release_title": "Revision 23 (2026)",
+        "release_start_date": "11/10/2026",
+        "release_end_date": null,
+        "chapter": "38",
+        "source_url": "https://hts.usitc.gov/reststop/file?filename=Chapter+38&release=2026HTSRev23",
+        "status": "verified_dated_official_chapter_pdf",
+        "records": [
+          {
+            "htsus": "3822",
+            "digits": "3822",
+            "source_pdf_pages": [
+              1,
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.11.00",
+            "digits": "38221100",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.12.00",
+            "digits": "38221200",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.13.00",
+            "digits": "38221300",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.19.00",
+            "digits": "38221900",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "3822.90.00",
+            "digits": "38229000",
+            "source_pdf_pages": [
+              18
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          }
+        ],
+        "http_status": 200,
+        "source_bytes": 1358105,
+        "source_sha256": "450a234fc516f7d5167a0f9c196f22089381c51b3a23340b92efeafdda9ce261",
+        "pages": 32,
+        "release_header_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "reference_records": 6
+      },
+      {
+        "release": "2026HTSRev23",
+        "release_title": "Revision 23 (2026)",
+        "release_start_date": "11/10/2026",
+        "release_end_date": null,
+        "chapter": "90",
+        "source_url": "https://hts.usitc.gov/reststop/file?filename=Chapter+90&release=2026HTSRev23",
+        "status": "verified_dated_official_chapter_pdf",
+        "records": [
+          {
+            "htsus": "9018",
+            "digits": "9018",
+            "source_pdf_pages": [
+              20,
+              21,
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11",
+            "digits": "901811",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.30",
+            "digits": "90181130",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.60",
+            "digits": "90181160",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.11.90",
+            "digits": "90181190",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.12.00",
+            "digits": "90181200",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.13.00",
+            "digits": "90181300",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.14.00",
+            "digits": "90181400",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19",
+            "digits": "901819",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.40",
+            "digits": "90181940",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.55",
+            "digits": "90181955",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.75",
+            "digits": "90181975",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.19.95",
+            "digits": "90181995",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.20.00",
+            "digits": "90182000",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.31.00",
+            "digits": "90183100",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.32.00",
+            "digits": "90183200",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.39.00",
+            "digits": "90183900",
+            "source_pdf_pages": [
+              20
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.41.00",
+            "digits": "90184100",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49",
+            "digits": "901849",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49.40",
+            "digits": "90184940",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.49.80",
+            "digits": "90184980",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.50.00",
+            "digits": "90185000",
+            "source_pdf_pages": [
+              21
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90",
+            "digits": "901890",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.10",
+            "digits": "90189010",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.20",
+            "digits": "90189020",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.30",
+            "digits": "90189030",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.40",
+            "digits": "90189040",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.50",
+            "digits": "90189050",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.60",
+            "digits": "90189060",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.64",
+            "digits": "90189064",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.68",
+            "digits": "90189068",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.75",
+            "digits": "90189075",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9018.90.80",
+            "digits": "90189080",
+            "source_pdf_pages": [
+              22
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027",
+            "digits": "9027",
+            "source_pdf_pages": [
+              29,
+              30,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10",
+            "digits": "902710",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.20",
+            "digits": "90271020",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.40",
+            "digits": "90271040",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.10.60",
+            "digits": "90271060",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20",
+            "digits": "902720",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20.50",
+            "digits": "90272050",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.20.80",
+            "digits": "90272080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30",
+            "digits": "902730",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30.40",
+            "digits": "90273040",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.30.80",
+            "digits": "90273080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50",
+            "digits": "902750",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.10",
+            "digits": "90275010",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.40",
+            "digits": "90275040",
+            "source_pdf_pages": [
+              29,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.50.80",
+            "digits": "90275080",
+            "source_pdf_pages": [
+              29
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.81",
+            "digits": "902781",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.81.00",
+            "digits": "90278100",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89",
+            "digits": "902789",
+            "source_pdf_pages": [
+              30,
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.25",
+            "digits": "90278925",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.45",
+            "digits": "90278945",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.89.80",
+            "digits": "90278980",
+            "source_pdf_pages": [
+              30
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90",
+            "digits": "902790",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.20",
+            "digits": "90279020",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.45",
+            "digits": "90279045",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.54",
+            "digits": "90279054",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.56",
+            "digits": "90279056",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.59",
+            "digits": "90279059",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.64",
+            "digits": "90279064",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.68",
+            "digits": "90279068",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.84",
+            "digits": "90279084",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          },
+          {
+            "htsus": "9027.90.88",
+            "digits": "90279088",
+            "source_pdf_pages": [
+              31
+            ],
+            "rate_text_verified": false,
+            "product_assignment_verified": false
+          }
+        ],
+        "http_status": 200,
+        "source_bytes": 961536,
+        "source_sha256": "77eb9909559d44bd1e09041fad132ea96c73fe4f7dab6bc7c1805b79f430538e",
+        "pages": 40,
+        "release_header_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "reference_records": 64
+      }
+    ],
+    "limitations": "Official historical chapter document and native code/page markers, not normalized historical tariff rate tables. Additional duties, origin conditions and legal effect require original release notes and applicable Chapter 99; no Stago product or shipment classification."
+  }
 }

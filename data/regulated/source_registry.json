@@ -466,6 +466,18 @@
       "matched_rows": 1,
       "evidence_role": "Dated subject-device family material description",
       "limitations": "Historical family-level material evidence only; no current product-specific formulation or import, tariff, exemption, protected species or permit determination."
+    },
+    {
+      "id": "usitc-dated-chapter-archives",
+      "authority": "USITC",
+      "name": "Original dated HTS chapter PDFs (38 and 90)",
+      "url": "https://hts.usitc.gov/download/archive",
+      "source_period": "2025 Rev 32; 2026 Rev 3, 4, 20, 23",
+      "status": "verified_requested_historical_documents",
+      "source_rows": 10,
+      "matched_rows": 10,
+      "evidence_role": "Exact dated publication and source-page classification reference",
+      "limitations": "Official historical chapter document and native code/page markers, not normalized historical tariff rate tables. Additional duties, origin conditions and legal effect require original release notes and applicable Chapter 99; no Stago product or shipment classification."
     }
   ],
   "published_data_rule": "Do not mark a source healthy solely because its script exists; no implied zeros for inaccessible source files."

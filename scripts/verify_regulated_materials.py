@@ -213,3 +213,11 @@ for row in family["records"]:
     assert row["source_pdf_sha256"]==next(x["pdf_sha256"] for x in original_fda_docs["documents"] if x["k_number"]==row["fda_k_number"])
     assert not any(row[k] for k in ("exact_current_REF_formulation_verified","physical_shipment_verified","biological_geographic_origin_verified","permit_or_exemption_verified"))
 print("PASS: additional dated FDA family evidence and strict non-promotion")
+
+archive=htsref["historical_archive_documents"]
+assert archive["requested_chapter_documents"]==archive["verified_chapter_documents"]==len(archive["records"])==10
+assert len({(x["release"],x["chapter"]) for x in archive["records"]})==10
+for row in archive["records"]:
+    assert row["status"]=="verified_dated_official_chapter_pdf" and len(row["source_sha256"])==64 and row["release_header_pages"]
+    assert all(not x["rate_text_verified"] and not x["product_assignment_verified"] for x in row["records"])
+print("PASS: historical original HTS archive provenance")

@@ -253,6 +253,11 @@
       table(["HTSUS / description","Published general","Published special / other"],rows.map(x=>{const own=x.published_duty_columns||{},parent=x.parent_published_duty_columns||{};return '<tr><td><strong>'+esc(x.htsus)+'</strong>'+esc(x.description)+'</td><td>'+esc(own.general||parent.general||"Not stated")+(own.general?"":parent.general?'<small>Parent '+esc(x.parent_rate_hts8)+'</small>':"")+'</td><td>'+esc(own.special||parent.special||"Not stated")+'<small>'+esc(own.other||parent.other||"Not stated")+'</small></td></tr>'}))+'</details><p class="small">'+sourceLink(d.export_diagnostic?.url,"Original USITC export")+'</p></div>',
       "Classification screen only — not a legal tariff or PGA determination");
   }
+  function archivedHtsCard(){
+    const h=all("htsReference").historical_archive_documents||{};
+    const rows=(h.records||[]).filter(x=>x.status==="verified_dated_official_chapter_pdf");
+    return card("Original historical HTS archive documents",'<div class="card-pad"><p><strong>'+num(rows.length)+' / '+num(h.requested_chapter_documents)+'</strong> selected chapter PDFs downloaded, hashed and matched to their exact release headers.</p><p class="small muted">Normalized historical duty rates, additional duties and shipment-specific applicability remain unverified.</p><details><summary>Inspect historical tariff source pages</summary>'+table(["Edition / period","Chapter","Original classification pages"],rows.map(x=>'<tr><td><strong>'+esc(x.release_title)+'</strong><small>'+esc(x.release_start_date||"")+" – "+esc(x.release_end_date||"Current")+'</small></td><td>'+esc(x.chapter)+'<small>'+num(x.pages)+' PDF pages</small></td><td>'+sourceLink(x.source_url,"Original official PDF")+'<small>'+num(x.reference_records)+' native code markers</small><small>'+esc((x.records||[]).filter(y=>["3822","9018","9027"].includes(y.digits)).map(y=>y.htsus+": PDF pages "+y.source_pdf_pages.join(", ")).join(" · "))+'</small></td></tr>'))+'</details><p class="small">'+sourceLink(h.source_release_list_url,"Official release inventory")+'</p></div>',"Five dated editions; source-level verification only");
+  }
   function renderProducts(){
     const a=catalogue();
     const rows=a.slice(state.page*75,(state.page+1)*75).map(p=>
@@ -460,7 +465,7 @@
           ' archive groups successfully scanned (2002 onwards); '+num(blocked.length)+' source archive groups blocked'+
           (blocked.length?' — '+blocked.map(x=>esc(x.period)).join(", "):"")+
           '. Direct FDA refusal records are not a refusal rate: no corresponding same-period denominator has been established.</div>',
-          "Exact manufacturer-FEI final refusal lines, current FDA dictionary mapping, and unresolved historical gaps")+'</section>'+htsReferenceCard();
+          "Exact manufacturer-FEI final refusal lines, current FDA dictionary mapping, and unresolved historical gaps")+'</section>'+htsReferenceCard()+archivedHtsCard();
   }
   function timelineRows(){
     const base=list("history","events").map(e=>({date:String(e.year),name:e.entity,description:e.event,type:"corporate",source:e.source}));

@@ -164,8 +164,8 @@
     {
       "id": "usitc-historical-hts",
       "url": "https://hts.usitc.gov/",
-      "status": "current_export_verified_historical_archives_blocked",
-      "reason": "Official 2026 HTS Revision 23 export validated 35,805 full-source rows, 125 selected heading records, 94 ten-digit records. Five historical JSON archive downloads still return HTTP 403. No shipment classification or duty assigned."
+      "status": "current_export_and_selected_original_historical_chapters_verified",
+      "reason": "Current official USITC export verified. All ten requested original historical chapter PDFs recovered from five releases; exact revision header and source SHA-256 verified. Historical normalized rates and Chapter 99 applicability remain unverified."
     },
     {
       "id": "fda-refusal-charge-reference",
