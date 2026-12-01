@@ -34,27 +34,68 @@
       "product_link_status": "none_verified"
     },
     {
-      "id": "mat-sodium-barbital",
-      "name": "Sodium barbital",
-      "type": "chemical",
+      "id": "mat-bovine-plasma",
+      "name": "Bovine plasma",
+      "type": "biological",
       "categories": [
-        "potential_dea_controlled_salt"
+        "animal_origin_candidate"
+      ],
+      "synonyms": [],
+      "cas": null,
+      "species": "Bos taurus",
+      "source": "https://www.aphis.usda.gov/animal-product-import",
+      "product_link_status": "none_verified"
+    },
+    {
+      "id": "mat-calcium",
+      "name": "Calcium, unspecified form",
+      "type": "chemical_element_reference",
+      "categories": [
+        "documented_2006_FDA_regulatory_reagent_component"
       ],
       "synonyms": [
-        "Barbital sodium"
+        "Calcium"
       ],
       "cas": null,
       "species": null,
-      "source": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.14",
-      "regulatory": {
-        "authority": "DEA",
-        "jurisdiction": "US",
-        "schedule": "requires salt/form-specific assessment",
-        "dea_code": "2145 parent substance",
-        "provision": "21 CFR 1308.14(c) covers applicable salts",
-        "applicability": "not a product-specific determination"
-      },
-      "product_link_status": "none_verified"
+      "source": "https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061805.pdf",
+      "product_link_status": "historical_510k_composition_verified_but_modern_SKU_unverified"
+    },
+    {
+      "id": "mat-heparin",
+      "name": "Heparin",
+      "type": "biological",
+      "categories": [
+        "potential_animal_origin"
+      ],
+      "synonyms": [
+        "UFH",
+        "LMWH"
+      ],
+      "cas": null,
+      "species": null,
+      "candidate_species": [
+        "Sus scrofa",
+        "Bos taurus"
+      ],
+      "source": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "product_link_status": "assay_analyte_only_not_confirmed_ingredient"
+    },
+    {
+      "id": "mat-heparin-inhibitor",
+      "name": "Heparin inhibitor, unspecified",
+      "type": "chemical_functional_class",
+      "categories": [
+        "documented_2006_FDA_regulatory_reagent_component"
+      ],
+      "synonyms": [
+        "Heparin neutralizing component"
+      ],
+      "cas": null,
+      "species": null,
+      "source": "https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061805.pdf",
+      "product_link_status": "historical_510k_composition_verified_but_modern_SKU_unverified",
+      "notes": "Heparin inhibitor is distinct from the analyte heparin; exact inhibitor chemical not identified."
     },
     {
       "id": "mat-human-plasma",
@@ -74,6 +115,21 @@
       "product_link_status": "direct_product_evidence"
     },
     {
+      "id": "mat-phospholipids",
+      "name": "Phospholipids",
+      "type": "chemical_lipid_class",
+      "categories": [
+        "documented_2006_FDA_regulatory_reagent_component"
+      ],
+      "synonyms": [
+        "Phospholipid mixture"
+      ],
+      "cas": null,
+      "species": null,
+      "source": "https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061805.pdf",
+      "product_link_status": "historical_510k_composition_verified_but_modern_SKU_unverified"
+    },
+    {
       "id": "mat-plasma-unknown",
       "name": "Plasma, species not specified",
       "type": "biological",
@@ -90,28 +146,45 @@
       "product_link_status": "documented_component_origin_unknown"
     },
     {
-      "id": "mat-russell-viper-venom",
-      "name": "Russell's viper venom",
+      "id": "mat-porcine-heparin",
+      "name": "Porcine heparin",
       "type": "biological",
       "categories": [
-        "potential_wildlife_origin",
-        "venom_derived_material"
+        "animal_origin_candidate"
+      ],
+      "synonyms": [],
+      "cas": null,
+      "species": "Sus scrofa",
+      "source": "https://www.aphis.usda.gov/animal-product-import",
+      "product_link_status": "none_verified"
+    },
+    {
+      "id": "mat-protein-s",
+      "name": "Protein S",
+      "type": "biological",
+      "categories": [
+        "assay_analyte"
       ],
       "synonyms": [
-        "Dilute Russell's viper venom"
+        "Free protein S"
       ],
       "cas": null,
       "species": null,
-      "candidate_species": [
-        "Daboia russelii",
-        "Daboia siamensis"
-      ],
       "source": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
-      "product_link_status": "assay_principle_only_no_confirmed_ingredient",
-      "regulatory": {
-        "authority": "USFWS/CITES",
-        "applicability": "species, sourcing form and listing date not yet established"
-      }
+      "product_link_status": "assay_analyte_only_not_confirmed_ingredient"
+    },
+    {
+      "id": "mat-rabbit-thromboplastin",
+      "name": "Rabbit brain thromboplastin",
+      "type": "biological",
+      "categories": [
+        "animal_origin_candidate"
+      ],
+      "synonyms": [],
+      "cas": null,
+      "species": "Oryctolagus cuniculus",
+      "source": "https://www.aphis.usda.gov/animal-product-import",
+      "product_link_status": "none_verified"
     },
     {
       "id": "mat-reptilase",
@@ -136,39 +209,31 @@
       }
     },
     {
-      "id": "mat-heparin",
-      "name": "Heparin",
+      "id": "mat-russell-viper-venom",
+      "name": "Russell's viper venom",
       "type": "biological",
       "categories": [
-        "potential_animal_origin"
+        "potential_wildlife_origin",
+        "venom_derived_material"
       ],
       "synonyms": [
-        "UFH",
-        "LMWH"
+        "Dilute Russell's viper venom"
       ],
       "cas": null,
       "species": null,
       "candidate_species": [
-        "Sus scrofa",
-        "Bos taurus"
+        "Daboia russelii",
+        "Daboia siamensis"
       ],
       "source": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
-      "product_link_status": "assay_analyte_only_not_confirmed_ingredient"
-    },
-    {
-      "id": "mat-protein-s",
-      "name": "Protein S",
-      "type": "biological",
-      "categories": [
-        "assay_analyte"
-      ],
-      "synonyms": [
-        "Free protein S"
-      ],
-      "cas": null,
-      "species": null,
-      "source": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
-      "product_link_status": "assay_analyte_only_not_confirmed_ingredient"
+      "product_link_status": "historical_510k_composition_verified_but_modern_SKU_unverified",
+      "regulatory": {
+        "authority": "USFWS/CITES",
+        "applicability": "species, sourcing form and listing date not yet established"
+      },
+      "historical_evidence_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061805.pdf",
+      "historical_evidence_date": "2006-11-29",
+      "notes": "The historical 2006 FDA K061805 Staclot dRVV Screen/Confirm family describes Russell's viper venom as reagent component; exact source species and current SKU formulation remain unresolved."
     },
     {
       "id": "mat-sodium-azide",
@@ -188,44 +253,29 @@
       }
     },
     {
-      "id": "mat-bovine-plasma",
-      "name": "Bovine plasma",
-      "type": "biological",
+      "id": "mat-sodium-barbital",
+      "name": "Sodium barbital",
+      "type": "chemical",
       "categories": [
-        "animal_origin_candidate"
+        "potential_dea_controlled_salt"
       ],
-      "synonyms": [],
-      "cas": null,
-      "species": "Bos taurus",
-      "source": "https://www.aphis.usda.gov/animal-product-import",
-      "product_link_status": "none_verified"
-    },
-    {
-      "id": "mat-porcine-heparin",
-      "name": "Porcine heparin",
-      "type": "biological",
-      "categories": [
-        "animal_origin_candidate"
+      "synonyms": [
+        "Barbital sodium"
       ],
-      "synonyms": [],
       "cas": null,
-      "species": "Sus scrofa",
-      "source": "https://www.aphis.usda.gov/animal-product-import",
-      "product_link_status": "none_verified"
-    },
-    {
-      "id": "mat-rabbit-thromboplastin",
-      "name": "Rabbit brain thromboplastin",
-      "type": "biological",
-      "categories": [
-        "animal_origin_candidate"
-      ],
-      "synonyms": [],
-      "cas": null,
-      "species": "Oryctolagus cuniculus",
-      "source": "https://www.aphis.usda.gov/animal-product-import",
+      "species": null,
+      "source": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.14",
+      "regulatory": {
+        "authority": "DEA",
+        "jurisdiction": "US",
+        "schedule": "requires salt/form-specific assessment",
+        "dea_code": "2145 parent substance",
+        "provision": "21 CFR 1308.14(c) covers applicable salts",
+        "applicability": "not a product-specific determination"
+      },
       "product_link_status": "none_verified"
     }
   ],
-  "critical_note": "Classification of a material does not establish its presence in a specific finished product or that importing the product violates law. Do not infer permits, tariffs, exemptions or wildlife protection status from generic names."
+  "critical_note": "Classification of a material does not establish its presence in a specific finished product or that importing the product violates law. Do not infer permits, tariffs, exemptions or wildlife protection status from generic names.",
+  "verified_historical_fda_K061805_components": 4
 }
