@@ -37,6 +37,11 @@ with urllib.request.urlopen(urllib.request.Request(url50,headers={"User-Agent":"
     raw50=response.read(20000000)
     if response.status!=200:raise RuntimeError("Secondary map geometry unavailable")
 digest50=hashlib.sha256(raw50).hexdigest()
+for specimen in json.loads(raw50)["features"]:
+    pp=specimen["properties"]
+    label=str(pp.get("ADMIN") or pp.get("NAME_EN") or pp.get("NAME") or "").lower()
+    if "taiwan" in label or "norway" in label or "svalbard" in label:
+        print("SOURCE_GEO_COUNTRY_DEBUG",label,{k:pp.get(k) for k in ["ISO_A2","WB_A2","ISO_A2_EH","ADMIN","NAME","SOVEREIGNT","CONTINENT"]},flush=True)
 supplemented=[]
 for candidate in json.loads(raw50)["features"]:
     p=candidate["properties"]
