@@ -1,0 +1,466 @@
+{
+ "source_kind": "510k",
+ "source": "https://api.fda.gov/download.json",
+ "source_record_file": "data/stago/regulatory/510k.json",
+ "source_export_date": "2026-11-30",
+ "records": [
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Incorporated",
+    "k_number": "K130090",
+    "decision_date": "2013-02-12",
+    "device_name": "STA COMPACT MAX",
+    "product_code": "JPA",
+    "city": "Rome",
+    "country_code": "IT"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K061805",
+    "decision_date": "2006-12-06",
+    "device_name": "STA - STACLOT DRVV SCREEN; STA - STACLOT DRVV CONFIRM",
+    "product_code": "GIR",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K120014",
+    "decision_date": "2013-03-14",
+    "device_name": "STA- COAG CONTROL (N+ABN) PLUS",
+    "product_code": "GGN",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K061803",
+    "decision_date": "2006-07-28",
+    "device_name": "STA - CONTROL LA 1+2",
+    "product_code": "GGC",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Hemosonics, LLC",
+    "k_number": "K230461",
+    "decision_date": "2023-03-24",
+    "device_name": "Quantra Hemostasis Analyzer",
+    "product_code": "QFR",
+    "city": "Durham",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K010324",
+    "decision_date": "2001-04-09",
+    "device_name": "STA-QUALITY HBPM/LMWH KIT",
+    "product_code": "GGN",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Hemosonics, LLC",
+    "k_number": "K213917",
+    "decision_date": "2022-11-29",
+    "device_name": "QStat Cartridge",
+    "product_code": "QFR",
+    "city": "Charlottesville",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K082248",
+    "decision_date": "2008-12-12",
+    "device_name": "STA SATELLITE AUTOMATED MULTI-PARAMETER ANALYZER",
+    "product_code": "JPA",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K082675",
+    "decision_date": "2008-10-10",
+    "device_name": "STA-R EVOLUTION AUTOMATED MULTI-PARAMETRIC ANALYZER",
+    "product_code": "JPA",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago S.A.S",
+    "k_number": "K211485",
+    "decision_date": "2022-12-23",
+    "device_name": "STA- NeoPTimal",
+    "product_code": "GJS",
+    "city": "Asniéres Sur Seine",
+    "country_code": "FR"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Dsrv, Inc.",
+    "k_number": "K132130",
+    "decision_date": "2014-01-10",
+    "device_name": "REAGENT, RUSSEL VIPER VENOM - LA SCREEN",
+    "product_code": "GIR",
+    "city": "Clarkston",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Hemosonics, LLC",
+    "k_number": "DEN180017",
+    "decision_date": "2019-03-12",
+    "device_name": "Quantra Hemostasis Analyzer, QPlus Cartridge",
+    "product_code": "QFR",
+    "city": "Charlottesville",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Hemosonics, LLC",
+    "k_number": "K232215",
+    "decision_date": "2023-08-24",
+    "device_name": "Quantra Hemostasis Analyzer",
+    "product_code": "QFR",
+    "city": "Durham",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K003767",
+    "decision_date": "2001-02-12",
+    "device_name": "ASSERACHROM HPIA TEST KIT",
+    "product_code": "LCO",
+    "city": "Parsippany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Hemosonics, LLC",
+    "k_number": "K223433",
+    "decision_date": "2022-12-13",
+    "device_name": "Quantra QPlus System",
+    "product_code": "QFR",
+    "city": "Durham",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K010963",
+    "decision_date": "2001-06-06",
+    "device_name": "STA-LIATEST FREE PROTEIN S TEST KIT",
+    "product_code": "GGP",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K093167",
+    "decision_date": "2009-12-22",
+    "device_name": "STA COMPACT AUTOMATED MULTI-PARAMETRIC ANALYZER",
+    "product_code": "JPA",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Dsrv, Inc.",
+    "k_number": "K132076",
+    "decision_date": "2014-01-10",
+    "device_name": "REAGENT, RUSSEL VIPER VENOM - LA CONFIRM",
+    "product_code": "GIR",
+    "city": "Clarkston",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K053111",
+    "decision_date": "2006-05-04",
+    "device_name": "STA-CEPHASCREEN KIT",
+    "product_code": "GFO",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Incorporated",
+    "k_number": "K093001",
+    "decision_date": "2009-12-18",
+    "device_name": "STA-R EVOLUTION EXPERT SERIES HEMOSTASIS SYSTEM AUTOMATED MULTI-PARAMETRIC ANALYZER",
+    "product_code": "JPA",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Hemosonics, LLC",
+    "k_number": "K240045",
+    "decision_date": "2024-03-27",
+    "device_name": "QStat Cartridge",
+    "product_code": "QFR",
+    "city": "Durham",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K260214",
+    "decision_date": "2026-09-24",
+    "device_name": "STA® - Liquid Anti-Xa",
+    "product_code": "KFF",
+    "city": "Parsippany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica-Stago",
+    "k_number": "K010455",
+    "decision_date": "2001-06-07",
+    "device_name": "ROTACHROM HEPARIN AND STA -ROTACHROM HEPARIN",
+    "product_code": "KFF",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K092170",
+    "decision_date": "2009-12-22",
+    "device_name": "STA LIATEST FREE PS",
+    "product_code": "GGP",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Hemosonics, LLC",
+    "k_number": "K201513",
+    "decision_date": "2020-08-21",
+    "device_name": "Quantra QPlus System",
+    "product_code": "QFR",
+    "city": "Charlottesville",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago S.A.S",
+    "k_number": "K151867",
+    "decision_date": "2015-08-07",
+    "device_name": "STA R MAX",
+    "product_code": "JPA",
+    "city": "Gennevilliers",
+    "country_code": "FR"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago",
+    "k_number": "K141144",
+    "decision_date": "2014-09-03",
+    "device_name": "STA LIATEST D-DI",
+    "product_code": "DAP",
+    "city": "Rome",
+    "country_code": "IT"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K111822",
+    "decision_date": "2011-10-26",
+    "device_name": "STA(R) - LIQUID ANTI-XA, MULTI HEP CALIBRATOR, QUALITY HNF / UFH, QUALITY HBPM / LMWH",
+    "product_code": "KFF",
+    "city": "Rome",
+    "country_code": "IT"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K092113",
+    "decision_date": "2009-11-13",
+    "device_name": "STA - FREE PS CALIBRATOR",
+    "product_code": "JIX",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K253658",
+    "decision_date": "2026-04-27",
+    "device_name": "STA Satellite Max®",
+    "product_code": "JPA",
+    "city": "Parsippany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K092937",
+    "decision_date": "2010-08-02",
+    "device_name": "STA-HYBRID HEP CALIBRATOR",
+    "product_code": "JIT",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago S.A.S",
+    "k_number": "K212183",
+    "decision_date": "2023-06-07",
+    "device_name": "STA R Max 3, STA Compact Max 3",
+    "product_code": "JPA",
+    "city": "Asniéres Sur Seine",
+    "country_code": "FR"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago",
+    "k_number": "K162227",
+    "decision_date": "2016-12-10",
+    "device_name": "STA® - Liatest® D-Di",
+    "product_code": "DAP",
+    "city": "Asnieres Sur Seine",
+    "country_code": "FR"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Hemosonics, LLC",
+    "k_number": "K251404",
+    "decision_date": "2025-08-25",
+    "device_name": "Quantra QStat Cartridge",
+    "product_code": "QFR",
+    "city": "Durham",
+    "country_code": "US"
+   }
+  },
+  {
+   "type": "direct_applicant_name_review",
+   "fei": null,
+   "record": {
+    "applicant": "Diagnostica Stago, Inc.",
+    "k_number": "K010350",
+    "decision_date": "2001-04-09",
+    "device_name": "STA -CALIBRATOR HBPM/LMWH KIT",
+    "product_code": "GGN",
+    "city": "Parisppany",
+    "country_code": "US"
+   }
+  }
+ ],
+ "match_type_note": "Direct applicant-name source rows; not proof of manufacture/import",
+ "safety": "Public subset omits individual FDA regulatory correspondent/contact details and source openFDA harmonized arrays.",
+ "publication_date": "2026-12-01"
+}
