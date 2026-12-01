@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/runner/work/ImportDemo/ImportDemo/scripts/verify_regulated_materials.py", line 98, in <module>
+    assert "Product-specific import links" in script and "Not verified" in script
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
