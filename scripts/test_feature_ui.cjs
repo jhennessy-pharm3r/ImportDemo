@@ -22,12 +22,12 @@ async function main(){
  await page.waitForFunction(()=>location.hash.includes("company/FEI"));
  await page.getByText("FDA product-code portfolio",{exact:true}).waitFor({timeout:40000});
  assert.match(await page.locator("#int-companies").textContent(),/19,579/);
- assert.match(await page.locator("#int-companies").textContent(),/Verified intersections within original entry-line records/);
+ assert.match(await page.locator("#int-companies").textContent(),/Verified, globally filtered company/);
  const firstProduct=page.locator("#int-companies tr[data-int-product]").first();
  assert.ok(await firstProduct.count());
  await firstProduct.click();
  await page.getByText("Companies reporting this FDA classification",{exact:true}).waitFor({timeout:40000});
- assert.match(await page.locator("#int-products").textContent(),/same-row manufacturer FEI/);
+ assert.match(await page.locator("#int-products").textContent(),/same-row FDA manufacturer FEI/);
  await go("products");
  await page.locator("#int-query-products").waitFor({timeout:40000});
  await page.locator("#int-query-products").fill("62HBK99");
