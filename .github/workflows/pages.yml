@@ -7,6 +7,7 @@ on:
       - intelligence.js
       - intelligence.css
       - tariff.js
+      - tariff-layout.css
       - dashboard-filters.js
       - dashboard-filters.css
       - vendor/**
