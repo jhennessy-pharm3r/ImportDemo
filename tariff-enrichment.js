@@ -104,35 +104,48 @@ function regulatoryGuide(){
 function html(){
  return sourceMetrics()+htsTable()+countryPanel()+regulatoryGuide();
 }
-function controls(){
- const input=host.querySelector("#hts-query");
- input?.addEventListener("input",e=>{
-  search=e.target.value;
-  const newTable=document.createElement("div");newTable.innerHTML=htsTable();
-  host.querySelector(".hts-table")?.closest(".int-panel")?.replaceWith(newTable.firstElementChild);
-  controls();const u=host.querySelector("#hts-query");u?.focus();u?.setSelectionRange(u.value.length,u.value.length);
+function bindControls(){
+ host.addEventListener("input",e=>{
+  const id=e.target.id;
+  if(id==="hts-query"||id==="hts-country-query"){
+   if(id==="hts-query")search=e.target.value;
+   else countrySearch=e.target.value;
+   render();
+   const input=host.querySelector("#"+id);
+   if(input){input.focus();input.setSelectionRange(input.value.length,input.value.length)}
+  }
  });
- host.querySelector("#hts-chapter")?.addEventListener("change",e=>{chapter=e.target.value;render()});
- host.querySelector("#hts-limit")?.addEventListener("change",e=>{limit=Number(e.target.value)||30;render()});
- host.querySelector("#hts-country-query")?.addEventListener("input",e=>{
-  countrySearch=e.target.value;
-  const v=host.querySelector(".hts-grid");const wrap=document.createElement("div");wrap.innerHTML=countryPanel();
-  v?.replaceWith(wrap.firstElementChild);
-  controls();const q=host.querySelector("#hts-country-query");q?.focus();q?.setSelectionRange(q.value.length,q.value.length);
+ host.addEventListener("change",e=>{
+  if(e.target.id==="hts-chapter")chapter=e.target.value;
+  else if(e.target.id==="hts-limit")limit=Number(e.target.value)||30;
+  else if(e.target.id==="hts-country-sort")sortMode=e.target.value;
+  else return;
+  render();
  });
- host.querySelector("#hts-country-sort")?.addEventListener("change",e=>{sortMode=e.target.value;render()});
- host.querySelector("#hts-export-country")?.addEventListener("click",downloadCountryCsv);
- host.querySelectorAll("[data-hts-select]").forEach(row=>row.addEventListener("click",()=>{
-  const code=row.dataset.htsSelect,field=document.getElementById("tariff-hts");
-  if(field){field.value=code;document.getElementById("tariff-result").innerHTML="";field.scrollIntoView({block:"center",behavior:"smooth"});field.focus()}
- }));
- host.querySelectorAll("[data-country-tariff]").forEach(row=>row.addEventListener("click",()=>{
-  const iso=row.dataset.countryTariff;
-  const controller=window.ImportDemoDashboard;
-  if(controller?.active){controller.chooseCountry(iso)}
-  const input=document.getElementById("tariff-origin");
-  if(input)input.value=iso;
- }));
+ host.addEventListener("click",e=>{
+  const row=e.target.closest("[data-hts-select]");
+  if(row){
+   const field=document.getElementById("tariff-hts");
+   if(field){
+    field.value=row.dataset.htsSelect;
+    const result=document.getElementById("tariff-result");
+    if(result)result.innerHTML="";
+    field.scrollIntoView({block:"center",behavior:"smooth"});
+    field.focus();
+   }
+   return;
+  }
+  const c=e.target.closest("[data-country-tariff]");
+  if(c){
+   const iso=c.dataset.countryTariff;
+   const controller=window.ImportDemoDashboard;
+   if(controller?.active)controller.chooseCountry(iso);
+   const input=document.getElementById("tariff-origin");
+   if(input)input.value=iso;
+   return;
+  }
+  if(e.target.closest("#hts-export-country"))downloadCountryCsv();
+ });
 }
 function downloadCountryCsv(){
  const rows=matrix().sort((a,b)=>b.visibleFdaRows-a.visibleFdaRows);
@@ -147,7 +160,7 @@ function downloadCountryCsv(){
 }
 function render(){
  if(!catalog)return;
- host.innerHTML=html();controls();
+ host.innerHTML=html();
 }
 async function init(){
  host.innerHTML='<div class="int-skeleton">Loading source-validated Section 232 HTSUS classifications, FDA country comparisons, and Commerce specialty rules…</div>';
@@ -159,6 +172,7 @@ async function init(){
      d.coverage.fdaSourceProductLineRows!==291602||d.coverage.observedFdaOriginCountries!==137)
     throw Error("Official tariff catalogue and FDA source totals failed reconciliation");
   catalog=d;
+  bindControls();
   const keyword=sessionStorage.getItem("importdemo_tariff_keyword");
   if(keyword){search=keyword;sessionStorage.removeItem("importdemo_tariff_keyword")}
   render();
