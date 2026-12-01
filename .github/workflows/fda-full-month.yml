@@ -1,9 +1,13 @@
 name: Build complete FDA October 2026 pharmaceutical cohort
 on:
   push:
-    branches: [main]
+    branches: [main, feature/company-product-tariff-2026]
     paths:
       - .github/workflows/fda-full-month.yml
+      - scripts/build_fda_week.py
+      - scripts/build_company_product_intelligence.py
+      - scripts/combine_fda_month.py
+      - scripts/verify_intelligence.py
   workflow_dispatch:
 permissions:
   contents: write
@@ -47,7 +51,9 @@ jobs:
         run: |
           ls -lh week-data
           python -u scripts/combine_fda_month.py week-data/week-40.json week-data/week-41.json week-data/week-42.json week-data/week-43.json --output data/fda_imports.json
+          python -u scripts/build_company_product_intelligence.py week-data/week-40.json week-data/week-41.json week-data/week-42.json week-data/week-43.json --main data/fda_imports.json --output-dir data/intelligence
           python scripts/verify_demo.py
+          python scripts/verify_intelligence.py
           python - <<'PY'
           import json
           d=json.load(open("data/fda_imports.json"))
@@ -61,8 +67,8 @@ jobs:
         run: |
           git config user.name 'pharm3r-import-demo[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/fda_imports.json
-          git commit -m 'data: complete FDA October 2026 weekly archive aggregate with provenance'
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          git add data/fda_imports.json data/intelligence
+          git commit -m 'data: verified full FDA cohort and manufacturer/product crosswalk'
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
