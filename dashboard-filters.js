@@ -515,6 +515,7 @@ window.ImportDemoDashboard={get active(){return data.active&&!data.paused},pause
  get filters(){return {...filters}},getStats:()=>data.currentStats,
  getFilteredCompanyCount:id=>data.currentStats?.companies.get(id)||0,
  getFilteredProductCount:code=>data.currentStats?.codes.get(code)||0,
+ getTariffCountryGroup:code=>tier(code),
  getCurrentRows:()=>data.currentRows,
  getFilteredRows:()=>data.currentRows.filter(r=>rowMatches(r[0],r[1],r[2],r[3],r[4],filters)),
  regionOf};
