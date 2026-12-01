@@ -1,69 +1,78 @@
-# Pharm3r | U.S. Import Intelligence
+# Pharm3r | U.S. FDA Import Intelligence Demo
 
-A preliminary **client-facing, single-page interactive report** exploring the geographic and operational exposure of FDA-regulated product imports into the United States.
+A preliminary, data-backed interactive dashboard for pharmaceutical supply-chain screening. The website reports **FDA import entry/product-line events**, country of origin, manufacturer identities, FDA commodity codes and FDA actions. It does not claim to classify exports or calculate U.S. pharmaceutical tariffs.
 
-**Source dashboards**
-- [FDA Imports Entry Data Search](https://datadashboard.fda.gov/oii/cd/impentry-table.htm) (FDA entry fields and CSV download; individual search download capped at 10,000 rows).
-- [FDA Import Shipment Details](https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm) (monthly official raw ZIP files).
-- FDA's actual monthly file manifest: https://datadashboard.fda.gov/content/sdata/shipment-data.json
+[Interactive report source](index.html) | [FDA Imports Entry Search](https://datadashboard.fda.gov/oii/cd/impentry-table.htm) | [FDA Monthly Shipment Details](https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm)
 
-**Status (2026-12-01)**
+## Verified data: October 2026 FDA monthly archive
 
-- Responsive interactive dashboard at [index.html](index.html), with country, product, manufacturer and disposition filtering.
-- Drill-down record explorer, CSV export, source metadata, and an explicit limitations page.
-- Offline CSV/ZIP processing script with SHA-256 source checksums, row counters and exact duplicate handling.
-- Source endpoint tested against official FDA site using GitHub Actions; October 2026 monthly ZIP exists and supports byte-range requests.
-- A real, provenance-carrying **partial FDA October 2026 sample** is bundled in `data/fda_imports.json` and loads automatically. The synthetic fixtures appear only as a fallback when that official file is unavailable.
-- Validated source subset: 16,777,216 bytes of the official October ZIP (WEEK-43.csv), 206,339 inspected CSV rows, 2,454 drug/biologics candidate records in the scanned prefix, and 2,000 published non-duplicate source-order records; 45 origin countries and 641 manufacturer FEIs. **This is a biased partial subset, not an October monthly population.**
-- GitHub Pages workflow included. The repository owner must enable Pages and select **GitHub Actions** as deployment source under Settings → Pages if the Pages creation API is unavailable.
+| Metric | Verified count |
+|---|---:|
+| Source FDA entry/document/line records inspected | **12,883,298** |
+| Selected pharmaceutical-related FDA industry records | **89,155** |
+| Reported origin countries or territories | **107** |
+| Distinct nonempty manufacturer FEIs | **8,868** |
+| FDA industry 54 rows excluded as ambiguous | **38,159** |
+| Bounded record-level sample for the browser | **10,000** |
+| Entire weekly CSV source members integrity-validated | **4 / 4** |
 
-## Load real FDA export directly (browser)
+**Coverage:** The complete October 2026 FDA source ZIP contains WEEK-40.csv, WEEK-41.csv, WEEK-42.csv and WEEK-43.csv. All four members were fully extracted and reconciled, with their compressed and uncompressed SHA-256 hashes, CRC-32 checks and source byte ranges preserved under the data file's metadata.sourceFiles.
 
-1. Open FDA [Imports Entry Data Search](https://datadashboard.fda.gov/oii/cd/impentry-table.htm).
-2. Specify an initial search, e.g. fiscal year and country, then click **Download Dataset**.
-3. Export CSV, noting **the 10,000 record download cap**, selected filter window and export date.
-4. Open the dashboard's **Data & provenance** section and select the exported CSV.
-5. Review its import counts; optionally export filtered rows from the **Shipment explorer**.
+**Scope:** Includes FDA industries 55 (pharmaceutical necessities), 56 (antibiotics), 57 (biologics), and 60-66 (drugs). These broad FDA product-code categories do **not** establish material CAS numbers, commercial pharmaceutical use, patent status or API identity. Industry 54 was excluded because it includes food, dietary supplements and drug categories that cannot be reliably separated by the two-digit industry code alone.
 
-No server receives uploaded files; parsing and filtering run in your browser. A local browser file import is an analyst-provided extract rather than independently authenticated direct FDA retrieval.
+**Important denominators:** The 12.88 million counts reflect the complete FDA source archive, while the 89,155 rows reflect the selected FDA code cohort. These are not unique physical shipments, imports by weight, U.S. customs entries, dollar value, or the partner's catalogue of 600 materials or 49 countries. Some October source file records have earlier arrival dates.
 
-## Prepare official raw data for automatic loading
+## Dashboard
 
-To use one or more downloaded FDA CSV/ZIP extracts:
+- **Overview:** Complete-cohort totals for FDA product-line activity, origin countries, manufacturer FEIs and FDA action types, filterable by origin, product category and action grouping.
+- **Trend:** Weekly source file membership (W40-W43), not a measure of arrival volume.
+- **Top FDA product codes:** Complete selected-industry counts by code; product codes are NOT customs HTSUS classifications.
+- **Detail explorer:** Deterministic reservoir sample of 2,500 source rows per complete week (10,000 rows total), with search and CSV export. Free-text search is explicitly limited to the detail sample, while category/origin/action filters operate on the full cohort.
+- **Section 232 screening:** Dated official regulatory context plus data fields still needed before an actual tariff determination.
+- **Data provenance:** Official URLs, source coverage, processing method and source-integrity audit.
 
-```bash
-python scripts/prepare_fda.py data/raw/fda_export.csv --output data/fda_imports.json --source-exported-at 2026-12-01
-python scripts/verify_demo.py
-```
+## Official data and regulation references
 
-Commit a prepared JSON only after verifying source URL, date, file identity, coverage and fields. The dashboard loads **data/fda_imports.json** automatically if present. The default cap is 50,000 distinct rows for browser performance, so totals are not full-universe counts when capped. The script reports input, accepted, rejected, duplicate, published and truncated counts.
+- [FDA October 2026 ZIP archive](https://datadashboard.fda.gov/content/sdata/Shipment-Details-2026-10.zip)
+- [FDA official archive manifest](https://datadashboard.fda.gov/content/sdata/shipment-data.json)
+- [FDA product codes and builder](https://www.fda.gov/industry/import-program-tools/product-codes-and-product-code-builder)
+- [FDA supplemental import-code guidance](https://www.fda.gov/media/102470/download)
+- [Presidential Proclamation 11020, April 2, 2026](https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06956.htm)
+- [Commerce September 23, 2026 pharmaceutical tariff clarification](https://www.govinfo.gov/content/pkg/FR-2026-09-23/html/2026-19498.htm)
+- [CBP September 28, 2026 guidance CSMS 70054007](https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42cf077)
 
-The preparation script accepts ZIP containers with CSV or TXT members and does not automatically access external download endpoints. Use official download links from the FDA manifest; do not substitute unauthenticated third-party mirror datasets. Monthly ZIPs can be hundreds of MB (October 2026 ~619 MB as listed by FDA), so do not commit raw ZIPs to this GitHub repository.
+**Limitations:** FDA product codes do not establish HTSUS, CAS, origin under customs law, product patent/generic status, approved company exemptions, import values, licensing conditions or Section 232 duty. FDA may-proceed or refusal actions are not customs tariff decisions. The dashboard never assigns a tariff rate to source rows.
 
-## Analytical cautions
+## Reproducible build
 
-**Do not misrepresent FDA import entry records as tariff exposure or export-controls data.** An FDA entry's product category, origin, reported manufacturer, code and disposition are not an HTS code, CAS number, CBP entry valuation, patent status, country-specific export permit, or Section 232 determination.
+Run the website locally using the command below from repository root:
 
-- Entries are rows/product lines. Multiple lines can have one shipment ID. A row count is not a unique physical shipment count.
-- FDA final dispositions cannot substitute for customs entry status or tariff payment.
-- Partial extracts are not complete shipment statistics. Annual or national aggregates require full data and a reconciled denominator.
-- Controlled materials need validated CAS/UNII, exporter/recipient, end use, country pair, control-list entry and licensing exemptions.
-- Section 232 analysis needs independently verified HTSUS and rules as of entry date, along with product attributes and exemptions.
-- FDA import-entry data alone cannot reconstruct the partner's inventory of 600+ materials across 49 countries.
+    python -m http.server 8000
 
-## Verify and deploy
+Open http://localhost:8000 . The dashboard automatically loads its packaged data/fda_imports.json dataset.
 
-GitHub Actions workflows:
-- [fda-probe.yml](.github/workflows/fda-probe.yml) verifies FDA public endpoints and official download manifest. It runs on workflow edits and can also be started manually. It performs no server-side data ingestion and should not be presented as a completed dataset import.
-- [pages.yml](.github/workflows/pages.yml) runs data normalization tests and attempts a Pages deployment. If the Pages API reports a permissions error, go to repository **Settings → Pages → Build and deployment → Source: GitHub Actions**, then rerun the Pages workflow.
+For a fresh copy of the validated October 2026 dataset, run the [complete source workflow](.github/workflows/fda-full-month.yml), which:
 
-For local preview: `python -m http.server 8000` and open http://localhost:8000 .
+1. Retrieves the four official FDA weekly members via validated ZIP byte ranges.
+2. Streams each weekly compressed member to disk and checks CRC, size and SHA-256 integrity.
+3. Parses every source row to build a complete selected-industry aggregate with a bounded 2,500-row reservoir sample per week.
+4. Reconciles the four weekly aggregate cubes, preserves source provenance and publishes data/fda_imports.json.
+5. Re-runs [validation tests](scripts/verify_demo.py) and checks source counts.
 
-## Preliminary client story
+This pipeline is deliberately **pinned to October 2026**. Other months require verifying their weekly archive member inventory, calendar alignment and schema before adapting the workflow.
 
-1. Identify countries, manufacturers and FDA products represented in actual shipment activity.
-2. Screen potentially concentrated origins and high-frequency FDA non-release dispositions.
-3. Review facility FEIs and manufacturer networks for alternative sourcing and regulatory history.
-4. Join independently verified tariff/export-control datasets only as a subsequent enrichment layer.
+Other scripts: [monthly ZIP member inventory](scripts/fda_zip_range.py), [weekly full-member processor](scripts/build_fda_week.py), [month reconciler](scripts/combine_fda_month.py), and [CSV/ZIP export normalizer](scripts/prepare_fda.py). The legacy partial sample writes data/fda_partial_sample.json separately and cannot overwrite the full-cohort dashboard.
 
-© Pharm3r preliminary demonstration. Public FDA source material, with explicit provenance and coverage checks.
+For manual FDA entry-table exports, use the website's Data & provenance tab to load a local CSV; individual FDA filtered exports are capped at 10,000 records. User-loaded file authenticity and completeness are not independently verified.
+
+## Publish
+
+[GitHub Pages deployment](.github/workflows/pages.yml) validates the dataset and publishes the static report if repository Settings > Pages is configured to use GitHub Actions.
+
+Expected site URL once deployed: https://jhennessy-pharm3r.github.io/ImportDemo/
+
+## Client positioning
+
+The demo can identify reported FDA manufacturers and origins for selected drug- and biologic-related product-code groups. It cannot yet determine which of the partner's **600+ individual materials across 49 countries** require trade permissions or trigger U.S. tariffs. That requires the client's material list, verified CAS/HTSUS mappings, actual origin-destination pairs and country-specific regulation, customs entry information and expert review.
+
+© Pharm3r — preliminary demonstration, not a legal, customs, export-control or insurance determination.
