@@ -7,6 +7,7 @@ import csv
 import json
 import subprocess
 import sys
+import shutil
 
 root=pathlib.Path(__file__).resolve().parents[1]
 html=(root/"index.html").read_text(encoding="utf-8")
@@ -14,6 +15,14 @@ for required in ("ILLUSTRATIVE DATA","No shipment records loaded","Shipment expl
     assert required in html, required
 assert html.count("<script>")==1
 assert html.count("</script>")==1
+if shutil.which("node"):
+    with tempfile.NamedTemporaryFile(mode="w",suffix=".js",encoding="utf-8",delete=False) as js_file:
+        js_file.write(html.split("<script>",1)[1].split("</script>",1)[0])
+        js_path=pathlib.Path(js_file.name)
+    try:
+        subprocess.run(["node","--check",str(js_path)],check=True,capture_output=True,text=True)
+    finally:
+        js_path.unlink(missing_ok=True)
 ast.parse((root/"scripts/prepare_fda.py").read_text())
 with tempfile.TemporaryDirectory() as temp:
     t=pathlib.Path(temp)
