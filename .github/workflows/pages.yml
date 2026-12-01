@@ -24,21 +24,26 @@ jobs:
         run: |
           python -m py_compile scripts/prepare_fda.py scripts/fetch_fda_sample.py
           python scripts/verify_demo.py
-      - name: Check bundled FDA source provenance
+      - name: Verify published FDA lineage and period reconciliation
         run: |
           python - <<'PY'
           import json,pathlib
           p=pathlib.Path("data/fda_imports.json")
-          if p.exists():
-              d=json.loads(p.read_text())
-              assert isinstance(d.get("rows"),list)
-              m=d["metadata"]
-              assert "fda.gov" in str(m.get("officialSourceUrls"))
+          if not p.exists():
+              raise SystemExit("Expected verified FDA bundle is missing")
+          d=json.loads(p.read_text(encoding="utf-8"))
+          assert isinstance(d.get("rows"),list) and len(d["rows"])>0
+          m=d["metadata"]
+          assert "fda.gov" in str(m.get("officialSourceUrls"))
+          if m.get("fullArchiveCrcValidated"):
+              assert len(m.get("sourceFiles",[]))==4
+              assert all(x.get("crcValidated") and len(x.get("sourceMemberCompressedSha256",""))==64 for x in m["sourceFiles"])
+              assert d["aggregate"]["fullCohortRows"]==sum(x["count"] for x in d["aggregate"]["cube"])
+              print("FULL VERIFIED FDA COHORT:", d["aggregate"]["fullCohortRows"], "source rows:",d["aggregate"]["fullSourceRows"])
+          else:
               assert len(m.get("partialArchiveRangeSha256",""))==64
               assert m.get("coverage","").startswith("PARTIAL ONLY")
-              print("VALIDATED official FDA partial source rows:",len(d["rows"]))
-          else:
-              print("No official extract bundled; clear synthetic fallback only")
+              print("PARTIAL FDA SOURCE: sample rows",len(d["rows"]))
           PY
   pages_available:
     runs-on: ubuntu-latest
@@ -70,5 +75,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - name: Verify Pages artifact is visible to deployment API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 20); do
+            FOUND=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" | python -c 'import sys,json; d=json.load(sys.stdin); print(sum(a["name"]=="github-pages" for a in d.get("artifacts",[])))') || FOUND="0"
+            echo "Pages artifact indexing check $attempt: $FOUND artifacts"
+            if [ "$FOUND" = "1" ]; then exit 0; fi
+            if [ "$FOUND" -gt 1 ] 2>/dev/null; then echo "Multiple pages artifacts in same run"; exit 1; fi
+            sleep 2
+          done
+          echo "Pages artifact not indexed in GitHub API"
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
