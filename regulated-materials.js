@@ -54,21 +54,17 @@
   const matchCountry=(v)=>!state.country || text(v).toUpperCase()===state.country;
   const all=(key)=>data[key]||{};
   const list=(key,prop)=>Array.isArray(all(key)[prop])?all(key)[prop]:[];
-  const locations=()=>list("facilities","facilities").filter(f=>matchCountry(f.country)&&contains([f.name,f.address,f.fei,...(f.roles||[]),f.country]));
-  const catalogue=()=>list("catalog","products").filter(x=>contains([x.reference_number,x.product_name,x.source_year,x.source_page]));
-  const devices=()=>list("udi","records").filter(x=>contains([x.brand_name,x.company_name,x.device_identifier,x.version_model_number,...(x.product_codes||[])]));
-  const materialMatches=m=>(!state.category||(m.categories||[]).includes(state.category))
-    && (!state.evidence||(
-      state.evidence==="reference" ? /none_verified|assay_analyte|product_name_only/.test(m.product_link_status||"") :
-      state.evidence==="documented" ? /direct_product_evidence|documented_component/.test(m.product_link_status||"") :
-      /potential|unresolved|only/.test(m.product_link_status||"")
-    ))&&contains([m.name,m.id,...(m.categories||[]),...(m.synonyms||[])]);
-  const mats=()=>list("materials","materials").filter(materialMatches);
-  const evid=()=>list("materialEvidence","evidence").filter(e=>
-    (!state.category||((list("materials","materials").find(m=>m.id===e.material_id)?.categories)||[]).includes(state.category)) &&
-    (!state.evidence||(state.evidence==="documented"?e.evidence_status.startsWith("documented"):
-      state.evidence==="potential"?/candidate|potential|analyte/.test(e.evidence_status):false)) &&
-    contains([e.product_reference,e.product_name,e.short_supporting_text,e.material_id,e.analyst_reason]));
+  let graph=null,lastScopeKey=null,lastScope=null;
+  function scope(){
+    const key=JSON.stringify([state.q,state.country,state.category,state.evidence,state.product]);
+    if(key!==lastScopeKey){lastScope=graph.resolve(state);lastScopeKey=key;}
+    return lastScope;
+  }
+  const locations=()=>scope().facilities;
+  const catalogue=()=>scope().catalogue;
+  const devices=()=>scope().udi;
+  const mats=()=>scope().materials;
+  const evid=()=>scope().evidence;
   function counts() {
     const docs=evid();
     return {facilities:locations().length,products:catalogue().length,udi:devices().length,
@@ -94,7 +90,7 @@
     const v=counts();
     return '<section class="kpis">'+kpi("Catalogue product references",num(v.products),"2024/2025 original manufacturer PDFs")+
      kpi("FDA UDI records",num(v.udi),"Distinct labeler device IDs")+
-     kpi("Group locations",num(v.facilities),"Source-linked addresses, not 41 importers")+
+     kpi("Group locations",num(v.facilities),v.facilities===0&&scope().productFilter?"Facility relationship not established":"Source-linked addresses; not physical factory proof")+
      kpi("Material evidence items",num(v.documented+v.potential),num(v.documented)+" documented; "+num(v.potential)+" require review")+'</section>';
   }
   function renderOverview(){
@@ -139,7 +135,7 @@
   function getImporterRows(){
     const rows=list("importer","records");
     return rows.filter(x=>matchCountry(x.manufacturer_country) &&
-        contains([x.manufacturer_fei,x.manufacturer_name,x.importer_registered_name,x.importer_registration_number,x.manufacturer_country])).map(r=>
+        (scope().relatedFeis.has(String(x.manufacturer_fei))||(!state.product&&!state.category&&!state.evidence&&contains([x.manufacturer_fei,x.manufacturer_name,x.importer_registered_name,x.importer_registration_number,x.manufacturer_country])))).map(r=>
       '<tr><td><strong>'+esc(r.importer_registered_name||"Name unresolved")+'</strong>'+
       '<small>FDA importer registration '+esc(r.importer_registration_number||"")+'</small></td>'+
       '<td>'+esc(r.manufacturer_fei||"")+'<small>'+esc(r.manufacturer_name||"")+' · '+esc(r.manufacturer_country||"")+'</small></td><td>'+
@@ -171,7 +167,7 @@
         '<p>DSRV, Tcoag and HemoSonics corporate histories have valid-time implications; predecessor records should not automatically roll up to Stago.</p>'+
         '<p><a href="stago.html">View complete Stago facility case study</a></p></div>')+'</section>'+
       '<section style="margin:14px 0">'+card("Registered and associated facility addresses",
-         table(["Legal or site name","Country / roles","FDA FEI and source",],rows),"Nine user-supplied FEIs + one historical recall FEI; other locations are candidates")+'</section>'+
+         table(["Legal or site name","Country / roles","FDA FEI and source",],rows,"Facility relationship not established for the selected records."),"Nine user-supplied FEIs + one historical recall FEI; other locations are candidates")+'</section>'+
       '<section style="margin:14px 0">'+card("Historical additional FEIs — separate reconciliation queue",
           table(["FDA-reported manufacturer","Manufacturer country / period","Evidence boundary"],candidateFeiRows()),
           "Five name/FEI original FDA import-source candidates. None matched the current FDA registration master; historical identity and site remain unverified.")+'</section>'+
@@ -190,12 +186,18 @@
     if(!item)return '<div class="card-pad">Selected catalogue reference not found in this source version.</div>';
     const ev=list("materialEvidence","evidence").filter(x=>x.product_reference===item.reference_number);
     const sds=list("sds","records").filter(x=>x.catalogue_reference===item.reference_number);
+    const relatedUdi=graph.catToUdi.get(item.reference_number)||[];
+    const relatedReg=graph.catToReg.get(item.reference_number)||[];
     const pieces=ev.map(x=>'<div class="evidence '+(x.evidence_status.startsWith("documented")?"":"review")+'"><strong>'+esc(x.product_name)+'</strong>'+pill(x.evidence_status)+
       '<p>'+esc(x.analyst_reason||"")+'</p><p class="tiny">Source: '+esc(x.source_page_label||"")+ " • "+sourceLink(x.source_url,"Original catalogue")+'</p></div>').join("");
     return '<div class="card-pad"><h3>'+esc(item.product_name)+'</h3><div class="summary-facts">'+
       '<div><small>Manufacturer catalogue reference</small><b>'+esc(item.reference_number)+'</b></div>'+
       '<div><small>Publication edition</small><b>'+esc(item.source_year)+'</b></div></div>'+
       '<p class="small">Original manufacturer document, PDF page '+num(item.source_page)+': '+sourceLink(item.source_catalogue_url+"#page="+item.source_page,"View evidence page")+'</p>'+
+      '<div class="details"><strong>UDI and registered product relationships</strong>'+
+      '<p class="small">Exact REF or normalized name matches; labeler and listing roles do not prove physical manufacturing or shipment.</p>'+
+      (relatedUdi.length?relatedUdi.map(x=>'<p class="small">'+esc(x.record.device_identifier)+' • '+esc(x.basis)+' • '+esc((x.record.premarket_submissions||[]).map(s=>s.submission_number).join(", "))+' • '+sourceLink(x.record.source_endpoint,"FDA UDI source")+'</p>').join(""):'<p class="small">UDI relationship not established.</p>')+
+      (relatedReg.length?relatedReg.map(x=>'<p class="small">'+esc(x.record.registered_establishment)+' • FEI '+esc(x.record.manufacturer_fei)+' • '+esc(x.record.k_number||"No linked application")+' • '+esc(x.basis)+(x.applicationCorroborated?" • UDI application corroborates":"")+'</p>').join(""):'<p class="small">Facility relationship not established.</p>')+'</div>'+
       '<p class="small">Matched material evidence: '+num(ev.length)+'. No verified import line or HTSUS classification is linked to this commercial reference.</p>'+
       (sds.length?'<div class="details"><strong>Manufacturer SDS inventory: listed</strong><p>'+num(sds.length)+' dated source-list record(s) mark this kit for SDS lookup. Individual SDS PDFs and their formulation data are not yet downloaded.</p>'+
       sds.map(x=>'<p class="small">'+esc(x.source_list_revision_date)+' · '+sourceLink(x.source_pdf_url+"#page="+x.source_pdf_page,"SDS inventory reference")+'</p>').join("")+'</div>':
@@ -212,12 +214,12 @@
       '<tr><td><strong>'+esc(r.brand_name||"Brand not provided")+'</strong><small>'+esc(r.company_name||"")+'</small></td>'+
       '<td>'+esc(r.device_identifier||"Not provided")+'<small>'+esc(r.version_model_number||"")+'</small></td>'+
       '<td>'+esc((r.product_codes||[]).join(", "))+'<small>labeler ≠ manufacturing site</small></td></tr>');
-    const sdsRows=list("sds","records").filter(p=>contains([p.catalogue_reference,p.kit_designation,p.source_list_revision_date])).slice(0,110).map(x=>
+    const sdsRows=scope().sds.slice(0,110).map(x=>
       '<tr><td><strong>'+esc(x.kit_designation)+'</strong><small>'+esc(x.company_source_label)+'</small></td>'+
       '<td>'+pill(x.catalogue_reference,"")+'<small>'+esc(x.source_list_revision_date)+'</small></td>'+
       '<td>'+pill("SDS list source confirmed","review")+'<small>Ingredient not assessed</small>'+
       sourceLink(x.source_pdf_url+"#page="+x.source_pdf_page,"Original list")+'</td></tr>');
-    const regRows=list("products","registered_products").filter(p=>contains([p.proprietary_name,p.manufacturer_fei,p.fda_product_code,p.k_number])).slice(0,75).map(x=>
+    const regRows=scope().registered.slice(0,75).map(x=>
       '<tr><td><strong>'+esc(x.proprietary_name)+'</strong><small>'+esc(x.registered_establishment||"")+'</small></td>'+
       '<td>'+esc(x.manufacturer_fei)+'</td><td>'+esc(x.fda_product_code)+'<small>'+esc(x.k_number||"No linked clearance")+'</small></td></tr>');
     return statusArea()+'<section class="twocol">'+
@@ -313,8 +315,8 @@
        sourceLink("https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260214.pdf#page=7","Original FDA kit composition table")+'</p></div>'+
        '<div class="details"><strong>Other case review required</strong><p>Reptilase enzyme source and other bovine/porcine candidate materials require IFU/SDS or supplier documents.</p></div></div>')+'</section>';
   }
-  const directLines=()=>list("importLines","confirmed").filter(r=>matchCountry(r.reported_origin_country)&&contains([r.reported_manufacturer_name,r.reported_manufacturer_fei,r.reported_fda_product_code,r.fda_product_code_description,r.fda_entry_doc_line,r.reported_origin_country,r.archive_month]));
-  const reviewLines=()=>list("importLines","review").filter(r=>matchCountry(r.reported_origin_country)&&contains([r.reported_manufacturer_name,r.reported_manufacturer_fei,r.reported_fda_product_code,r.reported_origin_country,r.archive_month]));
+  const directLines=()=>scope().direct;
+  const reviewLines=()=>scope().review;
   function importOverviewRows(){
     const entries=[all("import2016"),all("import2026")].filter(d=>d.month);
     const confirmed=directLines(),review=reviewLines();
@@ -348,7 +350,7 @@
   }
   function renderImports(){
     const d=all("coverage"),complete=d.verified_month_count;
-    const filtersActive=!!(state.country||state.q);
+    const filtersActive=!!(state.country||state.q||state.product||state.category||state.evidence);
     const selected=directLines(),selectedReview=reviewLines();
     const linkIds=new Set(selected.map(x=>x.evidence_id));
     const overlapCount=list("crosswalk","links").filter(x=>linkIds.has(x.original_fda_entry_evidence_id)).length;
@@ -477,7 +479,7 @@
     if(mapRenderHandle!==null){clearTimeout(mapRenderHandle);mapRenderHandle=null;}
     if(mapInvalidateHandle!==null){clearTimeout(mapInvalidateHandle);mapInvalidateHandle=null;}
     if(leafletMap){leafletMap.remove();leafletMap=null;}
-    const h=decodeURIComponent(location.hash).match(/^#\/([a-z-]+)/);
+    const h=location.hash.match(/^#\/([a-z-]+)/);
     state.tab=h&&allowedTabs.has(h[1])?h[1]:"overview";
     const entry=views[state.tab];heading(entry[0],entry[1]);
     for(const el of document.querySelectorAll("[data-tab]"))el.classList.toggle("active",el.dataset.tab===state.tab);
@@ -490,7 +492,7 @@
     if(!target||!geo.features||!window.L||leafletMap)return;
     const map=L.map(target,{zoomControl:true,worldCopyJump:false}).setView([24,5],1);
     leafletMap=map;
-    const counts={};for(const f of list("facilities","facilities"))counts[f.country]=(counts[f.country]||0)+1;
+    const counts={};for(const f of locations())counts[f.country]=(counts[f.country]||0)+1;
     L.geoJSON(geo,{style:f=>{
       const n=counts[f.properties?.code]||0,active=state.country&&f.properties?.code===state.country;
       return {color:active?"#a85e47":"#c3d2cc",weight:active?2:0.65,
@@ -498,7 +500,7 @@
     },onEachFeature:(f,layer)=>{
       const code=f.properties?.code||"",n=counts[code]||0;
       layer.bindTooltip(esc(f.properties?.name||code)+": "+n+" source-linked addresses");
-      layer.on("click",()=>{if(!n)return;state.country=state.country===code?"":code;
+      layer.on("click",()=>{if(!n&&state.country!==code)return;state.country=state.country===code?"":code;
         $("country").value=state.country;pushURL();render();});
     }}).addTo(map);
     L.control.scale({imperial:false}).addTo(map);
@@ -557,7 +559,7 @@
         const required=["facilities","products","udi","materials","materialEvidence","sources","catalog"].includes(id);
         data[id]=await fetchJson(path,required);
       }));
-      options();bind();render();
+      graph=RegulatedRelationships.build(data);options();bind();render();
     }catch(err){
       $("tab-view").innerHTML='<div class="sourcing"><strong>Required source file failed to load</strong><p>'+
         esc(String(err.message||err))+'</p><p>The module cannot claim verified output until its required data are published.</p></div>';

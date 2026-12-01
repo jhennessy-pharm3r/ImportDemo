@@ -14,6 +14,7 @@ on:
       - regulated-materials.html
       - regulated-materials.css
       - regulated-materials.js
+      - regulated-relationships.js
       - registry.css
       - tariff-layout.css
       - dashboard-filters.js
@@ -45,6 +46,8 @@ jobs:
           python scripts/verify_history.py
           python scripts/verify_regulated_materials.py
           node --check regulated-materials.js
+          node --check regulated-relationships.js
+          node scripts/test_regulated_relationships.cjs
           python -m py_compile scripts/build_history_master.py scripts/build_geo_data.py scripts/combine_fda_history.py
           node --check intelligence.js
           node --check dashboard-filters.js
