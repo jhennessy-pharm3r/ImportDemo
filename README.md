@@ -1,5 +1,29 @@
 # Pharm3r | U.S. FDA Import Intelligence Demo
 
+
+## December 1, 2026 — Verified Stago Regulated Materials & Trade Exposure demo
+
+**[Open the regulated-materials dashboard](https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html)** · **[Stago facility & product directory](https://jhennessy-pharm3r.github.io/ImportDemo/stago.html)**
+
+A ten-view, source-evidence-first insurance and life-science trade exposure module is now included in the site navigation. It covers company establishments, manufacturer-declared importer relationships, 2024–2025 Stago product catalogues, FDA registered/UDI devices, dated IFU/SDS document discovery, DEA substance references, human/animal/wildlife source evidence, original FDA import lines, refusals, conditional tariff screening, regulatory timeline and source-quality coverage.
+
+As of December 1, 2026, verified source data include:
+
+- **41** global site/address records in **20** countries/territories: **10 known FEIs** and **five additional original-FDA reported FEI candidates** whose physical and legal identities require review.
+- **288** current FDA listing rows, **386** distinct FEI/product/code/application combinations, **35** direct applicant-name 510(k) rows, **162** UDI records, and **129** parsed unique commercial catalogue references.
+- **118** manufacturer SDS inventory rows (**73** distinct product references), but **zero** original individual SDS files chemically reviewed.
+- Two independent original FDA submissions: **K061805 (2006)** explicitly reports Russell's viper venom, phospholipids, calcium and heparin inhibitor in Staclot dRVV reagent family, and **K260214 (2026)** describes bovine Factor Xa as reagent 2 and synthetic chromogenic substrate as reagent 1 in STA Liquid Anti-Xa. Neither proves a modern specific U.S. imported SKU or wildlife permit status.
+- Direct FDA manufacturer/importer sources: **303** raw declaration rows normalize into **four** manufacturer-FEI to Diagnostica Stago Inc registered-importer relationships, **not** 303 customs transactions.
+- The official FDA monthly import archive index spans **January 2016–October 2026 (130 months)**. Only January 2016 and October 2026 have complete original-source archive/CRC validation as part of this research: **16,197,749** original FDA rows scanned, **188** exact manufacturer-FEI Stago-group product/document line observations, **nine** name-only review candidates and **98** grade-D FEI+FDA-code overlaps. **Zero** exact commercial SKU imports or customs HTSUS rates are independently identified.
+- Four historical FDA refusal archive groups were downloaded back to **2002**, with two direct-FEI refusal line records; 2014–2018 and 2019–2023 source ZIP URLs return HTTP 404 and **must not be counted as zero**.
+
+**Verification:** Browser automated checks PASSED (desktop/mobile screenshots, filters/map, evidence drillthrough, navigation). The public GitHub Pages deployment matched **12/12** original committed asset SHA-256 checks in a separate live smoke test. See [deployment audit](reports/qa/regulated_live_smoke.json), [source data dictionary](docs/REGULATED_MATERIALS_ARCHITECTURE.md) and the [draft source-backfill PR #4](https://github.com/jhennessy-pharm3r/ImportDemo/pull/4).
+
+**Important boundaries:** This is a verified *research demonstration*, **not** a completed comprehensive FDA import, customs, DEA, APHIS, USFWS/CITES or tariff compliance audit. The remaining 128 FDA monthly archives, two historical refusal archive gaps, product-specific original IFU/SDS formulas, exact ingredient species/source, trade permits, CBP importer-of-record and legal 10-digit HTSUS duties remain unresolved. Manufacturer FEI does not establish customs importer-of-record; an assay analyte does not establish a kit ingredient.
+
+---
+
+
 ## December 1, 2026 — Expanded official FDA drug registries and U.S. tariff research
 
 ImportDemo now includes a separate **Marketed Drugs / NDC** directory and richer **Section 232 tariff intelligence**. These regulator records supplement the verified August–October import observations, but do not turn labeler/product names into proven shipment or factory relationships.
