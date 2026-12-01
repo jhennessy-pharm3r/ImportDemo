@@ -488,7 +488,7 @@
   function renderMap(){
     const target=$("countryMap"),geo=all("geodata");
     if(!target||!geo.features||!window.L||leafletMap)return;
-    const map=L.map(target,{zoomControl:true,worldCopyJump:false}).setView([23,12],2);
+    const map=L.map(target,{zoomControl:true,worldCopyJump:false}).setView([24,5],1);
     leafletMap=map;
     const counts={};for(const f of list("facilities","facilities"))counts[f.country]=(counts[f.country]||0)+1;
     L.geoJSON(geo,{style:f=>{
