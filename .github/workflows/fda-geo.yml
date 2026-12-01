@@ -1,0 +1,36 @@
+name: Build verified FDA global geography
+on:
+  push:
+    branches: [feature/import-history-product-enrichment]
+    paths:
+      - scripts/build_geo_data.py
+      - .github/workflows/fda-geo.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Natural Earth country polygons and source-verified FDA geo indexes
+        run: |
+          python -u scripts/build_geo_data.py
+          python - <<'PY'
+          import json
+          g=json.load(open('data/geo/countries_110m.geojson'))
+          d=json.load(open('data/geo/country_intelligence.json'))
+          assert len(g['features'])>160
+          assert d['metadata']['countryRowsReconciled']==89155
+          assert d['metadata']['mappedCountryCodes']>=95
+          print("GEO CI validated",d['metadata'])
+          PY
+      - name: Commit documented, self-hosted open-source boundaries and FDA geography
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/geo/
+          git commit -m "data: source-verified world map and FDA country-company-product index"
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
