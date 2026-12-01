@@ -17,6 +17,7 @@ async function main(){
  const number=async id=>Number((await page.locator(id).innerText()).replace(/,/g,""));
  async function awaitTotal(value){await page.waitForFunction(v=>document.querySelector("#metricRows")?.textContent?.replaceAll(",","")==String(v),value,{timeout:60000});}
  await awaitTotal(89155);
+ await page.waitForFunction(()=>document.querySelector("#scopeInfo")?.textContent?.includes("FULL-SOURCE CROSS-FILTER"),null,{timeout:65000});
  assert.equal(await number("#metricCountries"),107);
  assert.equal(await number("#metricMfr"),8868);
  assert.match(await page.locator("#scopeInfo").innerText(),/FULL-SOURCE CROSS-FILTER/);
