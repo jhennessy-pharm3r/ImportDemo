@@ -103,3 +103,19 @@ jobs:
                 print('HTTP',r.status,'CT',r.headers.get('Content-Type'),'BODY',b.decode('utf-8','replace')[:8000],flush=True)
             except Exception as e:print('ERROR',repr(e),flush=True)
           PY
+
+      - name: Inspect recent FDA ZIP range support and initial file header
+        run: |
+          python - <<'PY'
+          import urllib.request,struct
+          u='https://datadashboard.fda.gov/content/sdata/Shipment-Details-2026-10.zip'
+          req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0','Range':'bytes=0-1048575'})
+          try:
+            with urllib.request.urlopen(req,timeout=45) as resp:
+              b=resp.read(1048576)
+              print('ZIP Status',resp.status,'Content-Range',resp.headers.get('Content-Range'),'Length-header',resp.headers.get('Content-Length'),'read',len(b),'hex',b[:32].hex(),flush=True)
+            if b[:4]==b'PK\x03\x04' and len(b)>=30:
+              parts=struct.unpack_from('<IHHHHHIIIHH',b,0)
+              print('ZIP LOCAL HEADER',parts,'FIRST MEMBER',b[30:30+parts[-2]],flush=True)
+          except Exception as e:print('ZIP ERROR',repr(e),flush=True)
+          PY
