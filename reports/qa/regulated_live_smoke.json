@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "checked_at_utc": "2026-12-01T18:41:59.581528+00:00",
+  "checked_at_utc": "2026-12-01T18:42:22.293405+00:00",
   "public_site": "https://jhennessy-pharm3r.github.io/ImportDemo/",
   "check_type": "HTTP 200 and exact content SHA-256 comparison against checked-out main branch",
   "expected_asset_count": 26,
@@ -8,19 +8,7 @@
   "attempts": [
     {
       "attempt": 1,
-      "checked_at_utc": "2026-12-01T18:41:15.679685+00:00",
-      "matched": 18,
-      "total": 26
-    },
-    {
-      "attempt": 2,
-      "checked_at_utc": "2026-12-01T18:41:36.294554+00:00",
-      "matched": 18,
-      "total": 26
-    },
-    {
-      "attempt": 3,
-      "checked_at_utc": "2026-12-01T18:41:56.250855+00:00",
+      "checked_at_utc": "2026-12-01T18:42:18.885678+00:00",
       "matched": 26,
       "total": 26
     }
