@@ -195,8 +195,8 @@ $('fileInput').addEventListener('change',e=>importFile(e.target.files[0]));$('dr
 fetch('data/fda_imports.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('not generated');return r.json()}).then(doc=>{if(Array.isArray(doc.rows)&&doc.rows.length)setData(doc.rows,'prepared',doc.metadata||{source:'data/fda_imports.json',loadedAt:'Unknown'},doc.aggregate||null)}).catch(()=>{});
 })();
 </script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<script src="vendor/leaflet/leaflet.js" defer></script>
 <script src="intelligence.js" defer></script>
 <script src="dashboard-filters.js" defer></script>
 <script src="tariff.js" defer></script>
