@@ -454,7 +454,8 @@ function configure(){
  }
  const continents=[...new Set([...data.countries.values()].map(x=>x.continent).filter(x=>x&&x!=="Unknown"&&x!=="Not mapped"))].sort();
  fillOptions("regionFilter",continents);
- const sourceCountries=[...new Set([...data.countries.keys(),...(data.geoCountries?Object.keys(data.geoCountries.countries):[])])].sort();
+ const observedSources=data.overview?.crossfilterReady?data.overview.countries.map(x=>x.code):Object.keys(data.geoCountries?.countries||{});
+ const sourceCountries=[...new Set(observedSources)].sort();
  fillOptions("countryFilter",sourceCountries,countryName);
  fillOptions("categoryFilter",["Antibiotics","Biologics","Drug products","Pharmaceutical necessities"]);
  fillOptions("dispositionFilter",["FDA detention / hold","FDA may proceed","FDA refusal","FDA release","Cancelled / other","Other / unclassified"]);
