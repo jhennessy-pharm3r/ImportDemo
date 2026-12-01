@@ -38,7 +38,7 @@ Seed records and extraction code are committed. Source ZIP files have **not** ye
 
 ## Expanded corporate footprint and long-range FDA coverage — December 1, 2026
 
-The group-wide facility registry contains 40 source-linked name/address records across 20 countries/territories. Nine contain user-supplied FEIs. The other 31 are candidate site/office addresses from Stago company directories, **not 31 newly confirmed FDA-registered establishments**. Different addresses can reflect the same FEI, relocations, sales offices or shared industrial sites.
+The group-wide facility registry contains 41 source-linked name/address records across 20 countries/territories. Nine contain user-supplied FEIs, and one additional historical recalling-firm FEI is identified independently from the FDA. The remaining 31 are candidate site/office addresses from Stago company directories, **not 31 newly confirmed FDA-registered establishments**. Different addresses can reflect the same FEI, relocations, sales offices or shared industrial sites.
 
 ### Committed research and ingestion files
 
@@ -53,6 +53,31 @@ Run official monthly archive discovery with `python scripts/build_stago_historic
 
 **History coverage:** Current ImportDemo imported Aug–Oct 2026 pharma-only FDA product lines; the archive extractor now scans all product categories for any month the FDA official monthly manifest exposes. The supplied CI workflow starts with earliest available, latest available and 2026-10 months; it does **not** claim to have ingested every intervening month. FDA import refusal historical archives go back to 2002, but only document refused lines. FDA device recalls include a documented Stago record in 2002; 510(k) and PMA records have older decision dates. Device registration listing is a current-view dataset, not a complete temporal FEI ledger. Historical FDA inspection classifications, individual 483s, warning letters and UDI/GUDID remain additional independent reconciliation sources.
 
-**Evidence boundaries:** manufacturer FEI in an FDA import line identifies a reported manufacturer, not necessarily the importer of record; filer legal name does not prove importer or subsidiary ownership; direct device registration/510(k)/recall matches do not prove a product was imported. The 40 site-address records must not be reported as 40 importing establishments. No HTSUS or legal duties are inferred from FDA codes, countries or these group relationships.
+**Evidence boundaries:** manufacturer FEI in an FDA import line identifies a reported manufacturer, not necessarily the importer of record; filer legal name does not prove importer or subsidiary ownership; direct device registration/510(k)/recall matches do not prove a product was imported. The 41 site-address records must not be reported as 41 importing establishments. No HTSUS or legal duties are inferred from FDA codes, countries or these group relationships.
 
 **Validated extract status:** No actual source archive extraction outputs or completed CI run have been observed in the feature branch as of this update. Source download, cohort counts, newly discovered FEIs and browser UI integration must be verified before merger.
+
+### Completed FDA device bulk-source reconciliation
+
+At 2026-12-01T15:38:45Z, the GitHub Actions bulk ingestion committed a source-manifest SHA-256 audit and complete original matched records for all six official FDA datasets under `data/stago/regulatory/`. The FDA source manifest was last updated on 2026-12-01.
+
+| Official FDA source | Full source rows scanned | Matched/crosswalk rows |
+|---|---:|---:|
+| Registration/listing | 339,587 | 288 direct manufacturer FEI listing records |
+| 510(k) | 176,830 | 35 direct applicant-name records |
+| PMA | 57,592 | 0 direct applicant-name records |
+| Device recall | 59,908 | 43 direct recalling-firm records |
+| Device enforcement | 40,665 | 27 direct recalling-firm records |
+| Classification | 7,106 | 38 product-code classification rows |
+
+Matched record totals are NOT unique imported shipments, 510(k) approvals for every product, unique recalls, or number of established facilities. Enforcement and device-recall records may overlap. Registration/listing records are source row/product listing records, not a count of all distinct devices.
+
+Current matched registration FEIs are `2245451` (117 rows), `3001573851` (11), `3003565434` (116), `3003943960` (4), `3004737529` (9), `3008386529` (28), and `3014240198` (3). The user-provided Franconville FEI `3002806856` and one Tcoag Ireland FEI `3009022753` did not match current registry listings; absence here is not evidence of absence from historical facilities or imported lines.
+
+**New historical firm FEI found:** A direct FDA device recall dated June 13, 2011 for Minutex D-Dimer identifies `Tcoag US, Incorporated`, FEI **3005261996**, at 330 Waterloo Valley Rd, Budd Lake NJ. It is separate from DSRV FEI 3004737529. Reference FDA recall product Z-0030-2012 / event 59957 and original bulk record in `data/stago/regulatory/recall.json`. Current operating status remains unknown. This new identity is in `facility_registry.json`.
+
+Individual product source links from FDA since 2001 are recorded in `data/stago/verified_510k_examples.json`; full direct 510(k) matched records from 2001-02-12 to 2026-09-24 are in `data/stago/regulatory/510k.json`.
+
+Dedicated browser view `stago.html` provides a self-hosted Leaflet world country overlay (not invented geocoded coordinates), live site filters, direct FDA registration/listing product rows, the complete direct 510(k) matched set, and both recall and enforcement records. The main navigation link is in `index.html` on this feature branch.
+
+**Still missing:** the historical *import shipment* extracts under `data/stago/historical/` have not been observed on the branch. They are required before asserting import volumes, FDA origin share, refusal rate or HTS-related exposures. Also pending: all historical monthly periods, UDI/GUDID, inspection/483/letter data and verification of additional FEIs beyond recall and current registration evidence.
