@@ -100,7 +100,7 @@ def main():
         for p in (row.get("products") or [])[:40]:
             products.append({"productNumber":trim(p.get("product_number"),20),
              "brandName":trim(p.get("brand_name")),
-             "activeIngredients":trim(p.get("active_ingredients"),250),
+             "activeIngredients":[{"name":trim(z.get("name"),120),"strength":trim(z.get("strength"),80)} for z in (p.get("active_ingredients") or [])[:12] if isinstance(z,dict)],
              "dosageForm":trim(p.get("dosage_form"),90),
              "route":trim(p.get("route"),90),"marketingStatus":trim(p.get("marketing_status"),80),
              "referenceDrug":trim(p.get("reference_drug"),16)})
@@ -108,22 +108,42 @@ def main():
             "products":products,
             "submissionCount":len(row.get("submissions") or [])}
     orange=collections.defaultdict(list)
+    orange_products_with_application=0
+    orange_product_rows=0
     for row in data["orangebook"]:
-        key=app_id(row.get("application_number"))
-        if not key:continue
-        entry={"application":key,
-           "ingredient":trim(row.get("ingredient") or row.get("active_ingredient")),
-           "tradeName":trim(row.get("trade_name") or row.get("brand_name")),
-           "applicant":trim(row.get("applicant") or row.get("sponsor_name")),
-           "teCode":trim(row.get("te_code"),30),
-           "referenceListedDrug":trim(row.get("rld"),20),
-           "referenceStandard":trim(row.get("rs"),20),
-           "approvalDate":trim(row.get("approval_date"),25),
-           "patentNumber":trim(row.get("patent_no"),50),
-           "patentExpiration":trim(row.get("patent_expire_date_text"),25)}
-        # Keep only field combinations represented in official data, without
-        # inventing patent protection from application or marketing category.
-        orange[key].append({k:v for k,v in entry.items() if v})
+        # openFDA Orange Book is keyed by a product record that contains a
+        # nested "products" array. A top-level application_number is not
+        # part of the actual 2026 dataset schema.
+        for item in (row.get("products") or []):
+            if not isinstance(item,dict):continue
+            orange_product_rows+=1
+            number=trim(item.get("application_number"),30)
+            typ=trim(item.get("application_type"),20).upper()
+            if number.isdigit() and typ in ("A","N"):
+                key=("ANDA" if typ=="A" else "NDA")+number.zfill(6)
+            else:key=app_id(number)
+            if not key:continue
+            orange_products_with_application+=1
+            patents=row.get("patents") or []
+            exclusivities=row.get("exclusivity") or []
+            entry={"application":key,
+              "productNumber":trim(row.get("product_number") or item.get("product_number"),20),
+              "ingredient":trim(item.get("ingredient"),200),
+              "tradeName":trim(item.get("trade_name"),150),
+              "applicant":trim(item.get("applicant") or item.get("applicant_full_name"),200),
+              "therapeuticEquivalenceCodes":[trim(v,30) for v in (item.get("therapeutic_equivalence_codes") or [])[:12]],
+              "referenceListedDrug":trim(item.get("reference_listed_drug") or item.get("rld"),16),
+              "referenceStandard":trim(item.get("reference_standard") or item.get("rs"),16),
+              "approvalDate":trim(row.get("approval_date"),35),
+              "listedPatentRowCount":len(patents),
+              "listedExclusivityRowCount":len(exclusivities),
+              "source":"Official FDA Orange Book product record (nested application number)"}
+            orange[key].append({k:v for k,v in entry.items() if v or isinstance(v,(int,list))})
+    print("ORANGEBOOK_APPLICATION_PROBE",json.dumps({
+      "sourceRows":len(data["orangebook"]),"nestedProducts":orange_product_rows,
+      "productRowsWithApplication":orange_products_with_application,
+      "distinctNdaAndaApplications":len(orange),
+      "firstRowKeys":sorted(data["orangebook"][0].keys()) if data["orangebook"] else []}),flush=True)
 
     company_products=collections.defaultdict(list)
     product_rows={}
@@ -237,7 +257,7 @@ def main():
          "companyRecallNameMatched":len(recalls),"recallReportsNameMatched":matched_recall_rows,
          "recallSourceRecords":all_recall_rows,"approvalApplicationRecords":len(drugapp),
          "orangeBookSourceRecords":len(data["orangebook"]),"matchedNdcApplications":len(app_detail),
-         "matchedOrangeBookApplications":len(orange_detail),
+         "matchedOrangeBookApplications":len(orange_detail),"orangeBookDistinctApplications":len(orange),
          "ambiguousNdcLabelerMatches":status["ambiguous_labeler_name"]}}
     def write(name,obj):
         (OUTPUT/name).write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
