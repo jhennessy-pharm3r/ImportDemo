@@ -10,6 +10,7 @@
     materials:"data/regulated/materials_reference.json",
     materialEvidence:"data/regulated/stago_product_material_evidence.json",
     historicalComposition:"data/regulated/stago_historical_fda_composition.json",
+    recentComposition:"data/regulated/stago_recent_fda_composition.json",
     sources:"data/regulated/source_registry.json",
     import2016:"data/stago/historical/2016-01.json",
     import2026:"data/stago/historical/2026-10.json",
@@ -243,6 +244,8 @@
     const rule=m.regulatory||{};
     const h=all("historicalComposition");
     const hparts=(h.direct_composition||[]).filter(x=>x.material_id===m.id);
+    const recent=all("recentComposition");
+    const recentParts=(recent.direct_composition||[]).filter(x=>x.material_id===m.id);
     const area=$("materialDetail");if(!area)return;
     area.innerHTML='<h3>'+esc(m.name)+'</h3><p>'+pill(m.product_link_status)+'</p>'+
       '<div class="details"><strong>Classification</strong><p>'+esc((m.categories||[]).join("; "))+'</p>'+
@@ -251,7 +254,8 @@
       esc(rule.applicability||"Requires product- and jurisdiction-specific evaluation")+'</p>'+
       '<p>'+sourceLink(m.source,"Source/reference")+'</p></div><h3 style="margin-top:17px">Product relationships</h3>'+
       materialEvidenceRows(m)+
-      (hparts.length?'<div class="evidence"><strong>FDA-confirmed historical 2006 reagent component</strong><p>'+esc(hparts[0].notes)+'</p><p>'+sourceLink(h.source_pdf_url+"#page="+h.source_pdf_page_number,"FDA K061805 composition")+'; current SKU composition and species remain unverified.</p></div>':"");
+      (hparts.length?'<div class="evidence"><strong>FDA-confirmed historical 2006 reagent component</strong><p>'+esc(hparts[0].notes)+'</p><p>'+sourceLink(h.source_pdf_url+"#page="+h.source_pdf_page_number,"FDA K061805 composition")+'; current SKU composition and species remain unverified.</p></div>':"")+
+      (recentParts.length?'<div class="evidence"><strong>FDA-confirmed 2026 STA Liquid Anti-Xa reagent component</strong><p>'+esc(recentParts[0].note)+'</p><p class="small">'+sourceLink(recent.source_pdf_url+"#page="+recent.source_pdf_page_number,"K260214 FDA original kit composition")+'</p><p class="small">Actual geographic origin, commercial SKU, imports and APHIS permit applicability unresolved.</p></div>':"");
   }
   function renderDEA(){
     const s=list("materials","materials").filter(x=>(x.categories||[]).some(t=>/dea|chemical|hazard/.test(t)));
@@ -287,7 +291,9 @@
        '<h3>USFWS / CITES wildlife rules</h3><p>A venom-based assay is not, by itself, evidence of imported wildlife, a CITES-listed species or a protected wildlife shipment.</p>'+
        '<p>'+sourceLink("https://trade.cites.org/","CITES trade records")+' · '+sourceLink("https://www.fws.gov/program/office-of-law-enforcement/information-importers-exporters","USFWS imports/exports")+'</p>'+
        '<div class="details"><strong>2006 FDA composition verified</strong><p>K061805 explicitly lists Russell\'s viper venom in the Staclot dRVV reagent family. Exact taxon, provenance and 2025 product formulation remain unverified. '+sourceLink('https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061805.pdf#page=2','FDA 510(k) composition table')+'</p></div>'+ 
-       '<div class="details"><strong>Case review required</strong><p>Reptilase enzyme source and bovine/porcine candidate materials still require current IFU/SDS or supplier documentation for species decisions.</p></div></div>')+'</section>';
+       '<div class="details"><strong>2026 FDA source: bovine Factor Xa</strong><p>K260214 explicitly identifies reagent 2 as bovine Factor Xa, and reagent 1 as synthetic chromogenic substrate. Heparin is the patient plasma analyte, not a reagent ingredient. Bovine country/tissue origin and APHIS requirements remain unverified. '+
+       sourceLink("https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260214.pdf#page=7","Original FDA kit composition table")+'</p></div>'+
+       '<div class="details"><strong>Other case review required</strong><p>Reptilase enzyme source and other bovine/porcine candidate materials require IFU/SDS or supplier documents.</p></div></div>')+'</section>';
   }
   const directLines=()=>list("importLines","confirmed").filter(r=>matchCountry(r.reported_origin_country)&&contains([r.reported_manufacturer_name,r.reported_manufacturer_fei,r.reported_fda_product_code,r.fda_product_code_description,r.fda_entry_doc_line,r.reported_origin_country,r.archive_month]));
   const reviewLines=()=>list("importLines","review").filter(r=>matchCountry(r.reported_origin_country)&&contains([r.reported_manufacturer_name,r.reported_manufacturer_fei,r.reported_fda_product_code,r.reported_origin_country,r.archive_month]));
@@ -433,6 +439,8 @@
       '<p>Device, reagent, and component-specific 10-digit HTS classification plus customs transaction details remain required.</p></div>')+
       card("Case study evidence gaps",'<div class="card-pad"><p>Validated IFU/SDS compositions, exact DEA exemption applicability, venom species and source, manufacturer-to-importer identity, direct imported SKU and historical tariff classification remain incomplete.</p>'+
       '<p><strong>Historical FDA confirmation:</strong> K061805 (2006) describes Russell\'s viper venom, phospholipids, calcium and heparin inhibitor as reagent components. Source species and current commercial SKU composition are unresolved. '+sourceLink('https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061805.pdf#page=2','Original FDA document')+'</p>'+ 
+      '<p><strong>Recent FDA confirmation:</strong> K260214 (September 2026) identifies bovine Factor Xa in reagent 2 and a synthetic chromogenic substrate in reagent 1 for STA Liquid Anti-Xa; heparin is the analyte, not an asserted kit ingredient. Country and actual imported supply unresolved. '+
+      sourceLink("https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260214.pdf#page=7","K260214 FDA original")+'</p>'+
       '<p><strong>Compliance status:</strong> No noncompliance is inferred from these missing datasets.</p></div>')+'</section>';
   }
   const views={
