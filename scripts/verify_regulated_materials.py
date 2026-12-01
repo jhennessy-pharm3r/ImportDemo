@@ -21,6 +21,9 @@ sds=load("data/stago/sds/index.json")
 importers=load("data/stago/importer_relationships/normalized.json")
 crosswalk=load("data/regulated/stago_fda_code_crosswalk.json")
 historical_composition=load("data/regulated/stago_historical_fda_composition.json")
+recent_composition=load("data/regulated/stago_recent_fda_composition.json")
+refusal_evidence=load("data/stago/refusals/public_evidence.json")
+original_fda_docs=load("data/stago/fda_documents/manifest.json")
 months=[load("data/stago/historical/2016-01.json"),load("data/stago/historical/2026-10.json")]
 assert len(fac["facilities"])==fac["count"]>=41
 feis={str(x["fei"]) for x in fac["facilities"] if x.get("fei")}
@@ -75,7 +78,21 @@ assert crosswalk["raw_confirmed_FDA_line_rows"]==188
 assert crosswalk["unique_product_imports_confirmed"]==0
 assert all(x["evidence_grade"]=="D_company_commodity" and
            x["specific_commercial_product_import_verified"] is False for x in crosswalk["links"])
-assert len(sources["sources"])>=21
+assert recent_composition["original_fda_510k"]=="K260214"
+assert len(recent_composition["direct_composition"])==2
+assert {x["material_id"] for x in recent_composition["direct_composition"]} == {
+    "mat-bovine-factor-xa", "mat-chromogenic-substrate"}
+assert all(x["material_id"] in ids for x in recent_composition["direct_composition"])
+assert recent_composition["assay_analytes_not_ingredients"][0]["ingredient_presence_asserted"] is False
+assert recent_composition["source_pdf_sha256"] == next(x["pdf_sha256"] for x in original_fda_docs["documents"] if x["k_number"]=="K260214")
+assert original_fda_docs["verified_FDA_PDF_count"]>=28
+assert refusal_evidence["direct_known_FEI_refusal_line_rows"]==len(refusal_evidence["records"])==2
+assert refusal_evidence["name_only_review_rows"]==0
+assert len(refusal_evidence["verified_source_archive_groups"])==4
+assert len(refusal_evidence["blocked_archive_groups"])==2
+assert all(x["source_zip_sha256"] and len(x["source_zip_sha256"])==64 for x in refusal_evidence["records"])
+assert {x["manufacturer_fei"] for x in refusal_evidence["records"]} == {"3003565434","3009022753"}
+assert len(sources["sources"])>=23
 for s in sources["sources"]:
     assert s["url"].startswith("https://")
     if s["status"] in ("not_ingested","pending_validation","pending_bulk_reconciliation"):
@@ -99,6 +116,7 @@ assert "Manufacturer + FDA code overlaps" in script
 assert "Evidence grade D" in script
 assert "No verified commercial SKU or HTSUS assignment" in script
 assert "Original FDA archive" in script
+assert "K260214" in script and "bovine Factor Xa" in script
 print(json.dumps({
     "facilities":len(fac["facilities"]),"known_feis":len(feis),
     "catalogue_references":len(catalogue["products"]),
@@ -115,5 +133,10 @@ print(json.dumps({
     "hazardous_kit_SDS_index_rows":len(sds["records"]),
     "historical_verified_510k_reagent_components":len(historical_composition["direct_composition"]),
     "FDA_manufacturer_code_overlap_lines":len(crosswalk["links"]),
+    "documented_K260214_2026_reagent_components":len(recent_composition["direct_composition"]),
+    "historical_original_FDA_refusal_FEI_line_rows":len(refusal_evidence["records"]),
+    "refusal_source_archives_verified":len(refusal_evidence["verified_source_archive_groups"]),
+    "refusal_source_archives_blocked":len(refusal_evidence["blocked_archive_groups"]),
+    "original_FDA_510k_PDFs_verified":original_fda_docs["verified_FDA_PDF_count"],
     "status":"PASS"
 },indent=2))
