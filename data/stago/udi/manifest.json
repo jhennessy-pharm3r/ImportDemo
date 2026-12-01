@@ -1,0 +1,134 @@
+{
+  "source": "FDA openFDA device UDI",
+  "generated_at": "2026-12-01T15:52:35.311813+00:00",
+  "matched_distinct_record_keys": 162,
+  "source_api_requests": 8,
+  "source_rows_returned_including_query_overlap": 162,
+  "sources": [
+    {
+      "query": "DIAGNOSTICA STAGO",
+      "total_reported": 92,
+      "returned": 92,
+      "source_pages": [
+        {
+          "url": "https://api.fda.gov/device/udi.json?search=company_name%3A%22DIAGNOSTICA+STAGO%22&limit=1000&skip=0",
+          "response_sha256": "4e3a1f54af76cf748bc28ab1d0764a35d341fddac6468a2a13fbd91d9de6610a",
+          "returned": 92,
+          "accepted_alias_rows": 92
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "query": "HEMOSONICS",
+      "total_reported": 11,
+      "returned": 11,
+      "source_pages": [
+        {
+          "url": "https://api.fda.gov/device/udi.json?search=company_name%3A%22HEMOSONICS%22&limit=1000&skip=0",
+          "response_sha256": "fc85ea32f2bfb6df1c0e38adc8aa0ec1d99d5c3bbd03f8e3da23e7ee6d6aaf86",
+          "returned": 11,
+          "accepted_alias_rows": 11
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "query": "TCOAG",
+      "total_reported": 58,
+      "returned": 58,
+      "source_pages": [
+        {
+          "url": "https://api.fda.gov/device/udi.json?search=company_name%3A%22TCOAG%22&limit=1000&skip=0",
+          "response_sha256": "0b39aa3e1e0ed96be7f3764f3c510914e083bc4c15b2c69edc64ddd148cbb78a",
+          "returned": 58,
+          "accepted_alias_rows": 58
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "query": "DSRV",
+      "total_reported": 1,
+      "returned": 1,
+      "source_pages": [
+        {
+          "url": "https://api.fda.gov/device/udi.json?search=company_name%3A%22DSRV%22&limit=1000&skip=0",
+          "response_sha256": "3df9adee990264922b02698264ffa1d1228b6449c18ba9700b4a3686486e23ec",
+          "returned": 1,
+          "accepted_alias_rows": 1
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "query": "BIOCYTEX",
+      "total_reported": 0,
+      "returned": 0,
+      "source_pages": [
+        {
+          "url": "https://api.fda.gov/device/udi.json?search=company_name%3A%22BIOCYTEX%22&limit=1000&skip=0",
+          "response_sha256": null,
+          "returned": 0,
+          "accepted_alias_rows": 0
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "query": "AGRO BIO",
+      "total_reported": 0,
+      "returned": 0,
+      "source_pages": [
+        {
+          "url": "https://api.fda.gov/device/udi.json?search=company_name%3A%22AGRO+BIO%22&limit=1000&skip=0",
+          "response_sha256": null,
+          "returned": 0,
+          "accepted_alias_rows": 0
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "query": "STAGO BIOCARE",
+      "total_reported": 0,
+      "returned": 0,
+      "source_pages": [
+        {
+          "url": "https://api.fda.gov/device/udi.json?search=company_name%3A%22STAGO+BIOCARE%22&limit=1000&skip=0",
+          "response_sha256": null,
+          "returned": 0,
+          "accepted_alias_rows": 0
+        }
+      ],
+      "status": "verified"
+    },
+    {
+      "query": "STAGO DIAGNOSIS TECHNOLOGY",
+      "total_reported": 0,
+      "returned": 0,
+      "source_pages": [
+        {
+          "url": "https://api.fda.gov/device/udi.json?search=company_name%3A%22STAGO+DIAGNOSIS+TECHNOLOGY%22&limit=1000&skip=0",
+          "response_sha256": null,
+          "returned": 0,
+          "accepted_alias_rows": 0
+        }
+      ],
+      "status": "verified"
+    }
+  ],
+  "blockers": [],
+  "by_labeler_company": {
+    "DIAGNOSTICA STAGO": 92,
+    "DSRV Inc": 1,
+    "HEMOSONICS, LLC": 11,
+    "TCOAG IRELAND LIMITED": 58
+  },
+  "evidence_limitations": [
+    "UDI device submission is not proof of an imported shipment",
+    "UDI labeler company is not necessarily the physical manufacturer, distributor or importer of record",
+    "Do not infer customs tariff or country of origin from FDA UDI product codes",
+    "Search queries and their pagination limit the completeness of this catalogue"
+  ]
+}
