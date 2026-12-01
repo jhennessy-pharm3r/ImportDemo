@@ -1,0 +1,10 @@
+{
+  "as_of": "2026-12-01T18:44:34.439Z",
+  "source": "https://www.accessdata.fda.gov/scripts/ImportRefusals/ir_index.cfm",
+  "status": "public_legacy_archive_controls_not_verified",
+  "pages": [],
+  "downloads": [],
+  "errors": [
+    "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://www.accessdata.fda.gov/scripts/ImportRefusals/ir_index.cfm\", waiting until \"domcontentloaded\"\n"
+  ]
+}
