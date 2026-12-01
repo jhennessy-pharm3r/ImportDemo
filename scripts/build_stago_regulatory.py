@@ -122,6 +122,17 @@ def main():
                         new_ids[fei]={"fei":fei,"name":x.get("name"),"city":x.get("city"),
                                       "country":x.get("iso_country_code"),
                                       "reason":match,"evidence_source":url}
+                    if kind=="recall" and match=="direct_recalling_firm_name_review":
+                        recall_fei=str(r.get("firm_fei_number") or "").strip()
+                        if recall_fei and recall_fei not in known_feis:
+                            new_ids[recall_fei]={
+                                "fei":recall_fei,"name":r.get("recalling_firm"),
+                                "address":r.get("address_1"),"city":r.get("city"),
+                                "state":r.get("state"),"postal_code":r.get("postal_code"),
+                                "reason":"historical_fda_recall_firm; NOT current registration",
+                                "recall_event_id":r.get("res_event_number"),
+                                "recall_initiated":r.get("event_date_initiated"),
+                                "evidence_source":url}
                     if kind=="registrationlisting":
                         for x in r.get("products",[]):
                             if isinstance(x,dict) and x.get("product_code"):
