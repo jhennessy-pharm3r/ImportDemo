@@ -19,7 +19,7 @@ import pathlib
 import zipfile
 
 ALIASES = {
-    "shipmentId": ["shipmentid", "entrynumber", "shipmentnumber", "entryid", "entryno"],
+    "shipmentId": ["shipmentid", "entrydocline", "entrynumber", "shipmentnumber", "entryid", "entryno"],
     "arrivalDate": ["arrivaldate", "arrivedate", "dateofarrival"],
     "submissionDate": ["submissiondate", "entrydate"],
     "origin": ["countryoforigin", "origincountry", "countryorigin"],
@@ -28,10 +28,10 @@ ALIASES = {
     "category": ["productcategory", "category"],
     "manufacturer": ["manufacturerlegalname", "manufacturername", "manufacturerfirmname"],
     "fei": ["manufacturerfeinumber", "manufacturerfei", "manufacturerregistrationnumber"],
-    "disposition": ["finaldisposition", "disposition", "finaldispositionstatus"],
-    "dispositionDate": ["finaldispositiondate"],
-    "port": ["portofentrydivision", "portofentry"],
-    "manufacturerCountry": ["manufacturercountry"],
+    "disposition": ["finaldisposition", "disposition", "finaldispositionstatus", "finaldispositionactivitydescription"],
+    "dispositionDate": ["finaldispositiondate", "finaldispositionactivitydate"],
+    "port": ["portofentrydivision", "portofentrydistrctabrvtn", "portofentry"],
+    "manufacturerCountry": ["manufacturercountry", "manufacturerisocountrycode"],
     "filer": ["filerlegalname", "filername"],
 }
 SOURCES = [
