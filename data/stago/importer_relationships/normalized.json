@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-01",
+  "source_url": "https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/establishment-registration-and-medical-device-listing-files-download",
+  "source_archive_sha256_by_type": {
+    "registration": {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "zip_sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+      "source_rows_processed": 45129,
+      "matched_rows": 11
+    },
+    "non_registered_importers": {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Non_Reg_Imp_ID_by_Manu.zip",
+      "zip_sha256": "81fc72bf72e53f42115dbbfdfe3e8e6d5cdee455b952bcd1761a6a58f488c809",
+      "source_rows_processed": 51037,
+      "matched_rows": 0
+    },
+    "registered_importers_identified_by_manufacturers": {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Reg_Imp_ID_by_Manu.zip",
+      "zip_sha256": "b21bcab768593b6023213613e4dc13ed8a6ece564b443641d16cc9cf7b1e4480",
+      "source_rows_processed": 262394,
+      "matched_rows": 156
+    },
+    "manufacturers_identified_by_importers": {
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Manu_ID_by_Imp.zip",
+      "zip_sha256": "0c8fd2bc3c892bc48c638d75e88dbae8a41205e135596c2827f519af0f1615c7",
+      "source_rows_processed": 154892,
+      "matched_rows": 147
+    }
+  },
+  "declared_regulatory_source_rows": 303,
+  "distinct_manufacturer_FEI_importer_registration_pairs": 4,
+  "unique_importer_registrations": 1,
+  "distinct_stago_manufacturer_FEIs": 4,
+  "not_actual_customs_shipments": true,
+  "records": [
+    {
+      "manufacturer_fei": "3001573851",
+      "importer_fda_registration_key": "12815",
+      "importer_registered_name": "DIAGNOSTICA STAGO, INC.",
+      "importer_registration_number": "2245451",
+      "importer_registration_country": "US",
+      "manufacturer_identity_proof": "official_FDA_direct_FEI_in_registration_zip",
+      "importer_identity_proof": "official_FDA_registration_KEY_lookup",
+      "regulatory_relationship_type": "manufacturer_importer_declaration",
+      "actual_customs_importer_of_record_confirmed": false,
+      "product_specific_imports_confirmed": false,
+      "source_rows_by_relation_type": {
+        "registered_importers_identified_by_manufacturers": 11,
+        "manufacturers_identified_by_importers": 11
+      },
+      "source_published_2026_12_01": true
+    },
+    {
+      "manufacturer_fei": "3003565434",
+      "importer_fda_registration_key": "12815",
+      "importer_registered_name": "DIAGNOSTICA STAGO, INC.",
+      "importer_registration_number": "2245451",
+      "importer_registration_country": "US",
+      "manufacturer_identity_proof": "official_FDA_direct_FEI_in_registration_zip",
+      "importer_identity_proof": "official_FDA_registration_KEY_lookup",
+      "regulatory_relationship_type": "manufacturer_importer_declaration",
+      "actual_customs_importer_of_record_confirmed": false,
+      "product_specific_imports_confirmed": false,
+      "source_rows_by_relation_type": {
+        "registered_importers_identified_by_manufacturers": 113,
+        "manufacturers_identified_by_importers": 69
+      },
+      "source_published_2026_12_01": true
+    },
+    {
+      "manufacturer_fei": "3003943960",
+      "importer_fda_registration_key": "12815",
+      "importer_registered_name": "DIAGNOSTICA STAGO, INC.",
+      "importer_registration_number": "2245451",
+      "importer_registration_country": "US",
+      "manufacturer_identity_proof": "official_FDA_direct_FEI_in_registration_zip",
+      "importer_identity_proof": "official_FDA_registration_KEY_lookup",
+      "regulatory_relationship_type": "manufacturer_importer_declaration",
+      "actual_customs_importer_of_record_confirmed": false,
+      "product_specific_imports_confirmed": false,
+      "source_rows_by_relation_type": {
+        "registered_importers_identified_by_manufacturers": 4,
+        "manufacturers_identified_by_importers": 11
+      },
+      "source_published_2026_12_01": true
+    },
+    {
+      "manufacturer_fei": "3008386529",
+      "importer_fda_registration_key": "12815",
+      "importer_registered_name": "DIAGNOSTICA STAGO, INC.",
+      "importer_registration_number": "2245451",
+      "importer_registration_country": "US",
+      "manufacturer_identity_proof": "official_FDA_direct_FEI_in_registration_zip",
+      "importer_identity_proof": "official_FDA_registration_KEY_lookup",
+      "regulatory_relationship_type": "manufacturer_importer_declaration",
+      "actual_customs_importer_of_record_confirmed": false,
+      "product_specific_imports_confirmed": false,
+      "source_rows_by_relation_type": {
+        "registered_importers_identified_by_manufacturers": 28,
+        "manufacturers_identified_by_importers": 56
+      },
+      "source_published_2026_12_01": true
+    }
+  ],
+  "limitations": [
+    "FDA manufacturer-reported importer declarations are regulatory relationships, not direct customs importer-of-record entries.",
+    "Multiple source rows may reflect file or device listing relationships, not multiple independent importer companies or import transactions.",
+    "This current snapshot cannot establish that the importer/FEI relationship applied in every historic year.",
+    "All four observed manufacturer FEIs and importer registration key are from original FDA Registration.zip.",
+    "No legally effective HTSUS, manufacturer-to-material link or proprietary import shipment claim from these records."
+  ]
+}
