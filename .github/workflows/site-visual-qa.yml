@@ -1,0 +1,32 @@
+name: Visual QA deployed ImportDemo
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/site-visual-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install browser automation
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Validate live report with browser and capture screenshots
+        run: node scripts/test_live_ui.cjs
+      - name: Archive verified desktop/mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: importdemo-browser-screenshots
+          path: screenshots/
+          retention-days: 14
+          if-no-files-found: warn
