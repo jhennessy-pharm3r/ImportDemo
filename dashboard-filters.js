@@ -473,6 +473,7 @@ window.ImportDemoDashboard={get active(){return data.active&&!data.paused},pause
  getFilteredCompanyCount:id=>data.currentStats?.companies.get(id)||0,
  getFilteredProductCount:code=>data.currentStats?.codes.get(code)||0,
  getCurrentRows:()=>data.currentRows,
+ getFilteredRows:()=>data.currentRows.filter(r=>rowMatches(r[0],r[1],r[2],r[3],r[4],filters)),
  regionOf};
 start().catch(e=>{data.lastError=e.message;$("filterSummary").textContent="Full-source crossfilters could not be validated: "+e.message;console.error(e)});
 })();
