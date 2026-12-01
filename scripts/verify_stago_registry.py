@@ -22,9 +22,10 @@ for row in facility["facilities"]:
     else:
         assert row["source_url"] and row["source_url"].startswith("https://"), row
 assert len(original)==9
-assert len(unique_feis)==9
+assert len(unique_feis)>=9
+assert "3005261996" in unique_feis, "Historical FDA recall Tcoag US FEI missing"
 assert {x["fei"] for x in original} <= unique_feis
-assert len(facility["facilities"]) >= 40
+assert len(facility["facilities"]) >= 41
 assert any(x["year"]==2009 and "DSRV" in x["entity"] for x in timeline["events"])
 assert any(x["year"]==2010 and "Tcoag" in x["entity"] for x in timeline["events"])
 assert any(x["year"]==2017 and "HemoSonics" in x["entity"] for x in timeline["events"])
