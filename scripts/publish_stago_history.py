@@ -46,13 +46,41 @@ def validate_checkpoint(d):
     assert all(x["match_type"] in {"manufacturer_name_review","filer_name_review"} for x in d["review"])
     return d
 
+def build_candidate_review(review, known, verified):
+    groups=collections.defaultdict(list)
+    invalid=0
+    for row in review:
+        # A filer-name hit is not evidence of manufacturer identity.
+        if row["match_type"]!="manufacturer_name_review":continue
+        fei=str(row.get("reported_manufacturer_fei") or "").strip()
+        if not re.fullmatch(r"[0-9]{7,10}",fei):
+            invalid+=1
+            continue
+        if fei not in known:groups[fei].append(row)
+    records=[]
+    for fei,rows in sorted(groups.items()):
+        distinct=lambda key:sorted({str(r[key]) for r in rows if r.get(key)})
+        records.append({"fei":fei,"reported_names":distinct("reported_manufacturer_name"),
+            "reported_manufacturer_countries":distinct("manufacturer_iso_country"),
+            "reported_fda_origin_countries":distinct("reported_origin_country"),
+            "observed_archive_months":distinct("archive_month"),
+            "reported_fda_product_codes":distinct("reported_fda_product_code"),
+            "source_evidence_ids":distinct("evidence_id"),
+            "line_rows":len(rows),"relationship_status":"manufacturer_name_review_only",
+            "physical_address_status":"not_verified","group_ownership_at_record_date_verified":False})
+    return {"as_of":dt.date.today().isoformat(),"source_periods":verified,
+        "scope":"Manufacturer-name review rows only; filer-only matches excluded. No promotion into known FEI observations.",
+        "additional_distinct_candidate_FEIs":len(records),
+        "original_unresolved_candidate_name_lines":sum(x["line_rows"] for x in records),
+        "manufacturer_name_rows_without_valid_fei":invalid,"records":records}
+
 def aggregate(periods):
     coverage=read(HIST/"coverage.json")
     periods=sorted(set(periods)|set(coverage["required_periods"]))
     old=read(OUT/"stago_import_lines.json")
     grouped={}
     for p in coverage["verified_months"]:
-        grouped[p]={"manifest":read(HIST/(p+".json")) if (HIST/(p+".json")).exists() else next(x["manifest"] for x in coverage["archive_audits"] if x["month"]==p),
+        grouped[p]={"manifest":next((x["manifest"] for x in coverage.get("archive_audits",[]) if x["month"]==p),None) or read(HIST/(p+".json")),
             "confirmed":[x for x in old["confirmed"] if x["archive_month"]==p],
             "review":[x for x in old["review"] if x["archive_month"]==p]}
     for file in sorted(CHECK.glob("*.json")):
@@ -81,10 +109,10 @@ def aggregate(periods):
         verified_months=verified,verified_month_count=len(verified),missing_or_failed_months=missing,partial=bool(missing),
         aggregate_source_rows=dict(total),source_rows_fully_scanned_in_verified_months=total["source_rows_scanned"],
         whole_zip_sha256_months=full_zip,whole_zip_sha256_month_count=len(full_zip),
-        archive_audits=audits,status="complete_member_crc_verified" if not missing else "partial_verified_from_original_FDA_official_monthly_archives",
+        archive_audits=audits,status="complete_whole_zip_verified" if not missing and len(full_zip)==len(periods) else "partial_verified_from_original_FDA_official_monthly_archives",
         release_gate=f"{len(verified)}/{len(periods)} months with verified member CRCs; {len(full_zip)} with full ZIP SHA-256. Missing periods are unknown, not zero.")
     summary=dict(old["summary"],generated_at=dt.datetime.now(dt.timezone.utc).isoformat(),source_periods=verified,available_official_months=len(periods),
-        full_history_complete=not missing,source_all_industry_rows_scanned=total["source_rows_scanned"],observed_confirmed_manufacturer_fei_line_rows=len(confirmed),separate_name_review_line_rows=len(review),
+        full_history_complete=not missing and len(full_zip)==len(periods),source_all_industry_rows_scanned=total["source_rows_scanned"],observed_confirmed_manufacturer_fei_line_rows=len(confirmed),separate_name_review_line_rows=len(review),
         archive_audits=[{"archive_month":x["month"],"official_source":x["manifest"]["official_archive_url"],"original_all_industries_csv_rows_scanned":x["manifest"]["counts"]["source_rows_scanned"],"confirmed_fei_line_rows":x["manifest"]["counts"].get("confirmed_manufacturer_fei",0),"name_review_line_rows":x["manifest"]["counts"].get("manufacturer_name_review",0)+x["manifest"]["counts"].get("filer_name_review",0),"source_zip_member_crc32_validated":True,"archive_sha256":x["manifest"].get("archive_sha256"),"published_gzip_sha256":x["manifest"].get("compressed_rows_sha256")} for x in audits])
     for key,field,label in [("by_reported_origin","reported_origin_country","country"),("by_manufacturer_fei","reported_manufacturer_fei","fei"),("by_fda_product_code","reported_fda_product_code","fda_product_code")]:
         counts=collections.Counter((x["archive_month"],x.get(field) or "unknown") for x in confirmed)
@@ -123,7 +151,19 @@ def aggregate(periods):
                 source_rows=sum(x["manifest"]["counts"]["source_rows_scanned"] for x in extra) if extra else None,
                 matched_rows=sum(x["manifest"]["counts"].get("confirmed_manufacturer_fei",0) for x in extra) if extra else None,
                 source_period=f"{len(extra)} additional verified periods; {len(missing)} missing; no missing months counted as zero")
+    known={str(x["fei"]) for x in read(ROOT/"data/stago/facility_registry.json")["facilities"] if x.get("fei")}
+    candidates=build_candidate_review(review,known,verified)
+    for s in sources["sources"]:
+        if s["id"]=="stago-historical-candidate-feis":
+            s.update(name="Historical additional FDA manufacturer FEIs — identity review",
+                source_period=f"{len(verified)} reconciled archive months",
+                source_rows=candidates["original_unresolved_candidate_name_lines"],
+                matched_rows=candidates["additional_distinct_candidate_FEIs"],
+                evidence_role="Manufacturer-name review observations grouped by reported FEI, not confirmed group sites",
+                limitations="Current registry check covers only the separately documented checked FEIs. Unchecked IDs remain unknown. Name review is never included in confirmed group-FEI lines.")
+    assert sum(x["line_rows"] for x in candidates["records"])==candidates["original_unresolved_candidate_name_lines"]
     # All validation precedes publication; git commits these files as one transaction.
+    write(OUT/"stago_historical_fei_review.json",candidates)
     write(HIST/"coverage.json",new)
     write(ROOT/"data/stago/archive_availability.json",{"count":len(periods),"earliest":min(periods),"latest":max(periods),"periods":periods})
     write(OUT/"stago_import_lines.json",{"summary":summary,"confirmed":confirmed,"review":review})

@@ -108,6 +108,15 @@ assert archive_coverage["partial"]==bool(archive_coverage["missing_or_failed_mon
 assert set(import_lines["summary"]["source_periods"])==set(archive_coverage["verified_months"])
 assert len({x["evidence_id"] for x in import_lines["confirmed"]+import_lines["review"]})==len(import_lines["confirmed"])+len(import_lines["review"])
 assert len(import_lines["confirmed"])==archive_coverage["aggregate_source_rows"]["confirmed_manufacturer_fei"]
+expanded_candidates=load("data/regulated/stago_historical_fei_review.json")
+assert set(expanded_candidates["source_periods"])==set(archive_coverage["verified_months"])
+assert expanded_candidates["additional_distinct_candidate_FEIs"]==len(expanded_candidates["records"])
+assert sum(x["line_rows"] for x in expanded_candidates["records"])==expanded_candidates["original_unresolved_candidate_name_lines"]
+assert not {str(x["fei"]) for x in expanded_candidates["records"]}&feis
+review_by_id={x["evidence_id"]:x for x in import_lines["review"]}
+for x in expanded_candidates["records"]:
+    assert x["line_rows"]==len(x["source_evidence_ids"])
+    assert all(review_by_id[e]["match_type"]=="manufacturer_name_review" and str(review_by_id[e]["reported_manufacturer_fei"])==str(x["fei"]) for e in x["source_evidence_ids"])
 assert len(import_lines["review"])==archive_coverage["aggregate_source_rows"].get("manufacturer_name_review",0)+archive_coverage["aggregate_source_rows"].get("filer_name_review",0)
 assert sum(x["counts"]["source_rows_scanned"] for x in months)==archive_coverage["aggregate_source_rows"]["source_rows_scanned"]
 assert "stago-k260214-2026" in {x["id"] for x in sources["sources"]}

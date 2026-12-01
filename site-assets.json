@@ -80,6 +80,7 @@
     "data/regulated/source_registry.json",
     "data/regulated/stago_fda_code_crosswalk.json",
     "data/regulated/stago_historical_fda_composition.json",
+    "data/regulated/stago_historical_fei_review.json",
     "data/regulated/stago_import_audit.json",
     "data/regulated/stago_import_lines.json",
     "data/regulated/stago_product_material_evidence.json",

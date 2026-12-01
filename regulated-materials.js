@@ -2,7 +2,7 @@
 (() => {
   const paths={
     facilities:"data/stago/facility_registry.json",
-    candidateFeis:"data/stago/facility_candidate_feis.json",
+    candidateFeis:"data/regulated/stago_historical_fei_review.json",
     candidateRegistry:"data/stago/importer_relationships/candidate_fei_reconciliation.json",
     history:"data/stago/corporate_history.json",
     products:"data/stago/regulatory/product_index.json",
@@ -155,7 +155,7 @@
           esc((x.observed_archive_months||[]).join(", "))+' · '+num(x.line_rows)+' FDA source lines</small></td>'+
         '<td>'+pill("Group/site identity review","review")+
           '<small>2026 FDA registration-master FEI matches: '+
-          num(registryByFEI[x.fei]?.current_fda_registration_match_count??"Not checked")+'</small>'+
+          (registryByFEI[x.fei]?num(registryByFEI[x.fei].current_fda_registration_match_count):"Not checked")+'</small>'+
           '<small>Not added to confirmed FEI imports or site count</small></td></tr>');
   }
   function renderCompany(){
@@ -175,7 +175,7 @@
       card("Dated corporate events",table(["Year","Legal entity","Event / source"],legalHistory.map(x=>'<tr><td>'+esc(x.year)+'</td><td>'+esc(x.entity)+'</td><td>'+esc(x.event)+' · '+sourceLink(x.source,"Source")+'</td></tr>')),"Date-qualified events; ownership before or after event not automatically inferred")+
       '<section style="margin:14px 0">'+card("Historical additional FEIs — separate reconciliation queue",
           table(["FDA-reported manufacturer","Manufacturer country / period","Evidence boundary"],candidateFeiRows()),
-          "Five name/FEI original FDA import-source candidates. None matched the current FDA registration master; historical identity and site remain unverified.")+'</section>'+
+          "Manufacturer-name candidate FEIs from all reconciled months. Current registry checks are shown only where independently performed; group identity and site remain unverified.")+'</section>'+
       '<section style="margin:14px 0">'+card("Manufacturer–importer declarations",
          table(["Reported importer","Linked manufacturer FEI","Evidence"],getImporterRows(),
            "No FDA importer declaration rows match this manufacturer country/name selection.")+

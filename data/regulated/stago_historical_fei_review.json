@@ -1,0 +1,178 @@
+{
+  "as_of": "2026-12-01",
+  "source": "FDA original all-industry shipment ZIP source line member and row, two verified month archives 2016-01 and 2026-10",
+  "scope": "Manufacturer FEIs absent from the 10 currently known Stago group site/historic FEIs; name-only relationship evidence, not confirmed current group sites",
+  "original_unresolved_candidate_name_lines": 9,
+  "additional_distinct_candidate_FEIs": 5,
+  "records": [
+    {
+      "fei": "3005646812",
+      "reported_names": [
+        "Thrombinoscope Bv"
+      ],
+      "reported_manufacturer_countries": [
+        "NL"
+      ],
+      "reported_fda_origin_countries": [
+        "NL"
+      ],
+      "observed_archive_months": [
+        "2016-01"
+      ],
+      "reported_fda_product_codes": [
+        "81OTQ"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-7bb574496dd50c61",
+        "FDA-STAGO-77b029f66dc3af39",
+        "FDA-STAGO-b851778bc0eedba6",
+        "FDA-STAGO-c780f8b8773959a8",
+        "FDA-STAGO-648bad3a09d61eae"
+      ],
+      "source_entry_lines": [
+        "234-0146097-9/3/1",
+        "234-0146097-9/3/2",
+        "234-0377823-8/3/2",
+        "234-0377823-8/3/3",
+        "234-0377823-8/3/1"
+      ],
+      "line_rows": 5,
+      "relationship_status": "manufacturer_name_match_pending_group_site_validation",
+      "currently_registered_status": "not_verified",
+      "physical_address_status": "not_verified",
+      "source_link_type": "original_FDA_import_reported_manufacturer_FEI_and_name",
+      "note": "Raw FDA line includes this manufacturer name and FEI, but present-day ownership, site address and registration require independent verification."
+    },
+    {
+      "fei": "3010833378",
+      "reported_names": [
+        "Diagnostica Stago Sas"
+      ],
+      "reported_manufacturer_countries": [
+        "FR"
+      ],
+      "reported_fda_origin_countries": [
+        "FR"
+      ],
+      "observed_archive_months": [
+        "2016-01"
+      ],
+      "reported_fda_product_codes": [
+        "81JPA"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-828d85a683241737"
+      ],
+      "source_entry_lines": [
+        "799-4000820-9/1/1"
+      ],
+      "line_rows": 1,
+      "relationship_status": "manufacturer_name_match_pending_group_site_validation",
+      "currently_registered_status": "not_verified",
+      "physical_address_status": "not_verified",
+      "source_link_type": "original_FDA_import_reported_manufacturer_FEI_and_name",
+      "note": "Raw FDA line includes this manufacturer name and FEI, but present-day ownership, site address and registration require independent verification."
+    },
+    {
+      "fei": "3009856291",
+      "reported_names": [
+        "Stago Canada"
+      ],
+      "reported_manufacturer_countries": [
+        "CA"
+      ],
+      "reported_fda_origin_countries": [
+        "CA"
+      ],
+      "observed_archive_months": [
+        "2016-01"
+      ],
+      "reported_fda_product_codes": [
+        "81GGN"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-ace19144e67e8934"
+      ],
+      "source_entry_lines": [
+        "799-4233534-5/1/1"
+      ],
+      "line_rows": 1,
+      "relationship_status": "manufacturer_name_match_pending_group_site_validation",
+      "currently_registered_status": "not_verified",
+      "physical_address_status": "not_verified",
+      "source_link_type": "original_FDA_import_reported_manufacturer_FEI_and_name",
+      "note": "Raw FDA line includes this manufacturer name and FEI, but present-day ownership, site address and registration require independent verification."
+    },
+    {
+      "fei": "1000174108",
+      "reported_names": [
+        "Diagnostica Stago"
+      ],
+      "reported_manufacturer_countries": [
+        "FR"
+      ],
+      "reported_fda_origin_countries": [
+        "FR"
+      ],
+      "observed_archive_months": [
+        "2016-01"
+      ],
+      "reported_fda_product_codes": [
+        "81JBP"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-2316c1c0a544c941"
+      ],
+      "source_entry_lines": [
+        "UPS-5229574-8/1/1"
+      ],
+      "line_rows": 1,
+      "relationship_status": "manufacturer_name_match_pending_group_site_validation",
+      "currently_registered_status": "not_verified",
+      "physical_address_status": "not_verified",
+      "source_link_type": "original_FDA_import_reported_manufacturer_FEI_and_name",
+      "note": "Raw FDA line includes this manufacturer name and FEI, but present-day ownership, site address and registration require independent verification."
+    },
+    {
+      "fei": "3002519602",
+      "reported_names": [
+        "Biocytex Biotechnology"
+      ],
+      "reported_manufacturer_countries": [
+        "FR"
+      ],
+      "reported_fda_origin_countries": [
+        "FR"
+      ],
+      "observed_archive_months": [
+        "2026-10"
+      ],
+      "reported_fda_product_codes": [
+        "81OTQ"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-20777bdb84995e8b"
+      ],
+      "source_entry_lines": [
+        "234-0427551-5/70002/1"
+      ],
+      "line_rows": 1,
+      "relationship_status": "manufacturer_name_match_pending_group_site_validation",
+      "currently_registered_status": "not_verified",
+      "physical_address_status": "not_verified",
+      "source_link_type": "original_FDA_import_reported_manufacturer_FEI_and_name",
+      "note": "Raw FDA line includes this manufacturer name and FEI, but present-day ownership, site address and registration require independent verification."
+    }
+  ],
+  "limitations": [
+    "FDA-import declared manufacturer FEI/name pair is original official source; business relationship and physical site identity are unverified.",
+    "Thrombinoscope and BioCytex have independently reported Stago historical affiliation, but exact FEI-to-modern site still requires corroboration.",
+    "A claimed manufacturer is not necessarily legal importer of record or owner of all products.",
+    "Observations from 2016 and 2026 snapshots do not establish active FDA establishment status in December 2026.",
+    "No double-counting the nine name-only lines as 188 confirmed FEI-group import lines."
+  ],
+  "source_periods": [
+    "2016-01",
+    "2026-10"
+  ]
+}
