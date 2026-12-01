@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-01",
+  "source_status": "research_reference_with_explicit_evidence_levels",
+  "sources": [
+    "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+    "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.14",
+    "https://www.deadiversion.usdoj.gov/schedules/exempt/exempt_chemlist.pdf",
+    "https://www.aphis.usda.gov/animal-product-import"
+  ],
+  "materials": [
+    {
+      "id": "mat-barbital",
+      "name": "Barbital",
+      "type": "chemical",
+      "categories": [
+        "dea_schedule_iv"
+      ],
+      "synonyms": [
+        "5,5-diethylbarbituric acid"
+      ],
+      "cas": null,
+      "species": null,
+      "source": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.14",
+      "regulatory": {
+        "authority": "DEA",
+        "jurisdiction": "US",
+        "schedule": "IV",
+        "dea_code": "2145",
+        "effective_as_of": "2026-12-01",
+        "provision": "21 CFR 1308.14(c)(3)",
+        "applicability": "substance-level only; preparation exemptions and actual formulation must be verified"
+      },
+      "product_link_status": "none_verified"
+    },
+    {
+      "id": "mat-sodium-barbital",
+      "name": "Sodium barbital",
+      "type": "chemical",
+      "categories": [
+        "potential_dea_controlled_salt"
+      ],
+      "synonyms": [
+        "Barbital sodium"
+      ],
+      "cas": null,
+      "species": null,
+      "source": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.14",
+      "regulatory": {
+        "authority": "DEA",
+        "jurisdiction": "US",
+        "schedule": "requires salt/form-specific assessment",
+        "dea_code": "2145 parent substance",
+        "provision": "21 CFR 1308.14(c) covers applicable salts",
+        "applicability": "not a product-specific determination"
+      },
+      "product_link_status": "none_verified"
+    },
+    {
+      "id": "mat-human-plasma",
+      "name": "Human plasma",
+      "type": "biological",
+      "categories": [
+        "human_origin",
+        "diagnostic_biological"
+      ],
+      "synonyms": [
+        "Normal human plasma",
+        "Human plasma pool"
+      ],
+      "cas": null,
+      "species": "Homo sapiens",
+      "source": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "product_link_status": "direct_product_evidence"
+    },
+    {
+      "id": "mat-plasma-unknown",
+      "name": "Plasma, species not specified",
+      "type": "biological",
+      "categories": [
+        "biological_origin_unresolved"
+      ],
+      "synonyms": [
+        "Normal plasma",
+        "Deficient plasma"
+      ],
+      "cas": null,
+      "species": null,
+      "source": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "product_link_status": "documented_component_origin_unknown"
+    },
+    {
+      "id": "mat-russell-viper-venom",
+      "name": "Russell's viper venom",
+      "type": "biological",
+      "categories": [
+        "potential_wildlife_origin",
+        "venom_derived_material"
+      ],
+      "synonyms": [
+        "Dilute Russell's viper venom"
+      ],
+      "cas": null,
+      "species": null,
+      "candidate_species": [
+        "Daboia russelii",
+        "Daboia siamensis"
+      ],
+      "source": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "product_link_status": "assay_principle_only_no_confirmed_ingredient",
+      "regulatory": {
+        "authority": "USFWS/CITES",
+        "applicability": "species, sourcing form and listing date not yet established"
+      }
+    },
+    {
+      "id": "mat-reptilase",
+      "name": "Reptilase enzyme",
+      "type": "biological",
+      "categories": [
+        "potential_venom_derived_enzyme"
+      ],
+      "synonyms": [
+        "Reptilase"
+      ],
+      "cas": null,
+      "species": null,
+      "candidate_species": [
+        "Bothrops atrox"
+      ],
+      "source": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "product_link_status": "product_name_only_no_confirmed_species",
+      "regulatory": {
+        "authority": "USFWS/APHIS",
+        "applicability": "product composition and species source unverified"
+      }
+    },
+    {
+      "id": "mat-heparin",
+      "name": "Heparin",
+      "type": "biological",
+      "categories": [
+        "potential_animal_origin"
+      ],
+      "synonyms": [
+        "UFH",
+        "LMWH"
+      ],
+      "cas": null,
+      "species": null,
+      "candidate_species": [
+        "Sus scrofa",
+        "Bos taurus"
+      ],
+      "source": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "product_link_status": "assay_analyte_only_not_confirmed_ingredient"
+    },
+    {
+      "id": "mat-protein-s",
+      "name": "Protein S",
+      "type": "biological",
+      "categories": [
+        "assay_analyte"
+      ],
+      "synonyms": [
+        "Free protein S"
+      ],
+      "cas": null,
+      "species": null,
+      "source": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "product_link_status": "assay_analyte_only_not_confirmed_ingredient"
+    },
+    {
+      "id": "mat-sodium-azide",
+      "name": "Sodium azide",
+      "type": "chemical",
+      "categories": [
+        "hazardous_chemical_candidate"
+      ],
+      "synonyms": [],
+      "cas": null,
+      "species": null,
+      "source": "https://pubchem.ncbi.nlm.nih.gov/",
+      "product_link_status": "none_verified",
+      "regulatory": {
+        "authority": "EPA/DOT",
+        "applicability": "require concentration, SDS and transport classification; no Stago product relationship verified"
+      }
+    },
+    {
+      "id": "mat-bovine-plasma",
+      "name": "Bovine plasma",
+      "type": "biological",
+      "categories": [
+        "animal_origin_candidate"
+      ],
+      "synonyms": [],
+      "cas": null,
+      "species": "Bos taurus",
+      "source": "https://www.aphis.usda.gov/animal-product-import",
+      "product_link_status": "none_verified"
+    },
+    {
+      "id": "mat-porcine-heparin",
+      "name": "Porcine heparin",
+      "type": "biological",
+      "categories": [
+        "animal_origin_candidate"
+      ],
+      "synonyms": [],
+      "cas": null,
+      "species": "Sus scrofa",
+      "source": "https://www.aphis.usda.gov/animal-product-import",
+      "product_link_status": "none_verified"
+    },
+    {
+      "id": "mat-rabbit-thromboplastin",
+      "name": "Rabbit brain thromboplastin",
+      "type": "biological",
+      "categories": [
+        "animal_origin_candidate"
+      ],
+      "synonyms": [],
+      "cas": null,
+      "species": "Oryctolagus cuniculus",
+      "source": "https://www.aphis.usda.gov/animal-product-import",
+      "product_link_status": "none_verified"
+    }
+  ],
+  "critical_note": "Classification of a material does not establish its presence in a specific finished product or that importing the product violates law. Do not infer permits, tariffs, exemptions or wildlife protection status from generic names."
+}
