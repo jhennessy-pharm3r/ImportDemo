@@ -1,7 +1,7 @@
 {
   "source": "FDA official registration and device importer declaration ZIPs",
-  "status": "blocked",
-  "exit_code": 1,
-  "diagnostics_tail": "Traceback (most recent call last):\n  File \"/home/runner/work/ImportDemo/ImportDemo/scripts/build_stago_importer_relationships.py\", line 180, in <module>\n    if __name__==\"__main__\":main()\n                            ~~~~^^\n  File \"/home/runner/work/ImportDemo/ImportDemo/scripts/build_stago_importer_relationships.py\", line 148, in main\n    fetch_source(typ)\n    ~~~~~~~~~~~~^^^^^\n  File \"/home/runner/work/ImportDemo/ImportDemo/scripts/build_stago_importer_relationships.py\", line 81, in fetch_source\n    for member,crc,header,row in iter_rows(file):\n                                 ~~~~~~~~~^^^^^^\n  File \"/home/runner/work/ImportDemo/ImportDemo/scripts/build_stago_importer_relationships.py\", line 59, in iter_rows\n    for row in reader:\n               ^^^^^^\n  File \"/usr/lib/python3.14/csv.py\", line 177, in __next__\n    row = next(self.reader)\n_csv.Error: field larger than field limit (131072)\n",
+  "status": "success",
+  "exit_code": 0,
+  "diagnostics_tail": "FDA_IMPORTER_SOURCE registration https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip\nFDA_IMPORTER_SOURCE non_registered_importers https://www.accessdata.fda.gov/premarket/ftparea/Non_Reg_Imp_ID_by_Manu.zip\nFDA_IMPORTER_SOURCE registered_importers_identified_by_manufacturers https://www.accessdata.fda.gov/premarket/ftparea/Reg_Imp_ID_by_Manu.zip\nFDA_IMPORTER_SOURCE manufacturers_identified_by_importers https://www.accessdata.fda.gov/premarket/ftparea/Manu_ID_by_Imp.zip\nFDA registered Stago FEIs: 7 FDA declared importer link rows: 303\n",
   "note": "A failed download means unavailable or processing blocked, not zero declared importer relationships."
 }
