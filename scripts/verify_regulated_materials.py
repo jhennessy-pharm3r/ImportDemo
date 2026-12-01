@@ -24,6 +24,9 @@ historical_composition=load("data/regulated/stago_historical_fda_composition.jso
 recent_composition=load("data/regulated/stago_recent_fda_composition.json")
 refusal_evidence=load("data/stago/refusals/public_evidence.json")
 original_fda_docs=load("data/stago/fda_documents/manifest.json")
+candidate_feis=load("data/stago/facility_candidate_feis.json")
+candidate_fda_current=load("data/stago/importer_relationships/candidate_fei_reconciliation.json")
+archive_coverage=load("data/stago/historical/coverage.json")
 months=[load("data/stago/historical/2016-01.json"),load("data/stago/historical/2026-10.json")]
 assert len(fac["facilities"])==fac["count"]>=41
 feis={str(x["fei"]) for x in fac["facilities"] if x.get("fei")}
@@ -92,7 +95,16 @@ assert len(refusal_evidence["verified_source_archive_groups"])==4
 assert len(refusal_evidence["blocked_archive_groups"])==2
 assert all(x["source_zip_sha256"] and len(x["source_zip_sha256"])==64 for x in refusal_evidence["records"])
 assert {x["manufacturer_fei"] for x in refusal_evidence["records"]} == {"3003565434","3009022753"}
-assert len(sources["sources"])>=23
+assert len(candidate_feis["records"])==candidate_feis["additional_distinct_candidate_FEIs"]==5
+assert sum(x["line_rows"] for x in candidate_feis["records"])==9
+assert candidate_fda_current["candidate_FEIs"]==5
+assert candidate_fda_current["candidate_current_registry_matches"]==0
+assert archive_coverage["verified_month_count"]==2
+assert archive_coverage["required_month_count"]==130
+assert len(archive_coverage["missing_or_failed_months"])==128
+assert "stago-k260214-2026" in {x["id"] for x in sources["sources"]}
+assert "stago-historical-candidate-feis" in {x["id"] for x in sources["sources"]}
+assert len(sources["sources"])>=25
 for s in sources["sources"]:
     assert s["url"].startswith("https://")
     if s["status"] in ("not_ingested","pending_validation","pending_bulk_reconciliation"):
@@ -138,5 +150,9 @@ print(json.dumps({
     "refusal_source_archives_verified":len(refusal_evidence["verified_source_archive_groups"]),
     "refusal_source_archives_blocked":len(refusal_evidence["blocked_archive_groups"]),
     "original_FDA_510k_PDFs_verified":original_fda_docs["verified_FDA_PDF_count"],
+    "historical_additional_FEI_candidates":len(candidate_feis["records"]),
+    "historical_FEI_candidates_registered_now":candidate_fda_current["candidate_current_registry_matches"],
+    "verified_FDA_import_months":archive_coverage["verified_month_count"],
+    "missing_FDA_import_months":len(archive_coverage["missing_or_failed_months"]),
     "status":"PASS"
 },indent=2))
