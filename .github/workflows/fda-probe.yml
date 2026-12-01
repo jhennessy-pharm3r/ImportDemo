@@ -1,0 +1,45 @@
+name: Probe FDA imports download sources
+on:
+  push:
+    paths:
+      - .github/workflows/fda-probe.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Probe official FDA dashboard pages
+        run: |
+          python - <<'PY'
+          import urllib.request, re, html
+          from html.parser import HTMLParser
+          urls=[
+            'https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm',
+            'https://datadashboard.fda.gov/oii/cd/impentry-table.htm',
+            'https://datadashboard.fda.gov/oii/cd/impentry.htm',
+          ]
+          class L(HTMLParser):
+            def __init__(self):super().__init__();self.src=[];self.href=[]
+            def handle_starttag(self, tag, attrs):
+              d=dict(attrs)
+              if tag=='script' and d.get('src'):self.src.append(d['src'])
+              if tag=='a' and d.get('href'):self.href.append(d['href'])
+          for url in urls:
+            print('\\n===',url,'===',flush=True)
+            try:
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; Pharm3rImportDemo/0.1; FDA public data)'})
+              with urllib.request.urlopen(req,timeout=20) as r:
+                data=r.read(1500000);print('status',r.status,'bytes_read',len(data),'content_type',r.headers.get('Content-Type'),flush=True)
+              page=data.decode('utf-8',errors='replace')
+              links=L();links.feed(page)
+              print('SCRIPT SOURCES',links.src[:35])
+              print('LINKS',links.href[:65])
+              for line in page.splitlines():
+                if any(k in line.lower() for k in ['shipment','download','zip','csv','.json','api-','imports_entry']):
+                  print('MATCH:',line.strip()[:450])
+              print('END',flush=True)
+            except Exception as e:print('ERROR',type(e).__name__,str(e),flush=True)
+          PY
