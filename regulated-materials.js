@@ -14,7 +14,7 @@
     import2026:"data/stago/historical/2026-10.json",
     crosswalk:"data/regulated/stago_fda_code_crosswalk.json",
     coverage:"data/stago/historical/coverage.json",
-    importer:"data/stago/importer_relationships/relationships.json",
+    importer:"data/stago/importer_relationships/normalized.json",
     refusals:"data/stago/refusals/manifest.json",
     geodata:"data/geo/countries_110m.geojson",
     recalls:"data/stago/published/recall.json",
@@ -132,12 +132,15 @@
       '<small>'+esc(f.evidence_class)+'</small>'+sourceLink(f.source_url,"Source")+'</td></tr>');
   }
   function getImporterRows(){
-    const d=all("importer"),rs=d.relationships||{};
-    return Object.values(rs).flat().filter(x=>matchCountry(x.importer_country) && contains([
-      x.manufacturer_fei,x.importer_name,x.importer_country,x.source_relationship_type])).slice(0,200).map(r=>
-      '<tr><td><strong>'+esc(r.importer_name||"Name unresolved")+'</strong><small>'+esc(r.importer_country||"")+'</small></td>'+
-      '<td>'+esc(r.manufacturer_fei||"")+'<small>'+esc(r.source_relationship_type||"")+'</small></td><td>'+
-      pill(r.importer_identity_status||"FDA source declaration","review")+'</td></tr>');
+    const rows=list("importer","records");
+    return rows.filter(x=>matchCountry(x.manufacturer_country) &&
+        contains([x.manufacturer_fei,x.manufacturer_name,x.importer_registered_name,x.importer_registration_number,x.manufacturer_country])).map(r=>
+      '<tr><td><strong>'+esc(r.importer_registered_name||"Name unresolved")+'</strong>'+
+      '<small>FDA importer registration '+esc(r.importer_registration_number||"")+'</small></td>'+
+      '<td>'+esc(r.manufacturer_fei||"")+'<small>'+esc(r.manufacturer_name||"")+' · '+esc(r.manufacturer_country||"")+'</small></td><td>'+
+      pill("FDA declared relationship","")+
+      '<small>'+num(Object.values(r.source_rows_by_relation_type||{}).reduce((a,b)=>a+b,0))+' source declaration rows</small>'+
+      '<small>Not customs importer-of-record evidence</small></td></tr>');
   }
   function renderCompany(){
     const rows=facilityRows(),d=all("importer");
@@ -153,9 +156,9 @@
          table(["Legal or site name","Country / roles","FDA FEI and source",],rows),"Nine user-supplied FEIs + one historical recall FEI; other locations are candidates")+'</section>'+
       '<section style="margin:14px 0">'+card("Manufacturer–importer declarations",
          table(["Reported importer","Linked manufacturer FEI","Evidence"],getImporterRows(),
-           "FDA manufacturer-to-importer ZIP ingestion is pending or contains no Stago-specific rows.")+
+           "No FDA importer declaration rows match this manufacturer country/name selection.")+
          '<div class="card-pad small muted">Declared FDA parties are not independently verified importers of record for a specific shipment. '+sourceLink("https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/establishment-registration-and-medical-device-listing-files-download","Official relationship files")+'</div>',
-         d.relationship_rows===undefined?"Source extraction pending":num(d.relationship_rows)+" FDA declaration rows (not shipments)")+'</section>';
+         d.distinct_manufacturer_FEI_importer_registration_pairs===undefined?"Source extraction pending":num(d.distinct_manufacturer_FEI_importer_registration_pairs)+" unique manufacturer-FEI/registered importer pairs from "+num(d.declared_regulatory_source_rows)+" source rows — no confirmed customs shipments")+'</section>';
   }
   function productButton(r){
     return '<button class="btn" data-product="'+esc(r.reference_number)+'">Detail</button>';
