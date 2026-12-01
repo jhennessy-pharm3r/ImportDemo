@@ -1,0 +1,50 @@
+name: Source audit original FDA Stago 510k summary PDF documents
+on:
+  push:
+    branches: [feature/stago-all-products-fei-scope]
+    paths:
+      - scripts/build_stago_fda_documents.py
+      - .github/workflows/stago-fda-documents.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  original-fda-pdfs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PyMuPDF original government PDF parser
+        run: python -m pip install 'pymupdf>=1.25,<2'
+      - name: Download and verify document identities from original FDA PDF bytes
+        run: python -u scripts/build_stago_fda_documents.py
+      - name: Validate K numbers, official URL, original PDF SHA and no inferred ingredients
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open('data/stago/fda_documents/manifest.json'))
+          assert d['source_distinct_k_numbers']>=30
+          assert d['source_distinct_k_numbers']==len(d['documents'])
+          assert d['verified_FDA_PDF_count']>0
+          assert d['machine_confirmed_ingredient_relationship_count']==0
+          for x in d['documents']:
+              if x['status']=='verified_pdf_and_K_number':
+                  assert len(x['pdf_sha256'])==64 and x['FDA_original_document_identity_verified']
+                  assert 1<=x['pdf_pages']<=300
+          print('Verified original FDA PDFs:',d['verified_FDA_PDF_count'],'unresolved:',d['unresolved_PDF_count'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stago-FDA-original-510k-pdf-provenance
+          path: data/stago/fda_documents/
+          retention-days: 30
+      - name: Commit official FDA PDF verified identity/provenance only
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/stago/fda_documents/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: verified official Stago 510k PDF source links and SHA evidence'
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
