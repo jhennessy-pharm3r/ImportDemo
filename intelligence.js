@@ -193,7 +193,7 @@ async function route(){
   area.innerHTML='<div class="int-skeleton">Loading source-verified FDA intelligence…</div>';
   try{
     await ensure();
-    if(location.hash!== "#/"+hash)return;
+    if(decodeURIComponent(location.hash.replace(/^#\/?/,""))!==hash)return;
     if(profile){
       if(kind==="companies")await companyProfile(parts.slice(1).join("/"));
       else await productProfile(parts.slice(1).join("/"));
