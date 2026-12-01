@@ -54,7 +54,7 @@ def hts_description(rows,code):
     out=[]
     for r in rows:
         raw=str(r.get("htsno","") or r.get("htsNo","") or r.get("HTS Number","") or "").strip()
-        if raw.replace(".","").replace(" ","")==target:
+        if re.sub(r"\D","",raw)==target:
             description=r.get("description","") or r.get("Description","") or ""
             if description:out.append(str(description).strip())
     return out[0] if out else ""
@@ -77,11 +77,11 @@ def main():
         else:rows=[]
         if not rows or not isinstance(rows[0],dict):
             raise ValueError("Unable to locate USITC tariff row list")
-        print("USITC_JSON_SAMPLE",json.dumps({"rootType":type(decoded).__name__,"rootKeys":list(decoded.keys())[:15] if isinstance(decoded,dict) else [],"rowCount":len(rows),"firstRows":rows[:3]},ensure_ascii=False)[:4000],flush=True)
         for r in rows:
             x=str(r.get("htsno","") or r.get("htsNo","") or r.get("HTS Number","") or "").strip()
-            if re.fullmatch(r"\d{4}\.\d{2}\.\d{4}",x):
-                revision_codes.add(x)
+            digits=re.sub(r"\D","",x)
+            if len(digits)==10:
+                revision_codes.add(digits[:4]+"."+digits[4:6]+"."+digits[6:])
         if not revision_codes:raise ValueError("USITC revision JSON lacks 10-digit rows")
         for code in codes:
             des=hts_description(rows,code)
