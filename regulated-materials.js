@@ -16,6 +16,7 @@
     materialEvidence:"data/regulated/stago_product_material_evidence.json",
     historicalComposition:"data/regulated/stago_historical_fda_composition.json",
     recentComposition:"data/regulated/stago_recent_fda_composition.json",
+    familyComposition:"data/regulated/stago_fda_family_material_evidence.json",
     sources:"data/regulated/source_registry.json",
     siteEvidence:"data/regulated/stago_regulatory_site_evidence.json",
     rules:"data/regulated/regulatory_rules.json",
@@ -216,7 +217,7 @@
       '<p class="small">Exact REF or normalized name matches; labeler and listing roles do not prove physical manufacturing or shipment.</p>'+
       (relatedUdi.length?relatedUdi.map(x=>'<p class="small">'+esc(x.record.device_identifier)+' • '+esc(x.basis)+' • '+esc((x.record.premarket_submissions||[]).map(s=>s.submission_number).join(", "))+' • '+sourceLink(x.record.source_endpoint,"FDA UDI source")+'</p>').join(""):'<p class="small">UDI relationship not established.</p>')+
       (relatedReg.length?relatedReg.map(x=>'<p class="small">'+esc(x.record.registered_establishment)+' • FEI '+esc(x.record.manufacturer_fei)+' • '+esc(x.record.k_number||"No linked application")+' • '+esc(x.basis)+(x.applicationCorroborated?" • UDI application corroborates":"")+'</p>').join(""):'<p class="small">Facility relationship not established.</p>')+modelHtml+'</div>'+
-      '<div class="details"><strong>Declared manufacturing site (independent regulator)</strong>'+(siteHtml||'<p class="small">No exact-reference independent site decision reviewed.</p>')+'</div>'+familyHtml+notesHtml+datedHtml+
+      '<div class="details"><strong>Declared manufacturing site (independent regulator)</strong>'+(siteHtml||'<p class="small">No exact-reference independent site decision reviewed.</p>')+'</div>'+familyHtml+notesHtml+datedHtml+familyCompositionHtml(familyMaterialRows(null,item.reference_number))+
       '<p class="small">Matched material evidence: '+num(ev.length)+'. No verified import line or HTSUS classification is linked to this commercial reference.</p>'+
       (sds.length?'<div class="details"><strong>Manufacturer SDS inventory: listed</strong><p>'+num(sds.length)+' dated source-list record(s) mark this kit for SDS lookup. Individual SDS PDFs and their formulation data are not yet downloaded.</p>'+
       sds.map(x=>'<p class="small">'+esc(x.source_list_revision_date)+' · '+sourceLink(x.source_pdf_url+"#page="+x.source_pdf_page,"SDS inventory reference")+'</p>').join("")+'</div>':
@@ -294,6 +295,24 @@
       '<p>'+esc(x.analyst_reason)+'</p><p class="tiny">'+sourceLink(x.source_url,"Manufacturer source")+
       ' · '+esc(x.source_page_label||"")+'</p></div>').join("");
   }
+  function familyMaterialRows(materialId, reference){
+    const matchingRefs=new Set(catalogue().map(x=>x.reference_number));
+    const matchingMaterials=new Set(mats().map(x=>x.id));
+    return list("familyComposition","records").filter(x=>{
+      if(materialId&&!x.material_ids.includes(materialId))return false;
+      if(reference)return x.associated_modern_catalogue_refs_review_only.includes(reference);
+      if(state.product&&!x.associated_modern_catalogue_refs_review_only.includes(state.product))return false;
+      if((state.country||state.category||state.evidence)&&!x.associated_modern_catalogue_refs_review_only.some(ref=>matchingRefs.has(ref))&&!(state.category&&!state.country&&!state.evidence&&x.material_ids.some(id=>matchingMaterials.has(id))))return false;
+      const matNames=x.material_ids.map(id=>list("materials","materials").find(m=>m.id===id)?.name||id);
+      return contains([x.fda_k_number,x.product_family,x.applicant,...x.associated_modern_catalogue_refs_review_only,...matNames]);
+    });
+  }
+  function familyCompositionHtml(rows){
+    return rows.map(x=>'<div class="evidence"><strong>'+esc(x.product_family)+' · '+esc(x.fda_k_number)+'</strong>'+pill("Dated subject-device family")+'<p>'+esc(x.description)+'</p><p class="small muted">'+esc(x.limitations)+'</p><p class="small">'+sourceLink(x.source_url+"#page="+x.source_pdf_page,"Original FDA source, page "+x.source_pdf_page)+'</p></div>').join("");
+  }
+  function familyCompositionCard(){
+    return card("Additional source-reviewed FDA product-family compositions",'<div class="card-pad">'+(familyCompositionHtml(familyMaterialRows())||'<p class="small muted">No dated family composition records match the selected scope.</p>')+'</div>',"No exact current SKU formulation, species-level taxon, country of biological origin, permit or physical shipment established");
+  }
   function renderMaterials(){
     const selected=mats();
     return statusArea()+
@@ -305,7 +324,7 @@
       card("Material evidence and rule context",
       '<div class="card-pad" id="materialDetail"><p>Select a material to view explicit product evidence, candidate relationships, agency authority and limitations.</p>'+
       '<p>Example: barbital is a DEA-listed substance, but there is currently no verified evidence in this pilot establishing it is present in a specific Stago product.</p></div>',
-      "Multiple classifications can apply, independently and conditionally")+'</section>';
+      "Multiple classifications can apply, independently and conditionally")+'</section>'+familyCompositionCard();
   }
   function materialDetail(id){
     const m=list("materials","materials").find(x=>x.id===id);if(!m)return;
@@ -321,7 +340,7 @@
       '<p class="small">Legal authority: '+esc(rule.authority||"Not yet determined")+'; applicability: '+
       esc(rule.applicability||"Requires product- and jurisdiction-specific evaluation")+'</p>'+
       '<p>'+sourceLink(m.source,"Source/reference")+'</p></div><h3 style="margin-top:17px">Product relationships</h3>'+
-      materialEvidenceRows(m)+
+      materialEvidenceRows(m)+familyCompositionHtml(familyMaterialRows(m.id))+
       (hparts.length?'<div class="evidence"><strong>FDA-confirmed historical 2006 reagent component</strong><p>'+esc(hparts[0].notes)+'</p><p>'+sourceLink(h.source_pdf_url+"#page="+h.source_pdf_page_number,"FDA K061805 composition")+'; current SKU composition and species remain unverified.</p></div>':"")+
       (recentParts.length?'<div class="evidence"><strong>FDA-confirmed 2026 STA Liquid Anti-Xa reagent component</strong><p>'+esc(recentParts[0].note)+'</p><p class="small">'+sourceLink(recent.source_pdf_url+"#page="+recent.source_pdf_page_number,"K260214 FDA original kit composition")+'</p><p class="small">Actual geographic origin, commercial SKU, imports and APHIS permit applicability unresolved.</p></div>':"");
   }
@@ -346,7 +365,7 @@
     const sel=list("materials","materials").filter(m=>m.type==="biological"&&(m.categories||[]).some(x=>/origin|venom|animal|wildlife|species|human|plasma/.test(x)));
     const evidence=sel.map(m=>'<tr><td><strong>'+esc(m.name)+'</strong><small>'+esc(m.species||"Species not established")+'</small></td><td>'+
       pill(m.product_link_status)+'</td><td>'+sourceLink(m.source,"Evidence / guidance")+'</td></tr>');
-    return '<section class="kpis">'+kpi("Confirmed human plasma product","1 reviewed link","Pool Norm, source description is explicit")+
+    return '<section class="kpis">'+kpi("Human-plasma evidence",num(familyMaterialRows("mat-human-plasma").length)+" dated families","Separate from the direct Pool Norm catalogue evidence")+
       kpi("Confirmed wildlife species used","Not established","Assay method ≠ species or source")+
       kpi("Species-level permits","Requires review","APHIS / USFWS / CITES conditional tests")+
       kpi("Protected species matches","Not established","No validated product + species + listing-date linkage")+'</section>'+
@@ -361,7 +380,7 @@
        '<div class="details"><strong>2006 FDA composition verified</strong><p>K061805 explicitly lists Russell\'s viper venom in the Staclot dRVV reagent family. Exact taxon, provenance and 2025 product formulation remain unverified. '+sourceLink('https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061805.pdf#page=2','FDA 510(k) composition table')+'</p></div>'+ 
        '<div class="details"><strong>2026 FDA source: bovine Factor Xa</strong><p>K260214 explicitly identifies reagent 2 as bovine Factor Xa, and reagent 1 as synthetic chromogenic substrate. Heparin is the patient plasma analyte, not a reagent ingredient. Bovine country/tissue origin and APHIS requirements remain unverified. '+
        sourceLink("https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260214.pdf#page=7","Original FDA kit composition table")+'</p></div>'+
-       '<div class="details"><strong>Other case review required</strong><p>Reptilase enzyme source and other bovine/porcine candidate materials require IFU/SDS or supplier documents.</p></div></div>')+'</section>';
+       '<div class="details"><strong>Other case review required</strong><p>Reptilase enzyme source and other bovine/porcine candidate materials require IFU/SDS or supplier documents.</p></div></div>')+'</section>'+familyCompositionCard();
   }
   const directLines=()=>scope().direct;
   const reviewLines=()=>scope().review;
@@ -571,7 +590,7 @@
     for(const id of ["q","country","category","evidence"])$(id).value=state[id];
   }
   function exportScope(format){
-    const s=scope(), data={schema_version:1,filters:{q:state.q,country:state.country,category:state.category,evidence:state.evidence,product:state.product},source_coverage:all("coverage").release_gate,catalogue:s.catalogue,registered_listings:s.registered,udi_labelers:s.udi,facility_addresses:s.facilities,material_evidence:s.evidence,sds_inventory:s.sds,declared_manufacturing_sites:s.siteEvidence,exact_fei_contextual_import_lines:s.direct,name_only_review:s.review,historical_catalogue_observations:historicalCatalogueRows()};
+    const s=scope(), data={schema_version:1,filters:{q:state.q,country:state.country,category:state.category,evidence:state.evidence,product:state.product},source_coverage:all("coverage").release_gate,catalogue:s.catalogue,registered_listings:s.registered,udi_labelers:s.udi,facility_addresses:s.facilities,material_evidence:s.evidence,sds_inventory:s.sds,declared_manufacturing_sites:s.siteEvidence,exact_fei_contextual_import_lines:s.direct,name_only_review:s.review,historical_catalogue_observations:historicalCatalogueRows(),dated_fda_family_composition:familyMaterialRows()};
     let content=JSON.stringify(data,null,2),mime="application/json",extension="json";
     if(format==="csv"){const cols=["record_type","record_identifier","role","record_json"];const csv=x=>'"'+String(x??"").replace(/^[=+@\-\t\r]/,"'function bind(){").replace(/"/g,'""')+'"';const groups=Object.entries(data).filter(([k,v])=>Array.isArray(v));content=[cols.join(","),...groups.flatMap(([k,v])=>v.map(x=>[k,x.reference_number||x.device_identifier||x.evidence_id||x.id||x.fei||x.k_number||x.catalogue_reference||"",x.role||x.evidence_role||x.relationship_grade||k,JSON.stringify(x)].map(csv).join(",")))].join("\r\n");mime="text/csv;charset=utf-8";extension="csv";}
     const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement("a");a.href=url;a.download="pharm3r-regulated-evidence."+extension;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);

@@ -83,6 +83,7 @@
     "data/regulated/stago_candidate_registry_review.json",
     "data/regulated/stago_catalogue_history.json",
     "data/regulated/stago_fda_code_crosswalk.json",
+    "data/regulated/stago_fda_family_material_evidence.json",
     "data/regulated/stago_historical_fda_composition.json",
     "data/regulated/stago_historical_fei_review.json",
     "data/regulated/stago_import_audit.json",

@@ -202,3 +202,14 @@ print(json.dumps({
     "missing_FDA_import_months":len(archive_coverage["missing_or_failed_months"]),
     "status":"PASS"
 },indent=2))
+
+# Additional dated material-family evidence cannot become a current REF or shipment assertion.
+family=load("data/regulated/stago_fda_family_material_evidence.json")
+assert family["record_count"]==len(family["records"])>=4
+assert family["source_documents"]==len({x["fda_k_number"] for x in family["records"]})
+for row in family["records"]:
+    assert set(row["material_ids"])<=ids
+    assert set(row["associated_modern_catalogue_refs_review_only"])<=set(refs)
+    assert row["source_pdf_sha256"]==next(x["pdf_sha256"] for x in original_fda_docs["documents"] if x["k_number"]==row["fda_k_number"])
+    assert not any(row[k] for k in ("exact_current_REF_formulation_verified","physical_shipment_verified","biological_geographic_origin_verified","permit_or_exemption_verified"))
+print("PASS: additional dated FDA family evidence and strict non-promotion")

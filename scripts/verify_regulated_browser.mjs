@@ -59,6 +59,7 @@ try {
   await page.waitForURL(/#\/materials/,{timeout:10000});
   await page.locator('[data-material="mat-human-plasma"]').click();
   assert.match(await page.locator("#materialDetail").innerText(),/Pool Norm/i);
+  assert.match(await page.locator("#materialDetail").innerText(),/K111822/i);
   await page.screenshot({path:out+"/materials-evidence.png",fullPage:true});
   findings.push({view:"materials",human_plasma_source_record:true});
   await page.locator('a[data-tab="dea"]').click();

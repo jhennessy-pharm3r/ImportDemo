@@ -442,6 +442,30 @@
       "matched_rows": 93,
       "evidence_role": "Original PDF hash and source-page table/text corroboration",
       "limitations": "Name variations and unresolved observations remain in separate dated review records. No current master, manufacturing origin, composition or shipment inferred."
+    },
+    {
+      "id": "fda-family-k111822",
+      "authority": "FDA",
+      "name": "Original K111822 subject-device family composition",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf11/K111822.pdf",
+      "source_period": "2011-10-26",
+      "status": "verified_original_document_page_review",
+      "source_rows": 1,
+      "matched_rows": 3,
+      "evidence_role": "Dated subject-device family material description",
+      "limitations": "Historical family-level material evidence only; no current product-specific formulation or import, tariff, exemption, protected species or permit determination."
+    },
+    {
+      "id": "fda-family-k211485",
+      "authority": "FDA",
+      "name": "Original K211485 subject-device family composition",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211485.pdf",
+      "source_period": "2022-12-23",
+      "status": "verified_original_document_page_review",
+      "source_rows": 1,
+      "matched_rows": 1,
+      "evidence_role": "Dated subject-device family material description",
+      "limitations": "Historical family-level material evidence only; no current product-specific formulation or import, tariff, exemption, protected species or permit determination."
     }
   ],
   "published_data_rule": "Do not mark a source healthy solely because its script exists; no implied zeros for inaccessible source files."
