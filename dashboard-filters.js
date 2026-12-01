@@ -344,7 +344,7 @@ function render(){
    "October 2026 source archive";
  $("noticeTitle").textContent="FDA "+periodName+" — verified selected-industry records";
  $("noticeBody").textContent="All FDA source archive weeks for the selected period have been integrity checked. All map and dashboard aggregate numbers use the same selected full-source FEI × FDA product code × origin × outcome intersections. The explorer shows a subset of source rows. Archive dates are NOT the same as calendar-month customs entries, and FDA codes cannot determine Section 232 duties.";
- $("dataPill").textContent=filters.period==="all"?"3 VERIFIED FDA ARCHIVES":"VERIFIED FDA ARCHIVE";
+ $("dataPill").textContent="FULL FDA SOURCE COHORT · "+(filters.period==="all"?"3 VERIFIED ARCHIVES":filters.period);
  $("metricRowsScope").textContent="Complete selected FDA archive source cohort";
  $("scopeInfo").textContent="FULL-SOURCE CROSS-FILTER · "+periodName+" · Every KPI, chart, map, company, product, FDA record preview and jurisdiction-context summary recalculates from a shared verified FDA line-event index. No Section 232 duty is inferred.";
  $("filterSummary").textContent=fmt(stats.total)+" matching verified FDA product-line records · "+fmt(stats.distinctCountry)+" origin countries · "+fmt(stats.distinctFeis)+" manufacturer FEIs · "+(filters.period==="all"?"all loaded source archives":filters.period)+" · no tariff assigned to individual FDA records";
