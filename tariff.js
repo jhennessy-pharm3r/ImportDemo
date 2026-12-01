@@ -16,32 +16,47 @@ const countries={
  CH:"Switzerland",LI:"Liechtenstein",MX:"Mexico",SG:"Singapore",TW:"Taiwan",
  AU:"Australia",BR:"Brazil",VN:"Vietnam",NL:"Netherlands"
 };
-const form=()=>'<div class="int-panel">'+
-'<div class="int-kicker">U.S. customs / Section 232 pharmaceutical tariff</div>'+
-'<h3>Check a verified HTSUS classification against the 2026 pharmaceutical annex</h3>'+
-'<p>All inputs below are user-supplied scenario assumptions. The FDA shipment database does not contain customs tariff codes, declared patent status, company-specific approvals, or customs transaction values.</p>'+
-'<div class="int-searchbox" style="padding:12px 0;border:0">'+
-'<label style="flex:1;min-width:180px;font-size:12px;font-weight:700">Ten-digit U.S. HTSUS<br><input id="tariff-hts" placeholder="e.g., 3002.13.0010" aria-label="10-digit HTSUS classification"></label>'+
-'<label style="flex:1;min-width:140px;font-size:12px;font-weight:700">Customs origin (ISO-2)<br><input id="tariff-origin" maxlength="2" placeholder="IN" aria-label="Customs origin two-letter country code" list="tariff-origins"><datalist id="tariff-origins">'+Object.entries(countries).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join("")+'</datalist></label>'+
-'<label style="flex:1;min-width:160px;font-size:12px;font-weight:700">U.S. entry date<br><input type="date" id="tariff-entry-date" value="2026-12-01" aria-label="U.S. customs entry date"></label>'+
-'<label style="flex:1;min-width:195px;font-size:12px;font-weight:700">Product/status for this scenario<br><select id="tariff-article-status" aria-label="Product status">'+
-'<option value="unknown">Unknown — no classification</option>'+
+const form=()=>'<section class="int-panel tariff-screen-card" aria-labelledby="tariff-scenario-title">'+
+'<div class="tariff-heading"><div class="int-kicker">2026 U.S. customs screening / Section 232</div>'+
+'<h3 id="tariff-scenario-title">Screen a verified pharmaceutical HTSUS classification</h3>'+
+'<p>Enter independent customs evidence to evaluate a conditional regulatory scenario. FDA import lines do not provide HTSUS classifications, patent status, or CBP transaction values.</p></div>'+
+'<div class="tariff-field-grid">'+
+'<label class="tariff-field"><span>Ten-digit U.S. HTSUS</span><input id="tariff-hts" placeholder="3002.13.0010" inputmode="numeric" autocomplete="off" aria-label="10-digit HTSUS classification">'+
+'<small>Use a verified customs classification</small></label>'+
+'<label class="tariff-field"><span>Customs origin (ISO-2)</span><input id="tariff-origin" maxlength="2" placeholder="IN" autocapitalize="characters" aria-label="Customs origin two-letter country code" list="tariff-origins"><datalist id="tariff-origins">'+Object.entries(countries).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join("")+'</datalist>'+
+'<small>Not necessarily the FDA-reported origin</small></label>'+
+'<label class="tariff-field"><span>U.S. customs entry date</span><input type="date" id="tariff-entry-date" value="2026-12-01" aria-label="U.S. customs entry date"><small>Applicable effective-date rules</small></label>'+
+'<label class="tariff-field tariff-status-field"><span>Product status / intended use</span><select id="tariff-article-status" aria-label="Product status">'+
+'<option value="unknown">Unknown — not yet classified</option>'+
 '<option value="patented">Verified covered patented pharmaceutical / API / KSM</option>'+
 '<option value="generic">Documented qualifying generic or biosimilar</option>'+
-'<option value="research">Documented solely clinical trial, R&D or noncommercial use</option>'+
+'<option value="research">Solely qualifying clinical trial, R&D or noncommercial use</option>'+
 '<option value="other">Other / not established as patented or generic</option>'+
-'</select></label></div>'+
-'<div class="int-searchbox" style="padding:8px 0;border:0;gap:12px">'+
-'<label style="font-size:12px;flex:1;min-width:200px"><strong>Annex III company status</strong><br><select id="tariff-annex3" style="margin-top:6px;width:100%"><option value="unknown">Not verified</option><option value="yes">User asserts product of Annex III-listed company</option><option value="no">User asserts not Annex III</option></select></label>'+
-'<label style="font-size:12px;flex:1;min-width:200px"><input type="checkbox" id="tariff-verified" style="width:auto;min-width:0;flex:none;margin-right:7px">I have independently validated the supplied classification, customs origin and product attributes.</label>'+
-'<button class="btn primary" id="tariff-check">Screen scenario</button></div>'+
-'<div class="int-alert" id="tariff-context">No official HTS mapping is available from the FDA product-code dataset. Input a customs HTSUS code obtained from independent classification evidence.</div>'+
-'<div id="tariff-result" style="margin-top:17px"></div></div>';
-const rateRows=(r)=>'<div class="int-panel"><h3>Published Section 232 reference headings</h3><p>Rates are conditional; some are combined with Column 1 duty and others are additional only. This is not a legal determination of a particular import.</p>'+
-'<div class="int-table"><table><thead><tr><th>Chapter 99</th><th>Conditional treatment</th><th>Required condition</th></tr></thead><tbody>'+
-r.rules.map(x=>'<tr style="cursor:default"><td><strong>'+esc(x.chapter99)+'</strong></td><td>'+esc(x.conditionalRate)+'</td><td>'+esc(x.condition)+'</td></tr>').join("")+'</tbody></table></div>'+
-'<p class="int-small" style="margin-top:10px">As of '+esc(r.verifiedAsOf)+' · Commerce annex effective '+esc(r.legalEffectiveDate)+' · USITC '+esc(r.htsRevision)+' published '+esc(r.htsRevisionPublished)+
-' · '+r.annexI_count+' unique 10-digit Annex I HTSUS entries.</p></div>';
+'</select><small>Status must be independently established</small></label></div>'+
+'<div class="tariff-bottom-grid">'+
+'<label class="tariff-field tariff-annex-field"><span>Annex III company status</span><select id="tariff-annex3" aria-label="Annex III company status">'+
+'<option value="unknown">Not independently verified</option><option value="yes">User asserts product of Annex III-listed company</option>'+
+'<option value="no">User asserts not Annex III</option></select></label>'+
+'<label class="tariff-confirm"><input type="checkbox" id="tariff-verified"><span>I independently validated the HTSUS classification, customs origin, and product attributes.</span></label>'+
+'<button class="btn primary tariff-submit" id="tariff-check" type="button">Screen scenario</button></div>'+
+'<div class="int-alert tariff-source-context" id="tariff-context">No official HTS mapping is available from the FDA product-code dataset. Enter an independently verified customs HTSUS classification to screen the rule.</div>'+
+'<div id="tariff-result" class="tariff-result" aria-live="polite"></div>'+
+'</section>';
+const rateRows=r=>'<section class="int-panel tariff-reference-card" aria-labelledby="tariff-reference-heading">'+
+'<div class="tariff-reference-head"><div><div class="int-kicker">Regulatory reference / U.S. Chapter 99</div>'+
+'<h3 id="tariff-reference-heading">Published Section 232 reference headings</h3>'+
+'<p>Rates depend on product eligibility, date, jurisdiction, and applicable exemptions. These are not assigned duties for FDA import records.</p></div>'+
+'<span class="int-tag">Source-verified rules</span></div>'+
+'<div class="int-table tariff-rule-table"><table><thead><tr><th>Chapter 99</th><th>Conditional treatment</th><th>Required condition / evidence</th></tr></thead><tbody>'+
+r.rules.map(x=>'<tr><td><strong>'+esc(x.chapter99)+'</strong></td><td>'+esc(x.conditionalRate)+'</td><td>'+esc(x.condition)+'</td></tr>').join("")+'</tbody></table></div>'+
+'<p class="int-small tariff-reference-note">Verified as of '+esc(r.verifiedAsOf)+' · Commerce annex effective '+esc(r.legalEffectiveDate)+
+' · '+esc(r.htsRevision)+' published '+esc(r.htsRevisionPublished)+
+' · '+r.annexI_count+' unique ten-digit Annex I HTSUS entries</p></section>';
+const ribbon=r=>'<div class="tariff-stat-grid" aria-label="Verified regulatory reference coverage">'+
+'<div class="tariff-stat"><span>Annex I coverage</span><strong>'+r.annexI_count+'</strong><small>Official ten-digit HTSUS entries</small></div>'+
+'<div class="tariff-stat"><span>HTS reference version</span><strong>Rev. 23</strong><small>USITC · '+esc(r.htsRevisionPublished)+'</small></div>'+
+'<div class="tariff-stat"><span>Screening status</span><strong>Conditional</strong><small>Customs liability not established from FDA data</small></div>'+
+'</div>';
 async function load(){
   if(reference)return reference;
   if(ready)return ready;
@@ -108,7 +123,7 @@ function scenario(){
   if(reference.htsRevisionLookupAvailable&&reference.htsDescriptions[code])notes.unshift("USITC HTS Revision 23 description: "+reference.htsDescriptions[code]);
   if(!checked)notes.unshift("Inputs are NOT independently verified. Do not use this conditional rate as a legal conclusion or financial calculation.");
   const style=state==="conditional"?"secondary":"neutral";
-  return '<div class="int-panel" style="border-left:4px solid var(--terr)"><div class="int-kicker">'+esc(state==="conditional"?"Conditional regulation screen":"Missing evidence")+'</div>'+
+  return '<div class="int-panel tariff-scenario-result" style="border-left:4px solid var(--terr)"><div class="int-kicker">'+esc(state==="conditional"?"Conditional regulation screen":"Missing evidence")+'</div>'+
     '<h3>'+esc(headline)+'</h3>'+
     (provision?'<p>Possible Chapter 99 heading: <strong>'+esc(provision)+'</strong></p>':'')+
     (treatment?'<div class="int-hero" style="padding:16px;margin:12px 0"><strong>'+esc(treatment)+'</strong></div>':'')+
@@ -120,7 +135,7 @@ async function init(){
   area.innerHTML='<div class="int-panel"><div class="int-skeleton">Loading official tariff classifications and dated customs rules…</div></div>';
   try{
     const r=await load();
-    area.innerHTML=form()+rateRows(r);
+    area.innerHTML=ribbon(r)+form()+rateRows(r);
     const hts=document.getElementById("tariff-hts");
     hts.addEventListener("change",()=>{document.getElementById("tariff-result").innerHTML=""});
     document.getElementById("tariff-check").addEventListener("click",()=>{document.getElementById("tariff-result").innerHTML=scenario()});
@@ -152,6 +167,19 @@ document.addEventListener("click",e=>{
   if(!location.hash.startsWith("#/tariff"))location.hash="#/tariff";
 });
 window.addEventListener("hashchange",navTariff);
+window.addEventListener("pharm3r:filters",event=>{
+  const f=event.detail||{};
+  const input=document.getElementById("tariff-origin"),context=document.getElementById("tariff-context");
+  if(!input||!context)return;
+  const sourceOrigin=/^[A-Z]{2}$/.test(f.country||"")?f.country:"";
+  if(sourceOrigin)input.value=sourceOrigin;
+  document.getElementById("tariff-result").innerHTML="";
+  const details=[];
+  if(sourceOrigin)details.push("FDA-reported origin "+sourceOrigin+" (not yet a legally validated customs origin)");
+  if(f.product)details.push("FDA product-code/description filter: "+f.product);
+  if(f.manufacturer)details.push("Reported manufacturer filter: "+f.manufacturer);
+  context.textContent=details.length?("Dashboard source-filter context: "+details.join(" · ")+". No HTSUS number, patent status or exemption is inferred from FDA data."):"No independent FDA-to-HTSUS correspondence is established; enter a separately validated customs classification.";
+});
 init();
 if(location.hash.startsWith("#/tariff"))navTariff();
 })();

@@ -1,0 +1,51 @@
+name: Reconcile already verified FDA archive artifacts with full filters
+on:
+  push:
+    branches: [feature/import-history-product-enrichment]
+    paths:
+      - .github/workflows/reconcile-fda-history.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: importdemo-verified-fda-artifact-reconciliation
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover nine official fully-verified week JSON artifacts (no source redownload)
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 46664889393
+          github-token: ${{ github.token }}
+          pattern: historical-fda-*
+          path: week-data
+          merge-multiple: true
+      - name: Verify artifact completeness and build all cross-filter dimensions
+        run: |
+          ls -lh week-data
+          python -u scripts/combine_fda_history.py --year 2026 --month 8 week-data/month-8-week-{31,32,33,34,35}.json --output data/history/2026-08.json
+          python -u scripts/combine_fda_history.py --year 2026 --month 9 week-data/month-9-week-{36,37,38,39}.json --output data/history/2026-09.json
+          python -u scripts/prepare_existing_october_history.py
+          python -u scripts/build_history_overview.py
+          python -u scripts/verify_history.py
+          python - <<'PY'
+          import json
+          d=json.load(open('data/history/overview.json'))
+          assert d['crossfilterReady'] is True
+          assert len(d['archivePeriods'])==3
+          print('FULL 3-MONTH SOURCE FILTERS READY',[(p['period'],p['selectedRows']) for p in d['archivePeriods']])
+          PY
+      - name: Commit fully verified archive-period cross-filter assets
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/history
+          git commit -m "data: publish full FDA Aug-Oct crossfilter relationships and audited source periods"
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

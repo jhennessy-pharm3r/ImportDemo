@@ -1,0 +1,69 @@
+name: Verify deployed FDA map, all filters, profiles and tariff screens
+on:
+  workflow_run:
+    workflows:
+      - Validate and deploy ImportDemo
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm published official FDA source files and local mapping assets
+        run: |
+          python - <<'PY'
+          import json,time,urllib.request
+          base='https://jhennessy-pharm3r.github.io/ImportDemo/'
+          for path in ('index.html','dashboard-filters.js','intelligence.js','vendor/leaflet/leaflet.js',
+              'data/geo/countries_110m.geojson','data/history/overview.json',
+              'data/history/master_manifest.json','data/history/master_companies.json',
+              'data/history/master_products.json','data/tariff_reference.json'):
+            raw=None
+            for attempt in range(7):
+              try:
+                with urllib.request.urlopen(urllib.request.Request(base+path,headers={'User-Agent':'Pharm3r ImportDemo production QA','Cache-Control':'no-cache'}),timeout=40) as r:
+                  if r.status!=200:raise RuntimeError(str(r.status))
+                  raw=r.read(13000000)
+                break
+              except Exception as e:
+                if attempt==6:raise
+                time.sleep(4)
+            print('PUBLIC_SOURCE_OK',path,len(raw),flush=True)
+            if path.endswith('overview.json'):
+              doc=json.loads(raw)
+              assert doc['crossfilterReady'] is True
+              assert sum(x['selectedRows'] for x in doc['archivePeriods'])==291602
+            if path.endswith('master_manifest.json'):
+              m=json.loads(raw)
+              assert m['companyIdentities']==19029 and m['fdaProductCodes']==13957
+            if path.endswith('tariff_reference.json'):
+              m=json.loads(raw)
+              assert m['annexI_count']==149
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test all published global filters, maps and company/product pages
+        env:
+          TEST_URL: https://jhennessy-pharm3r.github.io/ImportDemo/
+        run: |
+          node scripts/test_dashboard_filters.cjs
+          node scripts/test_feature_ui.cjs
+          node scripts/test_tariff_layout.cjs
+      - name: Archive desktop, atlas, company, product and mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: importdemo-published-history-map-full-filter-qa
+          path: screenshots/
+          retention-days: 21
+          if-no-files-found: warn

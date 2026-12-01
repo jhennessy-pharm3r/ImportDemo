@@ -1,0 +1,75 @@
+name: Build verified FDA August-October company-product history
+on:
+  push:
+    branches: [feature/import-history-product-enrichment]
+    paths:
+      - .github/workflows/fda-history-full.yml
+      - scripts/combine_fda_history.py
+      - scripts/build_fda_week.py
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: importdemo-history-refresh
+  cancel-in-progress: false
+jobs:
+  historical_week:
+    runs-on: ubuntu-latest
+    name: Read FDA month ${{ matrix.month }} W${{ matrix.week }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {month: 8, week: 31}
+          - {month: 8, week: 32}
+          - {month: 8, week: 33}
+          - {month: 8, week: 34}
+          - {month: 8, week: 35}
+          - {month: 9, week: 36}
+          - {month: 9, week: 37}
+          - {month: 9, week: 38}
+          - {month: 9, week: 39}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stream complete weekly official FDA ZIP member and verify CRC and hashes
+        env:
+          MONTH: ${{ matrix.month }}
+          WEEK: ${{ matrix.week }}
+        run: |
+          mkdir -p week-data
+          python -u scripts/build_fda_week.py --year 2026 --month "$MONTH" --week "$WEEK" --sample-rows 200 --output "week-data/month-$MONTH-week-$WEEK.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-fda-${{ matrix.month }}-${{ matrix.week }}
+          path: week-data/*.json
+          retention-days: 8
+          if-no-files-found: error
+  combine:
+    needs: historical_week
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: historical-fda-*
+          path: week-data
+          merge-multiple: true
+      - name: Reconcile full archives with October index
+        run: |
+          python -u scripts/combine_fda_history.py --year 2026 --month 8 week-data/month-8-week-{31,32,33,34,35}.json --output data/history/2026-08.json
+          python -u scripts/combine_fda_history.py --year 2026 --month 9 week-data/month-9-week-{36,37,38,39}.json --output data/history/2026-09.json
+          python -u scripts/prepare_existing_october_history.py
+          python -u scripts/build_history_overview.py
+          python -u scripts/verify_history.py
+      - name: Commit verified full archive history and period comparisons
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/history
+          git commit -m "data: verify full August, September and October FDA cohorts"
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

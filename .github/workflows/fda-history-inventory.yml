@@ -1,0 +1,27 @@
+name: Inventory official FDA source months
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/import-history-product-enrichment]
+    paths:
+      - scripts/probe_fda_history.py
+      - .github/workflows/fda-history-inventory.yml
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify FDA monthly manifest and ZIP member dates
+        run: python -u scripts/probe_fda_history.py --year 2026 --months 6,7,8,9,10,11
+      - name: Commit checked FDA source inventory
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/history/source_inventory.json
+          git commit -m "data: inventory FDA 2026 monthly archives and weekly member coverage"
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

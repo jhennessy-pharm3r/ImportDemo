@@ -1,0 +1,33 @@
+/* Synchronized full-source filtering and self-hosted Natural Earth + Leaflet atlas. */
+.dashboard-filterbar{background:linear-gradient(120deg,#f5faf8 0%,#fff 100%);border:1px solid #d4e3df;border-radius:14px;padding:15px 17px;margin:12px 0 20px;box-shadow:0 3px 12px #233d3c0a}
+.dashboard-filterlabel{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.dashboard-filterlabel strong{font-size:13px;color:#335d5c}
+.dashboard-filterlabel span{font-size:11px;color:#607777}
+.dashboard-filterbar .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:5px}
+.dashboard-filterbar input,.dashboard-filterbar select{min-height:39px;min-width:170px;flex:1 1 170px;font-size:12px;background:#fff;color:#344a49;border:1px solid #d5dfdc;border-radius:8px;padding:9px 11px}
+.dashboard-filterbar input#manufacturerFilter,.dashboard-filterbar input#productFilter{flex:1 1 195px}
+.dashboard-filterbar input#search{flex:1 1 215px}
+.dashboard-filterbar select#periodFilter{flex:1 1 225px}
+.dashboard-filterbar .btn{min-width:125px;font-size:12px}
+.filter-summary{font-size:11px;line-height:1.6;color:#647977;padding:7px 0 1px;min-height:28px}
+.source-world-map{height:315px;width:100%;background:#e9f0ef;border:1px solid #d6e4e0;border-radius:10px;overflow:hidden;z-index:0}
+.source-world-map-large{height:570px}
+.source-world-map .leaflet-container,.source-world-map.leaflet-container{background:#e9f0ef}
+.source-world-map .leaflet-interactive{cursor:pointer}
+.source-world-map .leaflet-tooltip{background:#fff;border-radius:7px;color:#405756;box-shadow:0 3px 18px #1d34342c;border:1px solid #cbded7;font-size:12px}
+.source-world-map .leaflet-control-zoom a{color:#366a68}
+.atlas-country{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:transparent;border:0;border-bottom:1px solid #e8eded;width:100%;color:#425957;cursor:pointer;text-align:left;font:inherit;font-size:12px}
+.atlas-country:hover{background:#f0f6f3}
+.atlas-country.active{background:#f6ebe4;color:#a66142;font-weight:700}
+.atlas-country strong{font-variant-numeric:tabular-nums}
+#atlasCountryList{max-height:545px;overflow:auto}
+#dashboardCompanies .barline,#countryBars .barline{cursor:default}
+#topProducts tr[data-int-product],#atlasTopEntities [data-int-company],#atlasTopEntities [data-int-product],#dashboardCompanies [data-int-company]{cursor:pointer}
+#topProducts tr[data-int-product]:hover,#atlasTopEntities .int-listentry:hover{background:#f2f8f5}
+#tariffCountryGroups .int-alert{margin:3px 0 12px}
+#atlasStats{margin-top:20px}
+@media(max-width:1020px){.dashboard-filterbar{padding:13px}.source-world-map-large{height:475px}}
+@media(max-width:630px){.source-world-map{height:285px}.source-world-map-large{height:430px}.dashboard-filterbar input,.dashboard-filterbar select{min-width:calc(50% - 8px);flex-basis:calc(50% - 8px)}.dashboard-filterbar #search{min-width:100%}.dashboard-filterlabel{display:block}.dashboard-filterlabel span{display:block;margin-top:5px}.dashboard-filterbar .btn{width:100%}.source-world-map .leaflet-control-zoom{display:none}}
+@media print{.dashboard-filterbar,#overviewMapPanel,#atlasMap,#overviewMap,.source-world-map,.atlas-country{display:none!important}}
+
+@media(max-width:630px){.dashboard-filterbar #countryFilter,.dashboard-filterbar #manufacturerFilter,.dashboard-filterbar #productFilter,.dashboard-filterbar #search{min-width:100%;flex-basis:100%}}

@@ -1,0 +1,276 @@
+{
+  "source": "https://datadashboard.fda.gov/content/sdata/shipment-data.json",
+  "probedAt": "2026-12-01T14:08:25.161511+00:00",
+  "year": 2026,
+  "months": [
+    {
+      "year": 2026,
+      "month": 6,
+      "archive": "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2026-06.zip",
+      "listedInManifest": true,
+      "status": "unexpected member format",
+      "fileCount": 4,
+      "members": [
+        {
+          "name": "WEEK - 23.csv",
+          "compressedBytes": 126522787,
+          "uncompressedBytes": 1068941053,
+          "localOffset": 0,
+          "method": 8,
+          "flags": 8,
+          "crc32": 1452071041
+        },
+        {
+          "name": "WEEK - 24.csv",
+          "compressedBytes": 138707764,
+          "uncompressedBytes": 1126166057,
+          "localOffset": 126522878,
+          "method": 8,
+          "flags": 8,
+          "crc32": 636046058
+        },
+        {
+          "name": "WEEK - 25.csv",
+          "compressedBytes": 132052387,
+          "uncompressedBytes": 1101031365,
+          "localOffset": 265230733,
+          "method": 8,
+          "flags": 8,
+          "crc32": 365343007
+        },
+        {
+          "name": "WEEK - 26.csv",
+          "compressedBytes": 139605852,
+          "uncompressedBytes": 1166298759,
+          "localOffset": 397283211,
+          "method": 8,
+          "flags": 8,
+          "crc32": 1090591523
+        }
+      ],
+      "manifestTitle": "Shipment-Details-2026-06.zip",
+      "manifestSize": "512 MB",
+      "archiveBytes": 536889508,
+      "totalUncompressedBytes": 4462437234
+    },
+    {
+      "year": 2026,
+      "month": 7,
+      "archive": "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2026-07.zip",
+      "listedInManifest": true,
+      "status": "unexpected member format",
+      "fileCount": 4,
+      "members": [
+        {
+          "name": "WEEK - 27.csv",
+          "compressedBytes": 142377643,
+          "uncompressedBytes": 1200634477,
+          "localOffset": 0,
+          "method": 8,
+          "flags": 8,
+          "crc32": 3302281472
+        },
+        {
+          "name": "WEEK - 28.csv",
+          "compressedBytes": 135038671,
+          "uncompressedBytes": 1151203050,
+          "localOffset": 142377734,
+          "method": 8,
+          "flags": 8,
+          "crc32": 554347519
+        },
+        {
+          "name": "WEEK - 29.csv",
+          "compressedBytes": 139848318,
+          "uncompressedBytes": 1191878517,
+          "localOffset": 277416496,
+          "method": 8,
+          "flags": 8,
+          "crc32": 3148268199
+        },
+        {
+          "name": "WEEK - 30.csv",
+          "compressedBytes": 138192052,
+          "uncompressedBytes": 1186433487,
+          "localOffset": 417264905,
+          "method": 8,
+          "flags": 8,
+          "crc32": 1383783096
+        }
+      ],
+      "manifestTitle": "Shipment-Details-2026-07.zip",
+      "manifestSize": "529 MB",
+      "archiveBytes": 555457402,
+      "totalUncompressedBytes": 4730149531
+    },
+    {
+      "year": 2026,
+      "month": 8,
+      "archive": "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2026-08.zip",
+      "listedInManifest": true,
+      "status": "unexpected member format",
+      "fileCount": 5,
+      "members": [
+        {
+          "name": "WEEK - 31.csv",
+          "compressedBytes": 149547484,
+          "uncompressedBytes": 1250277564,
+          "localOffset": 0,
+          "method": 8,
+          "flags": 8,
+          "crc32": 72242379
+        },
+        {
+          "name": "WEEK - 35.csv",
+          "compressedBytes": 147203580,
+          "uncompressedBytes": 1209718766,
+          "localOffset": 149547575,
+          "method": 8,
+          "flags": 8,
+          "crc32": 1168282519
+        },
+        {
+          "name": "WEEK - 34.csv",
+          "compressedBytes": 149099455,
+          "uncompressedBytes": 1245255319,
+          "localOffset": 296751246,
+          "method": 8,
+          "flags": 8,
+          "crc32": 3294444230
+        },
+        {
+          "name": "WEEK - 33.csv",
+          "compressedBytes": 147597290,
+          "uncompressedBytes": 1247233311,
+          "localOffset": 445850792,
+          "method": 8,
+          "flags": 8,
+          "crc32": 1643099705
+        },
+        {
+          "name": "WEEK - 32.csv",
+          "compressedBytes": 149829233,
+          "uncompressedBytes": 1247465383,
+          "localOffset": 593448173,
+          "method": 8,
+          "flags": 8,
+          "crc32": 907220310
+        }
+      ],
+      "manifestTitle": "Shipment-Details-2026-08.zip",
+      "manifestSize": "708 MB",
+      "archiveBytes": 743277934,
+      "totalUncompressedBytes": 6199950343
+    },
+    {
+      "year": 2026,
+      "month": 9,
+      "archive": "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2026-09.zip",
+      "listedInManifest": true,
+      "status": "unexpected member format",
+      "fileCount": 4,
+      "members": [
+        {
+          "name": "WEEK - 39.csv",
+          "compressedBytes": 152688312,
+          "uncompressedBytes": 1273336142,
+          "localOffset": 0,
+          "method": 8,
+          "flags": 8,
+          "crc32": 3046253566
+        },
+        {
+          "name": "WEEK - 38.csv",
+          "compressedBytes": 151762932,
+          "uncompressedBytes": 1265209764,
+          "localOffset": 152688403,
+          "method": 8,
+          "flags": 8,
+          "crc32": 3755107093
+        },
+        {
+          "name": "WEEK - 37.csv",
+          "compressedBytes": 144211065,
+          "uncompressedBytes": 1232703714,
+          "localOffset": 304451426,
+          "method": 8,
+          "flags": 8,
+          "crc32": 394935259
+        },
+        {
+          "name": "WEEK - 36.csv",
+          "compressedBytes": 151572095,
+          "uncompressedBytes": 1273159038,
+          "localOffset": 448662582,
+          "method": 8,
+          "flags": 8,
+          "crc32": 4290584813
+        }
+      ],
+      "manifestTitle": "Shipment-Details-2026-09.zip",
+      "manifestSize": "572 MB",
+      "archiveBytes": 600235122,
+      "totalUncompressedBytes": 5044408658
+    },
+    {
+      "year": 2026,
+      "month": 10,
+      "archive": "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2026-10.zip",
+      "listedInManifest": true,
+      "status": "central directory verified",
+      "fileCount": 4,
+      "members": [
+        {
+          "name": "WEEK-43.csv",
+          "compressedBytes": 162484561,
+          "uncompressedBytes": 1344837805,
+          "localOffset": 0,
+          "method": 8,
+          "flags": 8,
+          "crc32": 818951090
+        },
+        {
+          "name": "WEEK-40.csv",
+          "compressedBytes": 154304435,
+          "uncompressedBytes": 1287627294,
+          "localOffset": 162484650,
+          "method": 8,
+          "flags": 8,
+          "crc32": 2351971539
+        },
+        {
+          "name": "WEEK-41.csv",
+          "compressedBytes": 164746266,
+          "uncompressedBytes": 1326300186,
+          "localOffset": 316789174,
+          "method": 8,
+          "flags": 8,
+          "crc32": 82587694
+        },
+        {
+          "name": "WEEK-42.csv",
+          "compressedBytes": 167805389,
+          "uncompressedBytes": 1383116994,
+          "localOffset": 481535529,
+          "method": 8,
+          "flags": 8,
+          "crc32": 4161911493
+        }
+      ],
+      "manifestTitle": "Shipment-Details-2026-10.zip",
+      "manifestSize": "619 MB",
+      "archiveBytes": 649341353,
+      "totalUncompressedBytes": 5341882279
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "archive": "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2026-11.zip",
+      "listedInManifest": false,
+      "status": "not listed",
+      "fileCount": 0,
+      "members": []
+    }
+  ],
+  "note": "Archive membership/vintage only; no ingestion implied. A ZIP member's stated week number is not a calendar month."
+}

@@ -1,0 +1,30 @@
+name: Pin and verify open-source Leaflet assets
+on:
+  push:
+    branches: [feature/import-history-product-enrichment]
+    paths:
+      - scripts/vendor_leaflet.py
+      - .github/workflows/vendor-leaflet.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned Leaflet source, CSS and BSD-2-Clause license
+        run: |
+          python scripts/vendor_leaflet.py
+          test -s vendor/leaflet/leaflet.js
+          test -s vendor/leaflet/leaflet.css
+          test -s vendor/leaflet/LICENSE
+      - name: Commit source-attributed open-source mapping library
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add vendor/leaflet
+          git commit -m 'vendor: pin open-source Leaflet 1.9.4 with source checksums and license'
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

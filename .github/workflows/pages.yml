@@ -4,6 +4,13 @@ on:
     branches: [main]
     paths:
       - index.html
+      - intelligence.js
+      - intelligence.css
+      - tariff.js
+      - tariff-layout.css
+      - dashboard-filters.js
+      - dashboard-filters.css
+      - vendor/**
       - scripts/**
       - data/**
       - .github/workflows/pages.yml
@@ -24,6 +31,25 @@ jobs:
         run: |
           python -m py_compile scripts/prepare_fda.py scripts/fetch_fda_sample.py
           python scripts/verify_demo.py
+          python scripts/verify_intelligence.py
+          python scripts/verify_history.py
+          python -m py_compile scripts/build_history_master.py scripts/build_geo_data.py scripts/combine_fda_history.py
+          node --check intelligence.js
+          node --check dashboard-filters.js
+          node --check tariff.js
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("data/history/master_manifest.json")
+          m=json.loads(p.read_text(encoding="utf-8"))
+          o=json.loads(pathlib.Path("data/history/overview.json").read_text(encoding="utf-8"))
+          assert o["crossfilterReady"] is True
+          assert m["selectedFdaProductLineRows"] == sum(x["selectedRows"] for x in o["archivePeriods"])
+          assert m["companyIdentities"] == o["distinctCompanyIdentities"] == 19029
+          assert m["fdaProductCodes"] == o["distinctFdaCodes"] == 13957
+          assert len(json.loads(pathlib.Path("data/geo/countries_110m.geojson").read_text(encoding="utf-8"))["features"])>220
+          assert pathlib.Path("vendor/leaflet/LICENSE").is_file()
+          print("Verified three-month master directory, world map and local Leaflet assets")
+          PY
       - name: Verify published FDA lineage and period reconciliation
         run: |
           python - <<'PY'
