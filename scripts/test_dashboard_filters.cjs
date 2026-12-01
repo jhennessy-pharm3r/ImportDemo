@@ -21,8 +21,8 @@ async function main(){
  assert.equal(await number("#metricCountries"),107);
  assert.equal(await number("#metricMfr"),8868);
  assert.match(await page.locator("#scopeInfo").innerText(),/FULL-SOURCE CROSS-FILTER/);
- await page.waitForFunction(()=>!!document.querySelector("#overviewMap .leaflet-interactive"),null,{timeout:40000});
- assert.ok(await page.locator("#overviewMap .leaflet-interactive").count()>120,"Natural Earth country map polygons missing");
+ await page.waitForFunction(()=>!!document.querySelector("#overviewMap canvas.leaflet-zoom-animated")&&document.querySelector("#overviewMap canvas.leaflet-zoom-animated").width>0,null,{timeout:40000});
+ assert.equal(await page.locator("#overviewMap canvas.leaflet-zoom-animated").count(),1,"Leaflet canvas choropleth renderer missing");
  assert.ok(await page.locator("#featured-intelligence [data-int-company]").count()>0);
  assert.ok(await page.locator("#featured-intelligence [data-int-product]").count()>0);
  assert.ok(await page.locator("#dashboardCompanies .barline").count()>0);
@@ -84,7 +84,7 @@ async function main(){
  await page.locator("#nav-atlas").click();
  await page.waitForFunction(()=>document.querySelector("#view-atlas")&&!document.querySelector("#view-atlas").classList.contains("hidden"));
  assert.match(await page.locator("#atlasStats").innerText(),/7,202/);
- assert.equal(await page.locator("#atlasMap .leaflet-interactive").count()>120,true);
+ assert.equal(await page.locator("#atlasMap canvas.leaflet-zoom-animated").count()>0,true);
  await page.screenshot({path:"screenshots/filters-china-atlas-desktop.png",fullPage:true});
  await page.locator("#resetFilters").click();
  await awaitTotal(89155);
