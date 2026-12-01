@@ -92,12 +92,12 @@
       "authority": "FDA",
       "name": "Manufacturer/importer registration relationships",
       "url": "https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/establishment-registration-and-medical-device-listing-files-download",
-      "source_period": "weekly source snapshot",
-      "status": "pending_validation",
-      "source_rows": null,
-      "matched_rows": null,
-      "evidence_role": "FDA declared relationships, not actual shipments",
-      "limitations": "Legal entity relationships may be date-dependent."
+      "source_period": "FDA current weekly registration and importer declaration ZIP snapshot, retrieved 2026-12-01",
+      "status": "verified",
+      "source_rows": 513452,
+      "matched_rows": 303,
+      "evidence_role": "4 unique Stago manufacturer-FEI to one FDA registered importer pair; 303 original declaration rows",
+      "limitations": "Manufacturer-declared regulatory importer relationships, not actual customs entries. Source rows include duplicate device/listing references. Current snapshot not historical validated periods."
     },
     {
       "id": "fda-enforcement",
