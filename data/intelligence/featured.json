@@ -1,0 +1,195 @@
+{
+  "source": "Full FDA October 2026 selected-industry import cohort (W40-43)",
+  "sourceUrl": "https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm",
+  "companyExamples": [
+    {
+      "id": "FEI:3004932373",
+      "name": "CareFusion 213, LLC",
+      "fei": "3004932373",
+      "count": 19579,
+      "reportedCountry": "US",
+      "productCodeCount": 7,
+      "topCodes": [
+        {
+          "code": "62HBK99",
+          "count": 10932,
+          "description": "ANTI-MICROBIAL N.E.C."
+        },
+        {
+          "code": "62FBK99",
+          "count": 6788,
+          "description": "ANTI-INFECTIVE, TOPICAL N.E.C."
+        },
+        {
+          "code": "61LBK14",
+          "count": 1705,
+          "description": "CHLORHEXIDINE GLUCONATE"
+        }
+      ]
+    },
+    {
+      "id": "FEI:3011508621",
+      "name": "Medline Industries, LP",
+      "fei": "3011508621",
+      "count": 3338,
+      "reportedCountry": "US",
+      "productCodeCount": 8,
+      "topCodes": [
+        {
+          "code": "62FAL34",
+          "count": 2811,
+          "description": "POVIDONE IODINE (ANTI-INFECTIVE, TOPICAL)"
+        },
+        {
+          "code": "62FBL34",
+          "count": 404,
+          "description": "POVIDONE IODINE (ANTI-INFECTIVE, TOPICAL)"
+        },
+        {
+          "code": "62FAY34",
+          "count": 109,
+          "description": "POVIDONE IODINE (ANTI-INFECTIVE, TOPICAL)"
+        }
+      ]
+    },
+    {
+      "id": "FEI:3003173295",
+      "name": "Apollo Health And Beauty Care, Inc.",
+      "fei": "3003173295",
+      "count": 2672,
+      "reportedCountry": "CA",
+      "productCodeCount": 9,
+      "topCodes": [
+        {
+          "code": "64AAL99",
+          "count": 678,
+          "description": "DISINFECTANT N.E.C."
+        },
+        {
+          "code": "62HAL05",
+          "count": 577,
+          "description": "ETHYL ALCOHOL (ANTI-MICROBIAL)"
+        },
+        {
+          "code": "62HAJ05",
+          "count": 421,
+          "description": "ETHYL ALCOHOL (ANTI-MICROBIAL)"
+        }
+      ]
+    },
+    {
+      "id": "FEI:3009003838",
+      "name": "Jubilant Draximage Inc.",
+      "fei": "3009003838",
+      "count": 823,
+      "reportedCountry": "CA",
+      "productCodeCount": 9,
+      "topCodes": [
+        {
+          "code": "65NCY64",
+          "count": 654,
+          "description": "SODIUM IODIDE I 131 (RADIOACTIVE AGENT)"
+        },
+        {
+          "code": "65YDN02",
+          "count": 104,
+          "description": "RUBIDIUM CHLORIDE RB 82"
+        },
+        {
+          "code": "65NCH64",
+          "count": 47,
+          "description": "SODIUM IODIDE I 131 (RADIOACTIVE AGENT)"
+        }
+      ]
+    }
+  ],
+  "productCodeExamples": [
+    {
+      "code": "62HBK99",
+      "description": "ANTI-MICROBIAL N.E.C.",
+      "count": 10938,
+      "companyCount": 4,
+      "category": "Drug products",
+      "topCompanies": [
+        {
+          "id": "FEI:3004932373",
+          "name": "CareFusion 213, LLC",
+          "count": 10932
+        },
+        {
+          "id": "FEI:3011508621",
+          "name": "Medline Industries, LP",
+          "count": 4
+        },
+        {
+          "id": "FEI:1220701",
+          "name": "Aplicare Products, LLC",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "code": "62FAL34",
+      "description": "POVIDONE IODINE (ANTI-INFECTIVE, TOPICAL)",
+      "count": 3699,
+      "companyCount": 15,
+      "category": "Drug products",
+      "topCompanies": [
+        {
+          "id": "FEI:3011508621",
+          "name": "Medline Industries, LP",
+          "count": 2811
+        },
+        {
+          "id": "FEI:3004158845",
+          "name": "Lernapharm (Loris) Inc.",
+          "count": 326
+        },
+        {
+          "id": "FEI:3016170474",
+          "name": "JIANGSU MEDPURE BIOLOGICAL TECHNOLOGY CO., LTD.",
+          "count": 236
+        }
+      ]
+    },
+    {
+      "code": "65NCY64",
+      "description": "SODIUM IODIDE I 131 (RADIOACTIVE AGENT)",
+      "count": 654,
+      "companyCount": 1,
+      "category": "Drug products",
+      "topCompanies": [
+        {
+          "id": "FEI:3009003838",
+          "name": "Jubilant Draximage Inc.",
+          "count": 654
+        }
+      ]
+    },
+    {
+      "code": "61LBK14",
+      "description": "CHLORHEXIDINE GLUCONATE",
+      "count": 1730,
+      "companyCount": 3,
+      "category": "Drug products",
+      "topCompanies": [
+        {
+          "id": "FEI:3004932373",
+          "name": "CareFusion 213, LLC",
+          "count": 1705
+        },
+        {
+          "id": "FEI:3003399824",
+          "name": "Solventum US LLC",
+          "count": 23
+        },
+        {
+          "id": "FEI:3003093882",
+          "name": "Niagara Pharmaceuticals Inc",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "limitations": "Companies are exact FDA-reported manufacturer FEIs; product codes are FDA commodity classes, not NDC or specific products."
+}
