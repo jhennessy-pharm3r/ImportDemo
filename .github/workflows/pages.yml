@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - index.html
+      - stago.html
+      - site-assets.json
       - intelligence.js
       - intelligence.css
       - tariff.js
@@ -20,6 +22,8 @@ on:
       - scripts/**
       - data/**
       - .github/workflows/pages.yml
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -97,7 +101,10 @@ jobs:
               assert m.get("coverage","").startswith("PARTIAL ONLY")
               print("PARTIAL FDA SOURCE: sample rows",len(d["rows"]))
           PY
+      - name: Validate reviewed publication allowlist
+        run: python scripts/stage_site.py --output "$RUNNER_TEMP/importdemo-site"
   pages_available:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       enabled: ${{ steps.status.outputs.enabled }}
@@ -123,10 +130,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Build reviewed static site
+        run: python scripts/stage_site.py --output "$RUNNER_TEMP/importdemo-site"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ${{ runner.temp }}/importdemo-site
       - name: Verify Pages artifact is visible to deployment API
         env:
           GH_TOKEN: ${{ github.token }}
