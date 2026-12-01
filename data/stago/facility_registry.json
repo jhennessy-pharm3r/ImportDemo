@@ -12,7 +12,7 @@
     "supply": "https://www.stago.com/know-how/global-supply-chain/",
     "tcoag": "https://www.tcoag.com/"
   },
-  "count": 40,
+  "count": 41,
   "seed_fei_count": 9,
   "critical_notes": [
     "Missing FEI means unknown, not unregistered.",
@@ -21,7 +21,8 @@
     "DSRV Clarkston and DSRV Mount Olive are separately reported locations, not necessarily simultaneously active.",
     "Presence on affiliate directory is not proof of export to United States or FDA-regulated status.",
     "Date of first operation, closure, acquisition and relocation require historical independent verification.",
-    "Source listing does not verify import shipments, tariff classification, or customs origin."
+    "Source listing does not verify import shipments, tariff classification, or customs origin.",
+    "Historical FDA recall firm Tcoag US Inc FEI 3005261996 must remain separate from DSRV Inc FEI 3004737529 despite overlapping street address."
   ],
   "facilities": [
     {
@@ -700,6 +701,25 @@
       "fda_registration_confirmed": false,
       "import_activity_confirmed": false,
       "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-041",
+      "name": "Tcoag US, Incorporated",
+      "address": "330 Waterloo Valley Rd, Budd Lake, NJ 07828-1395, USA",
+      "country": "US",
+      "fei": "3005261996",
+      "roles": [
+        "historical FDA recalling firm",
+        "coagulation diagnostic product distributor"
+      ],
+      "evidence_class": "historical_fda_recall",
+      "source_url": "https://download.open.fda.gov/device/recall/device-recall-0001-of-0001.json.zip",
+      "source_status": "FDA device recall record Z-0030-2012, initiated 2011-06-13; current operating status not verified",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "FDA device recall cfres_id 104078; reported firm FEI 3005261996; Minutex D-Dimer kit (GHH), initiation 2011-06-13. Overlaps DSRV street but legal entities and FEIs differ; do not merge. Product description cites historical Trinity Biotech Bray, not proof current Stago ownership of all Trinity Biotech."
     }
-  ]
+  ],
+  "additional_historical_fda_feis": 1,
+  "verified_source_data_found": "FDA device recall historical firm FEI, not yet independently corroborated as active device registration"
 }
