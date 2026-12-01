@@ -12,6 +12,8 @@ def combine(year,month,files):
     origin=collections.Counter();categories=collections.Counter();actions=collections.Counter()
     products=collections.Counter();company=collections.Counter()
     companycode=collections.Counter();originproduct=collections.Counter();origincompany=collections.Counter()
+    intersections=collections.Counter()
+    sampled=[]
     manufacturer_names=collections.defaultdict(collections.Counter)
     rec=0;total=0;industry54=0;missingfei=0
     sources=[]
@@ -33,6 +35,10 @@ def combine(year,month,files):
         for link in d["companyProductLinks"]:
             n=int(link["count"]);cid=link["companyId"];code=link["productCode"];country=link["origin"]
             company[cid]+=n;companycode[(cid,code)]+=n;originproduct[(country,code)]+=n;origincompany[(country,cid)]+=n
+            intersections[(cid,code,country,link["disposition"],str(link["week"]))]+=n
+        for row in d.get("rows",[]):
+            row["sourcePeriod"]=f"{year}-{month:02d}"
+            sampled.append(row)
         sources.append({"week":w,"archiveMember":meta["archiveMember"],
             "sourceRows":m["allSourceRows"],"selectedRows":m["includedRows"],
             "sourceCompressedSha256":meta["sourceMemberCompressedSha256"],
@@ -41,7 +47,7 @@ def combine(year,month,files):
             "compressedBytes":meta["compressedBytes"],"uncompressedBytes":meta["decompressedBytes"]})
     assert sources and len(sources)==len(weeks)
     assert sum(origin.values())==total==sum(categories.values())==sum(actions.values())
-    assert sum(products.values())==total==sum(company.values())==sum(companycode.values())==sum(originproduct.values())==sum(origincompany.values())
+    assert sum(products.values())==total==sum(company.values())==sum(companycode.values())==sum(originproduct.values())==sum(origincompany.values())==sum(intersections.values())
     assert sum(sum(x.values()) for x in manufacturer_names.values())==total
     expected=sorted(weeks)
     if expected!=list(range(expected[0],expected[-1]+1)):
@@ -72,6 +78,8 @@ def combine(year,month,files):
         "companyCodeCounts":[[cid,code,n] for (cid,code),n in sorted(companycode.items())],
         "originCodeCounts":[[co,code,n] for (co,code),n in sorted(originproduct.items())],
         "originCompanyCounts":[[co,cid,n] for (co,cid),n in sorted(origincompany.items())],
+        "linkCounts":[[cid,code,origin,action,week,n] for (cid,code,origin,action,week),n in sorted(intersections.items())],
+        "sampleRows":sampled,
     }
 
 def main():
