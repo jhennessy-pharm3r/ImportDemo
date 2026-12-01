@@ -43,3 +43,23 @@ jobs:
               print('END',flush=True)
             except Exception as e:print('ERROR',type(e).__name__,str(e),flush=True)
           PY
+      - name: Inspect FDA shipment endpoint configuration
+        run: |
+          python - <<'PY'
+          import urllib.request,re
+          base='https://datadashboard.fda.gov/oii/js/'
+          for fname in ['lib-shipment-details.js','download.js','lib-iedsearch.js']:
+            print('\n===== '+fname+' =====',flush=True)
+            try:
+              u=base+fname
+              req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+              with urllib.request.urlopen(req,timeout=20) as resp: t=resp.read(2000000).decode('utf-8','replace')
+              print('bytes',len(t))
+              for term in ['http','download','file','Shipment','csv','zip','json','solr','api','ajax']:
+                print('TERM',term,'hits',t.lower().count(term.lower()))
+              for m in re.finditer(r'(?i)(?:https?://[^\s"\\x27<>]+|[\w./-]+(?:\.zip|\.csv|\.json)|(?:download|shipment|api|url|solr|endpoint)[^\n;]{0,220})',t):
+                s=t[max(0,m.start()-80):min(len(t),m.end()+100)]
+                print('EXCERPT',s.replace('\n',' ')[:450])
+                if m.start()>30000:break
+            except Exception as e:print('ERROR',repr(e))
+          PY
