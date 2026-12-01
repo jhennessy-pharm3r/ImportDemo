@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Regression checks for source-driven Regulated Materials & Trade Exposure demo."""
+import collections
+import json
+import pathlib
+import re
+
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+def load(path):
+    file=ROOT/path
+    assert file.is_file(),f"Required public source missing: {path}"
+    return json.loads(file.read_text(encoding="utf-8"))
+fac=load("data/stago/facility_registry.json")
+catalogue=load("data/stago/catalogues/product_master.json")
+reg=load("data/stago/regulatory/product_index.json")
+udi=load("data/stago/udi/catalogue.json")
+mat=load("data/regulated/materials_reference.json")
+evidence=load("data/regulated/stago_product_material_evidence.json")
+sources=load("data/regulated/source_registry.json")
+months=[load("data/stago/historical/2016-01.json"),load("data/stago/historical/2026-10.json")]
+assert len(fac["facilities"])==fac["count"]>=41
+feis={str(x["fei"]) for x in fac["facilities"] if x.get("fei")}
+assert len(feis)>=10 and "3005261996" in feis
+assert catalogue["distinct_latest_reference_numbers"]==len(catalogue["products"])>50
+refs=[x["reference_number"] for x in catalogue["products"]]
+assert len(refs)==len(set(refs)),"One row per catalog reference in current materialized master"
+for p in catalogue["products"]:
+    assert len(p["source_pdf_sha256"])==64
+    assert p["source_page"]>0 and p["source_year"] in (2024,2025)
+    assert p["import_shipment_link_status"]=="not_verified"
+# PDF detail table must win over the separate calibration/control summary.
+byref={x["reference_number"]:x for x in catalogue["products"]}
+assert byref["00594"]["product_name"].startswith("Staclot LA 20"),byref["00594"]
+assert byref["00600"]["product_name"]=="Staclot LA",byref["00600"]
+assert byref["00339"]["product_name"].startswith("STA-Staclot DRVV Screen 2")
+assert byref["01139"]["product_name"]=="Pool Norm"
+assert reg["counts"]["distinct_fei_proprietary_name_code_k_combinations"]==len(reg["registered_products"])>300
+assert reg["counts"]["matched_510k_records"]==len(reg["direct_510k"])>=30
+assert udi["matched_distinct_record_keys"]==len(udi["records"])>=150
+ids={m["id"] for m in mat["materials"]}
+assert len(ids)==len(mat["materials"])>=12
+assert evidence["record_count"]==len(evidence["evidence"])>=8
+for e in evidence["evidence"]:
+    assert e["material_id"] in ids
+    assert e["product_reference"] in byref,("Unknown catalogue reference",e["product_reference"])
+    assert e["import_shipment_confirmed"] is False
+    assert e["source_url"].startswith("https://")
+recorded=[e for e in evidence["evidence"] if e["evidence_status"].startswith("documented")]
+assert recorded,"No documented manufacturer source evidence"
+plasma=next(x for x in evidence["evidence"] if x["product_reference"]=="01139")
+assert plasma["material_id"]=="mat-human-plasma" and plasma["evidence_status"]=="documented_presence"
+assert all(not e["evidence_status"].startswith("documented") for e in evidence["evidence"] if e["material_id"]=="mat-russell-viper-venom")
+assert not any(e["material_id"] in ("mat-barbital","mat-sodium-barbital") for e in evidence["evidence"])
+assert all(not item.get("import_shipment_confirmed",False) for item in udi["records"])
+assert len(sources["sources"])>=19
+for s in sources["sources"]:
+    assert s["url"].startswith("https://")
+    if s["status"] in ("not_ingested","pending_validation","pending_bulk_reconciliation"):
+        assert s.get("source_rows") is None,("Incomplete source has fabricated count",s)
+for s in months:
+    assert all(m["crcValidated"] for m in s["source_members"])
+    assert s["counts"]["source_rows_scanned"]==sum(x["rows_scanned"] for x in s["source_members"])
+    assert s["counts"]["confirmed_manufacturer_fei"]==sum(x["confirmed_fei"] for x in s["source_members"])
+    assert s["counts"]["total_matched_and_review_rows"]==sum(x["confirmed_fei"]+x["name_or_filer_review"] for x in s["source_members"])
+    assert s["official_archive_url"].startswith("https://datadashboard.fda.gov/")
+    assert all(len(x["sourceMemberCompressedSha256"])==64 for x in s["source_members"])
+page=(ROOT/"regulated-materials.html").read_text(encoding="utf-8")
+script=(ROOT/"regulated-materials.js").read_text(encoding="utf-8")
+assert "Regulated Materials &amp; Trade Exposure" in page
+assert "regulated-materials.js" in page and "regulated-materials.css" in page
+assert "data/regulated/source_registry.json" in script
+for term in ("overview","company","products","materials","dea","animal","imports","timeline","sources","stago"):
+    assert f'data-tab="{term}"' in page
+assert "countryMap" in script and "hashchange" in script and "popstate" in script
+assert "Product-specific import links" in script and "Not verified" in script
+print(json.dumps({
+    "facilities":len(fac["facilities"]),"known_feis":len(feis),
+    "catalogue_references":len(catalogue["products"]),
+    "UDI_device_ids":len(udi["records"]),
+    "FDA_registered_product_combinations":len(reg["registered_products"]),
+    "510k_records":len(reg["direct_510k"]),
+    "regulated_material_references":len(mat["materials"]),
+    "curated_evidence_relationships":len(evidence["evidence"]),
+    "verified_archive_periods":[x["month"] for x in months],
+    "verified_manufacturer_FEI_line_rows":sum(x["counts"]["confirmed_manufacturer_fei"] for x in months),
+    "source_definitions":len(sources["sources"]),
+    "status":"PASS"
+},indent=2))
