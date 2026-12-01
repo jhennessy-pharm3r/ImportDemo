@@ -6,7 +6,7 @@
 "use strict";
 const host=document.getElementById("tariff-intelligence");
 if(!host)return;
-const esc=v=>String(v??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;',"'" :"&#39;"}[t]));
+const esc=v=>String(v??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'" :"&#39;"}[t]));
 const fmt=n=>Number(n||0).toLocaleString("en-US");
 let catalog=null,search="",chapter="all",limit=30,countrySearch="",sortMode="count",initPromise=null;
 function matrix(){
