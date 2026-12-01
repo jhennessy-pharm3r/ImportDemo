@@ -6,6 +6,7 @@
     products:"data/stago/regulatory/product_index.json",
     udi:"data/stago/udi/catalogue.json",
     catalog:"data/stago/catalogues/product_master.json",
+    sds:"data/stago/sds/index.json",
     materials:"data/regulated/materials_reference.json",
     materialEvidence:"data/regulated/stago_product_material_evidence.json",
     sources:"data/regulated/source_registry.json",
@@ -96,6 +97,7 @@
     const months=[a,b].filter(x=>x&&x.month);
     const confirmed=months.reduce((n,x)=>n+(x.counts?.confirmed_manufacturer_fei||0),0);
     const sourceCount=list("sources","sources").length;
+    const sdsCount=all("sds").unique_catalogue_references;
     const narrative='<div class="card-pad"><h3>What the records establish</h3><ul class="simple-list">'+
       '<li>Current registered devices, 510(k), UDI identifiers and manufacturer catalogue references describe different product identities.</li>'+
       '<li>One Stago product is explicitly described as containing <strong>human plasma</strong> in a commercial product catalogue. Venom and heparin references require contextual review.</li>'+
@@ -163,6 +165,7 @@
     const item=list("catalog","products").find(x=>x.reference_number===state.product);
     if(!item)return '<div class="card-pad">Selected catalogue reference not found in this source version.</div>';
     const ev=list("materialEvidence","evidence").filter(x=>x.product_reference===item.reference_number);
+    const sds=list("sds","records").filter(x=>x.catalogue_reference===item.reference_number);
     const pieces=ev.map(x=>'<div class="evidence '+(x.evidence_status.startsWith("documented")?"":"review")+'"><strong>'+esc(x.product_name)+'</strong>'+pill(x.evidence_status)+
       '<p>'+esc(x.analyst_reason||"")+'</p><p class="tiny">Source: '+esc(x.source_page_label||"")+ " • "+sourceLink(x.source_url,"Original catalogue")+'</p></div>').join("");
     return '<div class="card-pad"><h3>'+esc(item.product_name)+'</h3><div class="summary-facts">'+
@@ -170,6 +173,9 @@
       '<div><small>Publication edition</small><b>'+esc(item.source_year)+'</b></div></div>'+
       '<p class="small">Original manufacturer document, PDF page '+num(item.source_page)+': '+sourceLink(item.source_catalogue_url+"#page="+item.source_page,"View evidence page")+'</p>'+
       '<p class="small">Matched material evidence: '+num(ev.length)+'. No verified import line or HTSUS classification is linked to this commercial reference.</p>'+
+      (sds.length?'<div class="details"><strong>Manufacturer SDS inventory: listed</strong><p>'+num(sds.length)+' dated source-list record(s) mark this kit for SDS lookup. Individual SDS PDFs and their formulation data are not yet downloaded.</p>'+
+      sds.map(x=>'<p class="small">'+esc(x.source_list_revision_date)+' · '+sourceLink(x.source_pdf_url+"#page="+x.source_pdf_page,"SDS inventory reference")+'</p>').join("")+'</div>':
+      '<p class="small">No matching record in the two reviewed manufacturer SDS inventory lists; that does not prove an SDS is unnecessary.</p>')+
       (pieces||'<div class="details"><strong>Composition not established</strong><p>No reviewed IFU/SDS evidence for this product reference. It is not evidence that regulated materials are absent.</p></div>')+'</div>';
   }
   function renderProducts(){
@@ -182,6 +188,11 @@
       '<tr><td><strong>'+esc(r.brand_name||"Brand not provided")+'</strong><small>'+esc(r.company_name||"")+'</small></td>'+
       '<td>'+esc(r.device_identifier||"Not provided")+'<small>'+esc(r.version_model_number||"")+'</small></td>'+
       '<td>'+esc((r.product_codes||[]).join(", "))+'<small>labeler ≠ manufacturing site</small></td></tr>');
+    const sdsRows=list("sds","records").filter(p=>contains([p.catalogue_reference,p.kit_designation,p.source_list_revision_date])).slice(0,110).map(x=>
+      '<tr><td><strong>'+esc(x.kit_designation)+'</strong><small>'+esc(x.company_source_label)+'</small></td>'+
+      '<td>'+pill(x.catalogue_reference,"")+'<small>'+esc(x.source_list_revision_date)+'</small></td>'+
+      '<td>'+pill("SDS list source confirmed","review")+'<small>Ingredient not assessed</small>'+
+      sourceLink(x.source_pdf_url+"#page="+x.source_pdf_page,"Original list")+'</td></tr>');
     const regRows=list("products","registered_products").filter(p=>contains([p.proprietary_name,p.manufacturer_fei,p.fda_product_code,p.k_number])).slice(0,75).map(x=>
       '<tr><td><strong>'+esc(x.proprietary_name)+'</strong><small>'+esc(x.registered_establishment||"")+'</small></td>'+
       '<td>'+esc(x.manufacturer_fei)+'</td><td>'+esc(x.fda_product_code)+'<small>'+esc(x.k_number||"No linked clearance")+'</small></td></tr>');
@@ -196,7 +207,10 @@
       card("FDA UDI labeler products",table(["Brand / labeler","Device identifier / model","FDA product code"],udiRows),
         "Showing up to 90 rows; "+num(devices().length)+" matching identifiers")+
       card("FDA registered device listing rows",table(["Registered proprietary name","Reported manufacturer FEI","FDA product code"],regRows),
-        "Showing up to 75 rows; full distinct combinations available: "+num(list("products","registered_products").length))+'</section>';
+        "Showing up to 75 rows; full distinct combinations available: "+num(list("products","registered_products").length))+'</section>'+
+      '<section style="margin:14px 0">'+card("Manufacturer hazardous-kit SDS discovery queue",
+        table(["Kit designation","Reference and list date","Document status"],sdsRows),
+        num(all("sds").unique_catalogue_references)+" unique references across two dated list PDFs; individual SDSs downloaded: 0")+'</section>';
   }
   function materialEvidenceRows(m){
     const rows=list("materialEvidence","evidence").filter(x=>x.material_id===m.id);
