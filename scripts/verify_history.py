@@ -18,6 +18,8 @@ for period in periods:
     assert sum(x["selectedRows"] for x in m["weeklySources"])==t["selectedRows"]
     for key in ("origins","categories","actions","companyCounts","productCounts"):
         assert sum(d[key].values())==t["selectedRows"],(period,key)
+    assert sum(link[5] for link in d["linkCounts"])==t["selectedRows"],(period,"crossfilter intersections")
+    assert all(len(link)==6 for link in d["linkCounts"])
     for key in ("companyCodeCounts","originCodeCounts","originCompanyCounts"):
         assert sum(x[2] for x in d[key])==t["selectedRows"],(period,key)
     assert sum(1 for key in d["companyCounts"] if key.startswith("FEI:"))==t["FEIs"]
