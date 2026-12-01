@@ -145,7 +145,8 @@
       "source_rows": 393113,
       "matched_rows": 2,
       "evidence_role": "Two original exact-FEI FDA import refusal line records, 2012 and 2026",
-      "limitations": "Four original archive groups verified; legacy 2014–2018 and 2019–2023 requests returned HTTP 404. Alternate public dashboard export timed out without a file. Current charge dictionary resolved all four observed charge IDs; historical text validity and missing refusal periods remain unresolved."
+      "limitations": "Four original archive groups re-downloaded and CRC/SHA-256 verified: 393,113 rows, 2 exact known-FEI observations, 0 exact matches for the 27 candidate FEIs screened. The 2014–2018 and 2019–2023 downloads still returned HTTP 404; legacy interface timed out. Zero applies only to the screened IDs in accessible archives, not missing periods. Later candidates require another screen. The two known-FEI refusals retain all four matched current charge definitions; historical dictionary validity remains unresolved.",
+      "review_records_url": "https://github.com/jhennessy-pharm3r/ImportDemo/blob/main/reports/regulated/legacy-refusal-candidate-audit.json"
     },
     {
       "id": "fda-reg-list",

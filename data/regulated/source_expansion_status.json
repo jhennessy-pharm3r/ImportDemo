@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-01T17:41:08.338703+00:00",
+  "as_of": "2026-12-01T18:45:23.439301+00:00",
   "status": "partial_audit_results",
   "sources": [
     {
@@ -199,6 +199,16 @@
       "review_records_url": "https://github.com/jhennessy-pharm3r/ImportDemo/blob/feature/importdemo-production-readiness/reports/regulated/ifu-sds-public-search.json",
       "references_attempted": 2,
       "original_pdfs_downloaded": 0
+    },
+    {
+      "id": "fda-legacy-refusal-candidate-recheck",
+      "url": "https://www.accessdata.fda.gov/scripts/importrefusals/index.cfm",
+      "status": "partial_verified",
+      "reason": "Four original archive groups re-downloaded and CRC/SHA-256 verified: 393,113 rows, 2 exact known-FEI observations, 0 exact matches for the 27 candidate FEIs screened. The 2014–2018 and 2019–2023 downloads still returned HTTP 404; legacy interface timed out. Zero applies only to the screened IDs in accessible archives, not missing periods. Later candidates require another screen.",
+      "review_records_url": "https://github.com/jhennessy-pharm3r/ImportDemo/blob/main/reports/regulated/legacy-refusal-candidate-audit.json",
+      "candidate_FEIs_screened": 27,
+      "source_rows": 393113,
+      "matched_rows": 0
     }
   ],
   "limitations": "Candidate catalogue extractions are separate jurisdiction/date records, not additions to verified product master. Original PDFs and ZIPs not committed. No undocumented permit, tariff or shipment relationship inferred."
