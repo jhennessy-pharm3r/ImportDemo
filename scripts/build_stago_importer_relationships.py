@@ -76,11 +76,14 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             file=pathlib.Path(tmp)/file_name
             sha,nbytes=download(url,file)
-            count=0;sample_header=None;entries=0;found=[]
+            count=0;sample_header=None;entries=0;found=[];sample_rows=[];related_name_rows=[];registration_values=[]
             for member,crc,header,row in iter_rows(file):
                 if sample_header is None:sample_header=header
                 count+=1
                 if kind=="registration":
+                    if len(sample_rows)<3:sample_rows.append({str(k):str(v)[:90] for k,v in row.items()})
+                    if any(token in str(get(row,"Name")).upper() for token in ("STAGO","TCOAG","DSRV","HEMOSONICS","BIOCYTEX")) and len(related_name_rows)<60:
+                        related_name_rows.append({str(k):str(v)[:200] for k,v in row.items()})
                     number=get(row,"Registration Number","RegistrationNumber")
                     key=get(row,"Registration Key","RegistrationKey")
                     if key:
@@ -121,11 +124,17 @@ def main():
                           "file_id":get(row,"File ID","FileID"),"source_file":file_name})
             archives[kind]={"source_url":url,"sha256":sha,"bytes":nbytes,
                 "rows_processed":count,"matching_rows":len(found),"column_names":sample_header,
-                "source_kind":kind}
+                "source_kind":kind,"source_sample_rows":sample_rows,
+                "name_candidates_in_master":related_name_rows}
             matches[kind]=found
     fetch_source("registration")
     if not reg_keys:
-        raise RuntimeError("None of the verified Stago registration numbers resolved to FDA registration keys")
+        diagnostic={"status":"unresolved_registration_key_mapping",
+          "seed_registration_numbers":list(seed),
+          "registration_source_audit":archives.get("registration"),
+          "safe_next_step":"Inspect actual FDA Registration.zip header and candidate rows; do not invent manufacturer-to-importer relationships."}
+        (OUT/"discovery_diagnostic.json").write_text(json.dumps(diagnostic,indent=2)+"\n",encoding="utf-8")
+        raise RuntimeError("FDA Stago registration key mapping unresolved; see discovery_diagnostic.json")
     for typ in ("non_registered_importers","registered_importers_identified_by_manufacturers","manufacturers_identified_by_importers"):
         fetch_source(typ)
     # Resolve registered importers by native registration key; these
