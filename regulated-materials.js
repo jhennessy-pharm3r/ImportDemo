@@ -13,10 +13,11 @@
     sources:"data/regulated/source_registry.json",
     import2016:"data/stago/historical/2016-01.json",
     import2026:"data/stago/historical/2026-10.json",
+    importLines:"data/regulated/stago_import_lines.json",
     crosswalk:"data/regulated/stago_fda_code_crosswalk.json",
     coverage:"data/stago/historical/coverage.json",
     importer:"data/stago/importer_relationships/normalized.json",
-    refusals:"data/stago/refusals/manifest.json",
+    refusals:"data/stago/refusals/public_evidence.json",
     geodata:"data/geo/countries_110m.geojson",
     recalls:"data/stago/published/recall.json",
     enforcement:"data/stago/published/enforcement.json"
@@ -288,39 +289,50 @@
        '<div class="details"><strong>2006 FDA composition verified</strong><p>K061805 explicitly lists Russell\'s viper venom in the Staclot dRVV reagent family. Exact taxon, provenance and 2025 product formulation remain unverified. '+sourceLink('https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061805.pdf#page=2','FDA 510(k) composition table')+'</p></div>'+ 
        '<div class="details"><strong>Case review required</strong><p>Reptilase enzyme source and bovine/porcine candidate materials still require current IFU/SDS or supplier documentation for species decisions.</p></div></div>')+'</section>';
   }
+  const directLines=()=>list("importLines","confirmed").filter(r=>matchCountry(r.reported_origin_country)&&contains([r.reported_manufacturer_name,r.reported_manufacturer_fei,r.reported_fda_product_code,r.fda_product_code_description,r.fda_entry_doc_line,r.reported_origin_country,r.archive_month]));
+  const reviewLines=()=>list("importLines","review").filter(r=>matchCountry(r.reported_origin_country)&&contains([r.reported_manufacturer_name,r.reported_manufacturer_fei,r.reported_fda_product_code,r.reported_origin_country,r.archive_month]));
   function importOverviewRows(){
     const entries=[all("import2016"),all("import2026")].filter(d=>d.month);
-    return entries.map(d=>'<tr><td><strong>'+esc(d.month)+'</strong><small>'+num(d.counts?.source_rows_scanned)+' full FDA source lines screened</small></td>'+
-      '<td><strong>'+num(d.counts?.confirmed_manufacturer_fei)+'</strong><small>Exact declared manufacturer FEI</small></td>'+
-      '<td>'+num((d.counts?.manufacturer_name_review||0)+(d.counts?.filer_name_review||0))+
+    const confirmed=directLines(),review=reviewLines();
+    return entries.map(d=>'<tr><td><strong>'+esc(d.month)+'</strong><small>'+num(d.counts?.source_rows_scanned)+' source rows scanned (unfiltered month)</small></td>'+
+      '<td><strong>'+num(confirmed.filter(x=>x.archive_month===d.month).length)+'</strong><small>Exact manufacturer FEI; active country/text filters</small></td>'+
+      '<td>'+num(review.filter(x=>x.archive_month===d.month).length)+
       '<small>Name/filer review candidates, not confirmed</small></td>'+
       '<td>'+sourceLink(d.official_archive_url,"Original FDA ZIP")+'</td></tr>');
   }
   function originSummary(){
-    const entries=[all("import2016"),all("import2026")].filter(d=>d.month);
-    const rows=[];
-    for(const d of entries){
-      for(const [country,count] of Object.entries(d.by_reported_origin||{})){
-        if(!matchCountry(country))continue;
-        rows.push({country,month:d.month,count});
-      }
+    const grouped=new Map();
+    for(const record of [...directLines(),...reviewLines()]){
+      const key=(record.archive_month||"")+'|'+(record.reported_origin_country||"Unknown");
+      const prior=grouped.get(key)||{country:record.reported_origin_country||"Unknown",month:record.archive_month,count:0};
+      prior.count+=1;grouped.set(key,prior);
     }
-    rows.sort((a,b)=>b.count-a.count);
+    const rows=[...grouped.values()].sort((a,b)=>b.count-a.count);
     return table(["FDA reported origin","Archive month","Matched and review lines"],rows.map(x=>
        '<tr><td>'+esc(x.country)+'</td><td>'+esc(x.month)+'</td><td>'+num(x.count)+'</td></tr>'),
        "No source line origin matches for selected country.");
   }
   function codesSummary(){
-    const entries=[all("import2016"),all("import2026")].filter(x=>x.month);
-    return entries.flatMap(d=>Object.entries(d.by_fda_product_code||{}).map(([code,count])=>({month:d.month,code,count})))
-      .sort((a,b)=>b.count-a.count).slice(0,45).map(v=>'<tr><td><strong>'+esc(v.code)+'</strong><small>FDA product code, not HTSUS</small></td>'+
+    const grouped=new Map();
+    for(const r of [...directLines(),...reviewLines()]){
+      const code=r.reported_fda_product_code||"Unknown",key=r.archive_month+'|'+code;
+      const prior=grouped.get(key)||{month:r.archive_month,code,count:0};
+      prior.count+=1;grouped.set(key,prior);
+    }
+    return [...grouped.values()].sort((a,b)=>b.count-a.count).slice(0,45).map(v=>'<tr><td><strong>'+esc(v.code)+'</strong><small>FDA product code, not HTSUS</small></td>'+
         '<td>'+esc(v.month)+'</td><td>'+num(v.count)+'</td></tr>');
   }
   function renderImports(){
     const d=all("coverage"),complete=d.verified_month_count;
+    const filtersActive=!!(state.country||state.q);
+    const selected=directLines(),selectedReview=reviewLines();
+    const linkIds=new Set(selected.map(x=>x.evidence_id));
+    const overlapCount=list("crosswalk","links").filter(x=>linkIds.has(x.original_fda_entry_evidence_id)).length;
+    const refused=list("refusals","records").filter(x=>matchCountry(x.manufacturer_country)&&contains([x.establishment_name,x.manufacturer_fei,x.product_description,x.product_code,x.date,x.entry_number]));
+    const blocked=all("refusals").blocked_archive_groups||[];
     return '<section class="kpis">'+kpi("Official monthly archive periods","130","January 2016 to October 2026")+
       kpi("Complete multi-month audit",complete===undefined?"In progress":num(complete)+" / 130","Do not imply full history if any month is missing")+
-      kpi("Manufacturer + FDA code overlaps",num(all("crosswalk").exact_fei_and_product_code_overlap_lines),"Evidence grade D; not SKU-level imports")+
+      kpi("Manufacturer + FDA code overlaps",num(overlapCount),"Evidence grade D; country and text filters, not SKU imports")+
       kpi("HTSUS customs classification","Unverified","FDA product code is not 10-digit HTSUS")+'</section>'+
       '<section style="margin:14px 0">'+card("Verified source-period import cohort",table(
       ["FDA archive","Manufacturer FEI lines","Unreviewed name candidates","Source"],importOverviewRows()),
@@ -336,11 +348,25 @@
         '<p class="small muted">Illustrative classification headings only. Ten-digit code, origin, export location, transaction date, statutory exclusions, other duties and customs declarations are unknown for Stago lines.</p>'+
         '<p>'+sourceLink("https://hts.usitc.gov/","USITC official tariff schedule")+'</p></div>')+
       card("Evidence grades for product-to-import relationships",
-        '<div class="card-pad"><p><strong>'+num(all("crosswalk").exact_fei_and_product_code_overlap_lines)+'</strong> source lines overlap a current FDA registered device code under the same FEI; <strong>zero</strong> identify a specific imported SKU. This is grade D, not grade A or C.</p><ul class="simple-list"><li><strong>A:</strong> directly identified commercial SKU in a shipment — none verified.</li>'+
+        '<div class="card-pad"><p><strong>'+num(overlapCount)+'</strong> source lines overlap a current FDA registered device code under the same FEI; <strong>zero</strong> identify a specific imported SKU. This is grade D, not grade A or C.</p><ul class="simple-list"><li><strong>A:</strong> directly identified commercial SKU in a shipment — none verified.</li>'+
         '<li><strong>B:</strong> direct imported material and reliable company link — none verified.</li>'+
         '<li><strong>C:</strong> strong family-level evidence — requires shipper/product corroboration.</li>'+
         '<li><strong>D:</strong> company/commodity-level FEI association — original FDA code matches only.</li>'+
-        '<li><strong>E:</strong> product-material exposure with no verified shipment — annotated separately.</li></ul></div>')+'</section>';
+        '<li><strong>E:</strong> product-material exposure with no verified shipment — annotated separately.</li></ul></div>')+'</section>'+
+      '<section style="margin:14px 0">'+card("Historical FDA import refusal evidence",
+        table(["FDA refusal date / establishment","Refused FDA product line","Official archive evidence"],
+          refused.map(r=>'<tr><td><strong>'+esc(r.date)+'</strong><small>'+esc(r.establishment_name)+'</small>'+
+            '<small>Manufacturer FEI '+esc(r.manufacturer_fei)+'</small></td><td>'+
+            '<strong>'+esc(r.product_description)+'</strong><small>FDA '+esc(r.product_code)+'</small>'+
+            '<small>Original charge identifiers: '+esc(r.refusal_charge_ids)+'</small></td><td>'+
+            sourceLink(r.source_zip_url,"Original FDA archive")+'<small>Entry '+esc(r.entry_number)+
+            '; document '+esc(r.document_id)+'; line '+esc(r.line_number)+'</small></td></tr>'),
+          "No source-verified refused lines match selected country/text filters. Missing archives are not zero refusals.")+
+          '<div class="card-pad small muted">'+num(all("refusals").verified_source_archive_groups?.length||0)+
+          ' archive groups successfully scanned (2002 onwards); '+num(blocked.length)+' source archive groups blocked'+
+          (blocked.length?' — '+blocked.map(x=>esc(x.period)).join(", "):"")+
+          '. Direct FDA refusal records are not a refusal rate: no corresponding same-period denominator has been established.</div>',
+          "Exact manufacturer-FEI final refusal lines, with source archive and unresolved gaps")+'</section>';
   }
   function timelineRows(){
     const base=list("history","events").map(e=>({date:String(e.year),name:e.entity,description:e.event,type:"corporate",source:e.source}));
@@ -349,7 +375,10 @@
     const recalls=list("recalls","records").map(x=>x.record||{}).map(r=>({date:r.event_date_initiated||"",
       name:r.recalling_firm,description:(r.product_res_number||"")+" · "+(r.product_description||"").slice(0,100),
       type:"FDA device recall",source:"https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm"}));
-    return [...base,...apps,...recalls].filter(x=>contains([x.date,x.name,x.description,x.type]))
+    const refusals=list("refusals","records").filter(x=>matchCountry(x.manufacturer_country))
+      .map(x=>({date:x.date,name:x.establishment_name,description:x.product_description+" (FDA product "+x.product_code+")",
+        type:"FDA import refusal",source:x.source_zip_url}));
+    return [...base,...apps,...recalls,...refusals].filter(x=>contains([x.date,x.name,x.description,x.type]))
       .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,160);
   }
   function renderTimeline(){
@@ -366,7 +395,7 @@
       '<td>'+num(s.source_rows)+'</td><td>'+num(s.matched_rows)+'</td>'+
       '<td>'+sourceLink(s.url,"Official source")+'<small>'+esc(s.limitations||"")+'</small></td></tr>');
     const missing=all("coverage")?.missing_or_failed_months;
-    const blockers=(all("refusals")?.records||[]).filter(x=>x.source_status!=="verified");
+    const blockers=all("refusals").blocked_archive_groups||[];
     return '<section class="kpis">'+kpi("Registered source definitions",num(list("sources","sources").length),"Explicit implementation stages")+
       kpi("FDA multi-month archive status",all("coverage")?.verified_month_count===undefined?"Incomplete":num(all("coverage").verified_month_count)+" / 130","CI outputs, not script existence")+
       kpi("Unverified monthly archives",missing?.length===undefined?"Not measured":num(missing.length),"No inferred zeros for missing periods")+
