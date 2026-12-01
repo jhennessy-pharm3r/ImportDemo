@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "checked_at_utc": "2026-12-01T18:45:01.423160+00:00",
+  "checked_at_utc": "2026-12-01T18:48:57.882955+00:00",
   "public_site": "https://jhennessy-pharm3r.github.io/ImportDemo/",
   "check_type": "HTTP 200 and exact content SHA-256 comparison against checked-out main branch",
   "expected_asset_count": 26,
@@ -8,7 +8,7 @@
   "attempts": [
     {
       "attempt": 1,
-      "checked_at_utc": "2026-12-01T18:44:59.895521+00:00",
+      "checked_at_utc": "2026-12-01T18:48:55.979902+00:00",
       "matched": 26,
       "total": 26
     }
@@ -117,10 +117,10 @@
     {
       "path": "data/regulated/source_registry.json",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/source_registry.json",
-      "local_sha256": "2c8ef91315db65e10a4714477a2048775e3998893ab82c492a1a4da48397f11d",
-      "local_bytes": 24359,
-      "remote_sha256": "2c8ef91315db65e10a4714477a2048775e3998893ab82c492a1a4da48397f11d",
-      "remote_bytes": 24359,
+      "local_sha256": "0be9da78b794091dfe092ccb94fffc92dcb98edf5229c34f0a802f6e78972def",
+      "local_bytes": 24719,
+      "remote_sha256": "0be9da78b794091dfe092ccb94fffc92dcb98edf5229c34f0a802f6e78972def",
+      "remote_bytes": 24719,
       "http_status": 200,
       "match": true
     },
@@ -147,10 +147,10 @@
     {
       "path": "data/regulated/source_expansion_status.json",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/source_expansion_status.json",
-      "local_sha256": "9a93ce2b49c59865c342caababab07499d09b915b97b85a2e7313b2650c2c858",
-      "local_bytes": 11444,
-      "remote_sha256": "9a93ce2b49c59865c342caababab07499d09b915b97b85a2e7313b2650c2c858",
-      "remote_bytes": 11444,
+      "local_sha256": "6b94d1d750b1b3e6bcb8663c15bf32c88b1743dbe106151a961298bb14691a3a",
+      "local_bytes": 12263,
+      "remote_sha256": "6b94d1d750b1b3e6bcb8663c15bf32c88b1743dbe106151a961298bb14691a3a",
+      "remote_bytes": 12263,
       "http_status": 200,
       "match": true
     },
