@@ -1,0 +1,34 @@
+{
+  "as_of": "2026-12-01T18:45:20.376801+00:00",
+  "month": "2021-07",
+  "url": "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2021-07.zip",
+  "status": "persistent_original_source_crc_failure",
+  "attempts": [
+    {
+      "attempt": 1,
+      "archive_sha256": "81b69d014b7030d23e22e47313045b04f72d6765f3a58bc68f57d66cafc8a7f8",
+      "archive_bytes": 129813887,
+      "download_headers": {
+        "Content-Length": "129813887",
+        "Content-Type": "application/x-zip-compressed",
+        "ETag": "\"71f7376555ddb1:0\"",
+        "Last-Modified": "Thu, 02 Jan 2025 20:29:29 GMT"
+      },
+      "status": "source_or_validation_failed",
+      "error": "BadZipFile: Bad CRC-32 for file 'WEEK - 30.csv'"
+    },
+    {
+      "attempt": 2,
+      "archive_sha256": "81b69d014b7030d23e22e47313045b04f72d6765f3a58bc68f57d66cafc8a7f8",
+      "archive_bytes": 129813887,
+      "download_headers": {
+        "Content-Length": "129813887",
+        "Content-Type": "application/x-zip-compressed",
+        "ETag": "\"71f7376555ddb1:0\"",
+        "Last-Modified": "Thu, 02 Jan 2025 20:29:29 GMT"
+      },
+      "status": "source_or_validation_failed",
+      "error": "BadZipFile: Bad CRC-32 for file 'WEEK - 30.csv'"
+    }
+  ]
+}
