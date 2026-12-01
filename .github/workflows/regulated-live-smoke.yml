@@ -1,0 +1,64 @@
+name: Verify live ImportDemo Pages assets against committed source
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/regulated-live-smoke.yml
+      - scripts/verify_regulated_live.py
+  workflow_run:
+    workflows: ["Validate and deploy ImportDemo"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: regulated-live-smoke
+  cancel-in-progress: false
+jobs:
+  production-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check public Pages against exact checked-out original assets
+        run: |
+          set +e
+          python -u scripts/verify_regulated_live.py
+          STATUS=$?
+          set -e
+          echo "Pages smoke script returned $STATUS; report is retained even on failure"
+      - name: Publish live website byte-integrity report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: importdemo-regulated-live-pages-smoke
+          path: reports/qa/regulated_live_smoke.json
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Commit measured live Pages status to main without retriggering deployment
+        if: always()
+        run: |
+          if [ ! -f reports/qa/regulated_live_smoke.json ]; then
+            echo 'No live smoke report could be written'
+            exit 1
+          fi
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/qa/regulated_live_smoke.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'qa: measured public GitHub Pages live asset SHA verification'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+      - name: Require all live files to match checked-out source SHA-256
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open('reports/qa/regulated_live_smoke.json'))
+          assert d['expected_asset_count']>=12
+          assert d['status']=='PASS', 'Public Pages unverified: '+str([(x['path'],x.get('http_status')) for x in d['assets'] if not x['match']])
+          assert d['matching_asset_count']==d['expected_asset_count']
+          print('LIVE DEPLOYMENT MATCHED',d['matching_asset_count'],'public assets')
+          PY
