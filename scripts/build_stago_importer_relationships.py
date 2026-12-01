@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""FDA official medical-device manufacturer-to-importer declarations for Stago.
+
+Downloads all three FDA public relationship ZIPs plus the registration master.
+Joins by registration KEY, preserving the reported relationship type and
+original source. Declarations do not prove a physical import shipment.
+"""
+import csv
+import datetime as dt
+import hashlib
+import io
+import json
+import pathlib
+import re
+import tempfile
+import urllib.request
+import zipfile
+
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+REG=ROOT/"data/stago/regulatory/registrationlisting.json"
+OUT=ROOT/"data/stago/importer_relationships"
+HOST="https://www.accessdata.fda.gov/premarket/ftparea/"
+SOURCES={
+ "registration":"Registration.zip",
+ "non_registered_importers":"Non_Reg_Imp_ID_by_Manu.zip",
+ "manufacturers_identified_by_importers":"Manu_ID_by_Imp.zip",
+ "registered_importers_identified_by_manufacturers":"Reg_Imp_ID_by_Manu.zip"
+}
+def normalized_key(v):return re.sub(r"[^a-z0-9]","",str(v).lower())
+def get(r,*aliases):
+    table={normalized_key(x):v.strip() if isinstance(v,str) else v for x,v in r.items() if x}
+    for alias in aliases:
+        if normalized_key(alias) in table:return table[normalized_key(alias)]
+    return ""
+def download(url,target):
+    h=hashlib.sha256()
+    req=urllib.request.Request(url,headers={"User-Agent":"Pharm3r ImportDemo official FDA registered importer relationships"})
+    with urllib.request.urlopen(req,timeout=180) as res,target.open("wb") as f:
+        if res.status!=200:raise RuntimeError("Source HTTP "+str(res.status))
+        while True:
+            piece=res.read(512*1024)
+            if not piece:break
+            f.write(piece);h.update(piece)
+    return h.hexdigest(),target.stat().st_size
+def iter_rows(file):
+    with zipfile.ZipFile(file) as z:
+        members=[x for x in z.infolist() if not x.is_dir() and
+                 x.filename.lower().endswith((".txt",".csv",".psv"))]
+        if not members:raise ValueError("Missing pipe-separated FDA text in "+str(file))
+        for m in members:
+            with z.open(m) as inp:
+                header=inp.readline().decode("utf-8-sig","replace")
+                delimiter="|" if "|" in header else "\t" if "\t" in header else ","
+                # Need rewind for DictReader to own the header.
+                inp.seek(0)
+                reader=csv.DictReader(io.TextIOWrapper(inp,encoding="utf-8-sig",errors="replace",newline=""),delimiter=delimiter)
+                if not reader.fieldnames or len(reader.fieldnames)<2:
+                    raise ValueError("Unrecognized header "+m.filename)
+                for row in reader:
+                    yield m.filename, m.CRC, reader.fieldnames, row
+def main():
+    src=json.loads(REG.read_text(encoding="utf-8"))["records"]
+    seed={}
+    for x in src:
+        info=x.get("record",{}).get("registration") or {}
+        n=str(info.get("registration_number") or "").strip()
+        if n:
+            seed[n]={"fei":str(info.get("fei_number") or x.get("fei") or ""),
+                     "name":info.get("name"),"country":info.get("iso_country_code")}
+    if not seed:raise ValueError("No FDA Stago registration numbers available")
+    OUT.mkdir(parents=True,exist_ok=True)
+    archives={}
+    matches={};reg_keys=set();registration_by_key={};fda_rows={}
+    def fetch_source(kind):
+        file_name=SOURCES[kind];url=HOST+file_name
+        with tempfile.TemporaryDirectory() as tmp:
+            file=pathlib.Path(tmp)/file_name
+            sha,nbytes=download(url,file)
+            count=0;sample_header=None;entries=0;found=[]
+            for member,crc,header,row in iter_rows(file):
+                if sample_header is None:sample_header=header
+                count+=1
+                if kind=="registration":
+                    number=get(row,"Registration Number","RegistrationNumber")
+                    key=get(row,"Registration Key","RegistrationKey")
+                    if number in seed and key:
+                        reg_keys.add(key)
+                        registration_by_key[key]={"registration_key":key,"registration_number":number,
+                            "fei":seed[number]["fei"],"establishment_name":get(row,"Name") or seed[number]["name"]}
+                        found.append(registration_by_key[key])
+                elif kind=="non_registered_importers":
+                    key=get(row,"Establishment Registration Key","EstablishmentRegistrationKey")
+                    if key in reg_keys:
+                        found.append({"source_relationship_type":"non_registered_importer_identified_by_manufacturer",
+                            "manufacturer_registration_key":key,
+                            "manufacturer_fei":registration_by_key[key]["fei"],
+                            "importer_name":get(row,"Business Name","BusinessName"),
+                            "importer_country":get(row,"Country"),
+                            "importer_address":get(row,"Address Line 1","AddressLine1"),
+                            "importer_state":get(row,"State"),"source_file":file_name,"fda_record_id":get(row,"Importer Address ID","ImporterAddressID"),
+                            "file_id":get(row,"File ID","FileID")})
+                elif kind=="registered_importers_identified_by_manufacturers":
+                    key=get(row,"Establishment Registration Key","EstablishmentRegistrationKey")
+                    if key in reg_keys:
+                        found.append({"source_relationship_type":"registered_importer_identified_by_manufacturer",
+                          "manufacturer_registration_key":key,
+                          "manufacturer_fei":registration_by_key[key]["fei"],
+                          "importer_registration_key":get(row,"Importer Registration Key","ImporterRegistrationKey"),
+                          "file_id":get(row,"File ID","FileID"),"source_file":file_name})
+                elif kind=="manufacturers_identified_by_importers":
+                    manufacturer_key=get(row,"Manufacturer Registration Key","ManufacturerRegistrationKey")
+                    if manufacturer_key in reg_keys:
+                        found.append({"source_relationship_type":"manufacturer_identified_by_importer",
+                          "manufacturer_registration_key":manufacturer_key,
+                          "manufacturer_fei":registration_by_key[manufacturer_key]["fei"],
+                          "importer_registration_key":get(row,"Registration Key","RegistrationKey"),
+                          "file_id":get(row,"File ID","FileID"),"source_file":file_name})
+            archives[kind]={"source_url":url,"sha256":sha,"bytes":nbytes,
+                "rows_processed":count,"matching_rows":len(found),"column_names":sample_header,
+                "source_kind":kind}
+            matches[kind]=found
+    fetch_source("registration")
+    if not reg_keys:
+        raise RuntimeError("None of the verified Stago registration numbers resolved to FDA registration keys")
+    for typ in ("non_registered_importers","registered_importers_identified_by_manufacturers","manufacturers_identified_by_importers"):
+        fetch_source(typ)
+    # Resolve registered importers by native registration key; these
+    # may be unrelated companies and require direct registration master lookup.
+    for typ in ("registered_importers_identified_by_manufacturers","manufacturers_identified_by_importers"):
+        for relation in matches[typ]:
+            importer_key=relation.get("importer_registration_key")
+            relation["importer_identity_status"]="registration_key_unresolved"
+            # Current pipeline intentionally does not assert importer legal names
+            # without a confirmed registration-key join.
+    observed=sum(len(matches[typ]) for typ in matches if typ!="registration")
+    output={"as_of":dt.datetime.now(dt.timezone.utc).isoformat(),
+        "source":"FDA official establishment registration / manufacturer-importer relationship ZIPs",
+        "source_catalogue":"https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/establishment-registration-and-medical-device-listing-files-download",
+        "source_manifest":archives,
+        "seed_fda_registration_numbers":len(seed),"matched_registration_keys":len(reg_keys),
+        "confirmed_registration_key_matches":matches["registration"],
+        "relationships":{k:v for k,v in matches.items() if k!="registration"},
+        "relationship_rows":observed,
+        "limitations":[
+          "Declared relationships are NOT direct shipment or confirmed importer-of-record evidence",
+          "Nonregistered importer names are reported by a manufacturer and require validation",
+          "Registered importer identity is unresolved until separate registration-key join",
+          "Regulatory relationship may differ by product, file ID and reporting period",
+          "Source snapshot does not independently provide a full relationship valid-time history",
+          "No relationship to a DEA-controlled material or tariff is inferred"]}
+    (OUT/"manifest.json").write_text(json.dumps({k:v for k,v in output.items() if k not in ("relationships","confirmed_registration_key_matches")},indent=2)+"\n",encoding="utf-8")
+    (OUT/"relationships.json").write_text(json.dumps(output,indent=2)+"\n",encoding="utf-8")
+    print("FDA registered Stago FEIs:",len(reg_keys),"FDA declared importer link rows:",observed,flush=True)
+if __name__=="__main__":main()
