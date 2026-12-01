@@ -79,7 +79,7 @@ async function loadPeriod(period){
  if(data.edgeCache.has(period))return data.edgeCache.get(period);
  const task=(async()=>{
   let doc=await requestJson(prefix+period+".json",true);
-  if(!doc&&period===PERIOD)doc=await loadOctoberFallback();
+  if(period===PERIOD&&(!doc||!Array.isArray(doc.linkCounts)))doc=await loadOctoberFallback();
   if(!doc||!Array.isArray(doc.linkCounts)||!doc.totals?.selectedRows)throw Error("No reconciled FDA archive data for "+period);
   const sum=doc.linkCounts.reduce((n,x)=>n+Number(x[5]||0),0);
   if(sum!==doc.totals.selectedRows)throw Error("Refusing inconsistent archive "+period+" ("+sum+" vs "+doc.totals.selectedRows+")");
@@ -90,7 +90,7 @@ async function loadPeriod(period){
  try{return await task}finally{data.edgeCache.delete(period)}
 }
 function getAvailable(){
- return (data.overview?.archivePeriods||[]).map(x=>x.period).filter(x=>/^\d{4}-\d{2}$/.test(x)).sort();
+ return (data.overview?.crossfilterReady?data.overview.archivePeriods:[]).map(x=>x.period).filter(x=>/^\d{4}-\d{2}$/.test(x)).sort();
 }
 async function ensurePeriod(){
  let periods=filters.period==="all"?getAvailable():[filters.period];
