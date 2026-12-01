@@ -1,0 +1,51 @@
+{
+  "source": "FDA official import refusal archives",
+  "status": "success",
+  "exit_code": 0,
+  "log_tail": "2002-2006 verified rows 91411 matched 0 \n2007-2010 verified rows 68110 matched 0 \n2011-2013 verified rows 129639 matched 1 \n2014-2018 blocked rows 0 matched 0 HTTPError: HTTP Error 404: Not Found\n2019-2023 blocked rows 0 matched 0 HTTPError: HTTP Error 404: Not Found\n2024-present verified rows 103953 matched 1 \n",
+  "note": "Blocked FDA source does not establish zero refusals",
+  "archive_results": [
+    {
+      "group": "2002-2006",
+      "source_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2002-2006.zip",
+      "source_status": "verified",
+      "matched": 0,
+      "error": null
+    },
+    {
+      "group": "2007-2010",
+      "source_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2007-2010.zip",
+      "source_status": "verified",
+      "matched": 0,
+      "error": null
+    },
+    {
+      "group": "2011-2013",
+      "source_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2011-2013.zip",
+      "source_status": "verified",
+      "matched": 1,
+      "error": null
+    },
+    {
+      "group": "2014-2018",
+      "source_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2014-2018.zip",
+      "source_status": "blocked",
+      "matched": 0,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "group": "2019-2023",
+      "source_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2019-2023.zip",
+      "source_status": "blocked",
+      "matched": 0,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "group": "2024-present",
+      "source_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2024-present.zip",
+      "source_status": "verified",
+      "matched": 1,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "generated_at": "2026-12-01T16:20:30.597946+00:00",
+  "source_portal": "https://www.accessdata.fda.gov/scripts/importrefusals/index.cfm",
+  "records": [
+    {
+      "archive_group": "2002-2006",
+      "source_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2002-2006.zip",
+      "source_status": "verified",
+      "source_rows": 91411,
+      "matched_lines": 0,
+      "match_types": {},
+      "members": [
+        {
+          "filename": "REFUSAL_ENTRY_2002_2006.csv",
+          "source_rows": 91411,
+          "matched_lines": 0,
+          "zip_member_crc32": "8b9dfd48",
+          "fieldnames": [
+            "MFG_FIRM_FEI_NUM",
+            "LGL_NAME",
+            "LINE1_ADRS",
+            "LINE2_ADRS",
+            "CITY_NAME",
+            "PROVINCE_STATE",
+            "ISO_CNTRY_CODE",
+            "PRODUCT_CODE",
+            "REFUSAL_DATE",
+            "DISTRICT",
+            "ENTRY_NUM",
+            "RFRNC_DOC_ID",
+            "LINE_NUM",
+            "LINE_SFX_ID",
+            "FDA_SAMPLE_ANALYSIS",
+            "PRIVATE_LAB_ANALYSIS",
+            "REFUSAL_CHARGES",
+            "PRDCT_CODE_DESC_TEXT"
+          ],
+          "column_mapping": {
+            "manufacturer_fei": "MFG_FIRM_FEI_NUM",
+            "manufacturer_name": "LGL_NAME",
+            "shipper_name": null,
+            "importer_name": null,
+            "entry_number": "ENTRY_NUM",
+            "doc_number": "RFRNC_DOC_ID",
+            "line_number": "LINE_NUM",
+            "line_suffix": "LINE_SFX_ID",
+            "refusal_date": "REFUSAL_DATE",
+            "product_code": "PRODUCT_CODE",
+            "product_description": "PRDCT_CODE_DESC_TEXT",
+            "refusal_charges": "REFUSAL_CHARGES",
+            "reported_country": "ISO_CNTRY_CODE"
+          }
+        }
+      ],
+      "source_zip_sha256": "443c6bdb027cee14e85ce57e5f78e765e05ead8c693bea332f6bb9587d46e2f2",
+      "matched_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_group": "2007-2010",
+      "source_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2007-2010.zip",
+      "source_status": "verified",
+      "source_rows": 68110,
+      "matched_lines": 0,
+      "match_types": {},
+      "members": [
+        {
+          "filename": "REFUSAL_ENTRY_2007_2010.csv",
+          "source_rows": 68110,
+          "matched_lines": 0,
+          "zip_member_crc32": "95dcd705",
+          "fieldnames": [
+            "MFG_FIRM_FEI_NUM",
+            "LGL_NAME",
+            "LINE1_ADRS",
+            "LINE2_ADRS",
+            "CITY_NAME",
+            "PROVINCE_STATE",
+            "ISO_CNTRY_CODE",
+            "PRODUCT_CODE",
+            "REFUSAL_DATE",
+            "DISTRICT",
+            "ENTRY_NUM",
+            "RFRNC_DOC_ID",
+            "LINE_NUM",
+            "LINE_SFX_ID",
+            "FDA_SAMPLE_ANALYSIS",
+            "PRIVATE_LAB_ANALYSIS",
+            "REFUSAL_CHARGES",
+            "PRDCT_CODE_DESC_TEXT"
+          ],
+          "column_mapping": {
+            "manufacturer_fei": "MFG_FIRM_FEI_NUM",
+            "manufacturer_name": "LGL_NAME",
+            "shipper_name": null,
+            "importer_name": null,
+            "entry_number": "ENTRY_NUM",
+            "doc_number": "RFRNC_DOC_ID",
+            "line_number": "LINE_NUM",
+            "line_suffix": "LINE_SFX_ID",
+            "refusal_date": "REFUSAL_DATE",
+            "product_code": "PRODUCT_CODE",
+            "product_description": "PRDCT_CODE_DESC_TEXT",
+            "refusal_charges": "REFUSAL_CHARGES",
+            "reported_country": "ISO_CNTRY_CODE"
+          }
+        }
+      ],
+      "source_zip_sha256": "50e5b988e5a9bef44087691232365e50ba67c2da55b9f45de706cb4ac40b988c",
+      "matched_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_group": "2011-2013",
+      "source_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2011-2013.zip",
+      "source_status": "verified",
+      "source_rows": 129639,
+      "matched_lines": 1,
+      "match_types": {
+        "confirmed_manufacturer_fei": 1
+      },
+      "members": [
+        {
+          "filename": "REFUSAL_ENTRY_2011_2013.csv",
+          "source_rows": 129639,
+          "matched_lines": 1,
+          "zip_member_crc32": "251dadc5",
+          "fieldnames": [
+            "MFG_FIRM_FEI_NUM",
+            "LGL_NAME",
+            "LINE1_ADRS",
+            "LINE2_ADRS",
+            "CITY_NAME",
+            "PROVINCE_STATE",
+            "ISO_CNTRY_CODE",
+            "PRODUCT_CODE",
+            "REFUSAL_DATE",
+            "DISTRICT",
+            "ENTRY_NUM",
+            "RFRNC_DOC_ID",
+            "LINE_NUM",
+            "LINE_SFX_ID",
+            "FDA_SAMPLE_ANALYSIS",
+            "PRIVATE_LAB_ANALYSIS",
+            "REFUSAL_CHARGES",
+            "PRDCT_CODE_DESC_TEXT"
+          ],
+          "column_mapping": {
+            "manufacturer_fei": "MFG_FIRM_FEI_NUM",
+            "manufacturer_name": "LGL_NAME",
+            "shipper_name": null,
+            "importer_name": null,
+            "entry_number": "ENTRY_NUM",
+            "doc_number": "RFRNC_DOC_ID",
+            "line_number": "LINE_NUM",
+            "line_suffix": "LINE_SFX_ID",
+            "refusal_date": "REFUSAL_DATE",
+            "product_code": "PRODUCT_CODE",
+            "product_description": "PRDCT_CODE_DESC_TEXT",
+            "refusal_charges": "REFUSAL_CHARGES",
+            "reported_country": "ISO_CNTRY_CODE"
+          }
+        }
+      ],
+      "source_zip_sha256": "5fa927c5e8702772b4584495c75685081f58175697f705e49e90539a01f05638",
+      "matched_rows_sha256": "ff231615282c883384e8947ca9163b8f1e58ad6bd9ae1870ae8f6a503da023bd"
+    },
+    {
+      "archive_group": "2014-2018",
+      "source_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2014-2018.zip",
+      "source_status": "blocked",
+      "source_rows": 0,
+      "matched_lines": 0,
+      "match_types": {},
+      "members": [],
+      "source_zip_sha256": null,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "archive_group": "2019-2023",
+      "source_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2019-2023.zip",
+      "source_status": "blocked",
+      "source_rows": 0,
+      "matched_lines": 0,
+      "match_types": {},
+      "members": [],
+      "source_zip_sha256": null,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "archive_group": "2024-present",
+      "source_url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2024-present.zip",
+      "source_status": "verified",
+      "source_rows": 103953,
+      "matched_lines": 1,
+      "match_types": {
+        "confirmed_manufacturer_fei": 1
+      },
+      "members": [
+        {
+          "filename": "REFUSAL_ENTRY_2024-Oct2026.csv",
+          "source_rows": 103953,
+          "matched_lines": 1,
+          "zip_member_crc32": "87d108f3",
+          "fieldnames": [
+            "MFG_FIRM_FEI_NUM",
+            "LGL_NAME",
+            "LINE1_ADRS",
+            "LINE2_ADRS",
+            "CITY_NAME",
+            "PROVINCE_STATE",
+            "ISO_CNTRY_CODE",
+            "PRODUCT_CODE",
+            "REFUSAL_DATE",
+            "DISTRICT",
+            "ENTRY_NUM",
+            "RFRNC_DOC_ID",
+            "LINE_NUM",
+            "LINE_SFX_ID",
+            "FDA_SAMPLE_ANALYSIS",
+            "PRIVATE_LAB_ANALYSIS",
+            "REFUSAL_CHARGES",
+            "PRDCT_CODE_DESC_TEXT"
+          ],
+          "column_mapping": {
+            "manufacturer_fei": "MFG_FIRM_FEI_NUM",
+            "manufacturer_name": "LGL_NAME",
+            "shipper_name": null,
+            "importer_name": null,
+            "entry_number": "ENTRY_NUM",
+            "doc_number": "RFRNC_DOC_ID",
+            "line_number": "LINE_NUM",
+            "line_suffix": "LINE_SFX_ID",
+            "refusal_date": "REFUSAL_DATE",
+            "product_code": "PRODUCT_CODE",
+            "product_description": "PRDCT_CODE_DESC_TEXT",
+            "refusal_charges": "REFUSAL_CHARGES",
+            "reported_country": "ISO_CNTRY_CODE"
+          }
+        }
+      ],
+      "source_zip_sha256": "3600b9473c27352272a1abb58593331681cda5f3bf6260fdd5438212e33b164a",
+      "matched_rows_sha256": "d5f15c578a83ca5c1245a2e0ba8149968ee5212750f447ff7cdcaf824b5cae8d"
+    }
+  ],
+  "verified_groups": 4,
+  "blocked_groups": 2,
+  "matches_confirmed_fei": 2,
+  "matches_name_review": 0,
+  "important": "A blocked or unavailable source is NOT zero refusals. A refusal-rate percentage requires matched same-period import denominator."
+}
