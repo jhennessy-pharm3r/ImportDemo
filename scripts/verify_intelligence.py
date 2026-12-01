@@ -39,5 +39,16 @@ carefusion=[x for x in companies if x["fei"]=="3004932373"]
 assert len(carefusion)==1 and carefusion[0]["count"]==19579
 code=[x for x in products if x["code"]=="62HBK99"]
 assert len(code)==1 and code[0]["count"]==10938
+labels=json.loads((root/"data/marketed_product_examples.json").read_text(encoding="utf-8"))
+assert labels["source"].startswith("U.S. National Library")
+known_ids={c["id"] for c in companies}
+known_codes={p["code"] for p in products}
+for record in labels["records"]:
+    assert record["companyId"] in known_ids
+    assert record["fdaCodeHint"] in known_codes
+    assert record["productNdc"] and record["ingredients"]
+    assert record["url"].startswith("https://dailymed.nlm.nih.gov/")
+    assert record["companyMatch"] and ("not" in record["companyMatch"].lower() or "NOT" in record["companyMatch"])
+assert any(r["productNdc"]=="65174-880" and r["application"]=="NDA021305" for r in labels["records"])
 print("PASS: company/product indexes, 32 shards, all source intersections, no sample-derived edges")
 print("COMPANY_PRODUCT_VERIFIED",json.dumps({k:manifest[k] for k in ("totalFDAProductLineRecords","uniqueFeis","companyEntities","fdaProductCodes","observedCompanyProductOriginDispositionWeekGroups")}))
