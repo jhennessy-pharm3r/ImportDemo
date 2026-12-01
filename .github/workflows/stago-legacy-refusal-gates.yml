@@ -1,0 +1,49 @@
+name: Audit original FDA legacy refusal controls and candidate FEI history
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/stago-legacy-refusal-gates.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FDA_IRR_TEMP: /tmp/stago-legacy-refusal
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Inspect actual official legacy report and visible archive links
+        run: node scripts/audit_stago_legacy_refusal_controls.mjs
+      - name: Audit original refusal CSV ZIPs and exact candidate FEIs
+        run: python -u scripts/audit_stago_legacy_refusal_candidates.py
+      - name: Retain measured official-source attempts and candidate records
+        run: |
+          git config user.name 'Pharm3r evidence audit'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/regulated/legacy-refusal-recovery-controls.json reports/regulated/legacy-refusal-candidate-audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: measured original FDA legacy refusal recovery and historical candidate FEI screen'
+          for attempt in $(seq 1 8); do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legacy-fda-refusal-source-audit
+          path: reports/regulated/legacy-refusal-*.json
+          if-no-files-found: error
+      - name: Require complete archive acquisition
+        run: python -c 'import json; d=json.load(open("reports/regulated/legacy-refusal-candidate-audit.json")); assert not d["blocked_groups"], d["blocked_groups"]'
