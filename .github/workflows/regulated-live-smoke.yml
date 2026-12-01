@@ -8,6 +8,7 @@ on:
   workflow_run:
     workflows: ["Validate and deploy ImportDemo"]
     types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   production-assets:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

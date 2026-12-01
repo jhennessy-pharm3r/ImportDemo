@@ -1,0 +1,205 @@
+{
+  "as_of": "2026-12-01T17:41:08.338703+00:00",
+  "status": "partial_audit_results",
+  "sources": [
+    {
+      "id": "drap",
+      "url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
+      "final_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
+      "http_status": 200,
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "source_bytes": 3331352,
+      "pages": 227,
+      "text_pages": 227,
+      "status": "downloaded_hashed_text_audited",
+      "rows_passing_bounded_text_check": 22,
+      "limitations": "Nearby text markers corroborate source identity, not independent semantic re-review of each relationship."
+    },
+    {
+      "id": "dea",
+      "url": "https://www.deadiversion.usdoj.gov/schedules/exempt/exempt_chemlist.pdf",
+      "final_url": "https://www.deadiversion.usdoj.gov/schedules/exempt/exempt_chemlist.pdf",
+      "http_status": 200,
+      "source_sha256": "16ba94846d8cf634bd129e007c93fc1d032f78008ed43c5075b2f214acfa26b8",
+      "source_bytes": 4474945,
+      "pages": 253,
+      "text_pages": 253,
+      "status": "downloaded_hashed_text_audited",
+      "manufacturer_name_screen": {
+        "stago": [],
+        "tcoag": [],
+        "biocytex": [],
+        "diagnostica stago": []
+      },
+      "limitations": "Name-screen only; scanned text, other legal names, formulations and exemptions after list cutoff may be missed. No product-specific exemption determination."
+    },
+    {
+      "id": "pool-norm",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf14/K142132.pdf",
+      "final_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf14/K142132.pdf",
+      "http_status": 200,
+      "source_sha256": "0a37d5d83f0970835e0b89ff0ab134c23967c335844d014514ecc37d3be42eea",
+      "source_bytes": 156624,
+      "pages": 7,
+      "text_pages": 7,
+      "status": "downloaded_hashed_text_audited",
+      "pool_norm_name_pages": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "human_plasma_context_pages": [
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "version": 2019,
+      "source_url": "https://www.stago-us.com/sites/stago_us/files/2022-12/2019_USProduct_Catalog_lowres.pdf",
+      "source_pdf_sha256": "5655efc7656c2c732b5f694508df0a0662d1e5d253d092fbe1dcb5a52a31b0a4",
+      "source_pdf_bytes": 8195528,
+      "pages_scanned": 74,
+      "pages_with_detected_product_refs": 42,
+      "raw_product_reference_candidates": 198,
+      "unique_product_reference_name_pairs": 144,
+      "table_parse_candidate_rows": 198,
+      "fallback_text_candidate_rows": 0,
+      "extraction_limitations": "Automatic detection can miss or misread catalog rows; validate against source pages before asserting full product catalogue coverage",
+      "jurisdiction": "US",
+      "status": "candidate_extraction_complete_not_verified_master",
+      "id": "us-2019",
+      "url": "https://www.stago-us.com/sites/stago_us/files/2022-12/2019_USProduct_Catalog_lowres.pdf",
+      "conflict_count": 6,
+      "review_records_url": "https://github.com/jhennessy-pharm3r/ImportDemo/blob/feature/importdemo-production-readiness/reports/regulated/source-expansion/us-2019.json",
+      "limitations": "144 edition-specific reference/name candidates; 6 ambiguous name observations. Machine extraction; manual source-page review required. Not added to verified master."
+    },
+    {
+      "version": 2022,
+      "source_url": "https://webca.stago.com/sites/stago_ca/files/2022-12/Catalogue-Stago-English-2022.pdf",
+      "source_pdf_sha256": "9a103e45b37912340b8ecdb8a9b4d1eb54ff6bb6818ab53dc96f64265eaf0965",
+      "source_pdf_bytes": 5502508,
+      "pages_scanned": 76,
+      "pages_with_detected_product_refs": 41,
+      "raw_product_reference_candidates": 214,
+      "unique_product_reference_name_pairs": 141,
+      "table_parse_candidate_rows": 179,
+      "fallback_text_candidate_rows": 35,
+      "extraction_limitations": "Automatic detection can miss or misread catalog rows; validate against source pages before asserting full product catalogue coverage",
+      "jurisdiction": "CA",
+      "status": "candidate_extraction_complete_not_verified_master",
+      "id": "ca-2022",
+      "url": "https://webca.stago.com/sites/stago_ca/files/2022-12/Catalogue-Stago-English-2022.pdf",
+      "conflict_count": 0,
+      "review_records_url": "https://github.com/jhennessy-pharm3r/ImportDemo/blob/feature/importdemo-production-readiness/reports/regulated/source-expansion/ca-2022.json",
+      "limitations": "141 edition-specific reference/name candidates; 0 ambiguous name observations. Machine extraction; manual source-page review required. Not added to verified master."
+    },
+    {
+      "version": 2025,
+      "source_url": "https://webca.stago.com/sites/stago_ca/files/2025-04/SCL%20Product%20Catalog_0.pdf",
+      "source_pdf_sha256": "6770aa7451821724fe112bfdfff9f8e706adcfc826ff89fb82999a8744b36341",
+      "source_pdf_bytes": 14283619,
+      "pages_scanned": 55,
+      "pages_with_detected_product_refs": 35,
+      "raw_product_reference_candidates": 196,
+      "unique_product_reference_name_pairs": 132,
+      "table_parse_candidate_rows": 182,
+      "fallback_text_candidate_rows": 14,
+      "extraction_limitations": "Automatic detection can miss or misread catalog rows; validate against source pages before asserting full product catalogue coverage",
+      "jurisdiction": "CA",
+      "status": "candidate_extraction_complete_not_verified_master",
+      "id": "ca-2025",
+      "url": "https://webca.stago.com/sites/stago_ca/files/2025-04/SCL%20Product%20Catalog_0.pdf",
+      "conflict_count": 0,
+      "review_records_url": "https://github.com/jhennessy-pharm3r/ImportDemo/blob/feature/importdemo-production-readiness/reports/regulated/source-expansion/ca-2025.json",
+      "limitations": "132 edition-specific reference/name candidates; 0 ambiguous name observations. Machine extraction; manual source-page review required. Not added to verified master."
+    },
+    {
+      "version": 2022,
+      "source_url": "https://webit.stago.com/sites/stago_it/files/2023-01/Catalogue-Stago-EN-2022.pdf",
+      "source_pdf_sha256": "074bc6e9fa05a72e2b71c3e402cc933f19a67bde5d655466a9835b4fc1d36fb1",
+      "source_pdf_bytes": 5562626,
+      "pages_scanned": 76,
+      "pages_with_detected_product_refs": 41,
+      "raw_product_reference_candidates": 210,
+      "unique_product_reference_name_pairs": 139,
+      "table_parse_candidate_rows": 175,
+      "fallback_text_candidate_rows": 35,
+      "extraction_limitations": "Automatic detection can miss or misread catalog rows; validate against source pages before asserting full product catalogue coverage",
+      "jurisdiction": "IT",
+      "status": "candidate_extraction_complete_not_verified_master",
+      "id": "it-2022",
+      "url": "https://webit.stago.com/sites/stago_it/files/2023-01/Catalogue-Stago-EN-2022.pdf",
+      "conflict_count": 0,
+      "review_records_url": "https://github.com/jhennessy-pharm3r/ImportDemo/blob/feature/importdemo-production-readiness/reports/regulated/source-expansion/it-2022.json",
+      "limitations": "139 edition-specific reference/name candidates; 0 ambiguous name observations. Machine extraction; manual source-page review required. Not added to verified master."
+    },
+    {
+      "id": "refusals-2014-2018",
+      "url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2014-2018.zip",
+      "status": "blocked_or_validation_failed",
+      "reason": "HTTPError: HTTP Error 404: Not Found",
+      "http_status": 404
+    },
+    {
+      "id": "refusals-2019-2023",
+      "url": "https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_2019-2023.zip",
+      "status": "blocked_or_validation_failed",
+      "reason": "HTTPError: HTTP Error 404: Not Found",
+      "http_status": 404
+    },
+    {
+      "id": "ifu-sds-portal",
+      "url": "https://ifu.stago.com/detail/",
+      "final_url": "https://ifu.stago.com/detail/",
+      "http_status": 200,
+      "source_sha256": "f53cc2f10ed736d07cc2272c1063a0cdb8bef7fa0aa4f818ed598ce89bb090af",
+      "status": "public_landing_page_audited",
+      "individual_IFU_SDS_verified": 0,
+      "limitations": "Public landing page only. No inferred hidden endpoints, access bypass or product-level document match."
+    },
+    {
+      "id": "usitc-historical-hts",
+      "url": "https://hts.usitc.gov/",
+      "status": "current_export_and_selected_original_historical_chapters_verified",
+      "reason": "Current official USITC export verified. All ten requested original historical chapter PDFs recovered from five releases; exact revision header and source SHA-256 verified. Historical normalized rates and Chapter 99 applicability remain unverified."
+    },
+    {
+      "id": "fda-refusal-charge-reference",
+      "url": "https://datadashboard.fda.gov/oii/download/ACT_SECTION_CHARGES.csv",
+      "status": "verified_official_current_reference",
+      "reason": "287 dictionary rows scanned; all 4 observed charge IDs matched. Historical text validity separately unresolved."
+    },
+    {
+      "id": "expanded-candidate-registry",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "status": "verified_current_registry_check",
+      "reason": "45,129 registration rows scanned; 19 candidate FEIs checked, 0 exact matches. Group ownership not inferred."
+    },
+    {
+      "id": "catalogue-source-page-audit",
+      "url": "https://www.stago-us.com/sites/stago_us/files/2022-12/2019_USProduct_Catalog_lowres.pdf",
+      "status": "all_candidates_audited_manual_conflicts_remain",
+      "reason": "Original machine audit: 556 observations (327 pair corroborations, 218 name conflicts, 11 unresolved). Source-page corrections: 8 corrected and 8 omitted observations recovered. Current dated history: 564 observations (343 pair corroborations, 218 name conflicts, 3 unresolved). No current product identity inferred."
+    },
+    {
+      "id": "fda-public-refusal-export",
+      "url": "https://datadashboard.fda.gov/oii/cd/imprefusals.htm",
+      "status": "source_access_blocked",
+      "reason": "Public FDA dashboard returned HTTP 200 and visible Entire Dataset control, but no file downloaded within bounded browser attempt. Legacy 2014–2018 and 2019–2023 ZIPs remain inaccessible. No missing data treated as zero."
+    },
+    {
+      "id": "stago-public-ifu-sds-ref-search",
+      "url": "https://ifu.stago.com/detail/",
+      "status": "public_search_navigation_failed",
+      "reason": "Corrected country selector worked (US selected). Two reference attempts were recorded, but the first search navigated to a browser error page and the second could not access the input. Zero original individual PDFs obtained. This is an access failure, not evidence that documents or regulated ingredients are absent.",
+      "review_records_url": "https://github.com/jhennessy-pharm3r/ImportDemo/blob/feature/importdemo-production-readiness/reports/regulated/ifu-sds-public-search.json",
+      "references_attempted": 2,
+      "original_pdfs_downloaded": 0
+    }
+  ],
+  "limitations": "Candidate catalogue extractions are separate jurisdiction/date records, not additions to verified product master. Original PDFs and ZIPs not committed. No undocumented permit, tariff or shipment relationship inferred."
+}
