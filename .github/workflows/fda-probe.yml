@@ -85,3 +85,21 @@ jobs:
             for m in months[-3:]: print('  MONTH',repr(m))
           print('TOTAL_YEARS',len(data.get('data',[])))
           PY
+
+      - name: Probe public FDA import entry API for a small genuine sample
+        run: |
+          python - <<'PY'
+          import urllib.request,json
+          urls=[
+            'https://api-datadashboard.fda.gov/search/IED/select?q=*:*&rows=5&wt=json',
+            'https://api-datadashboard.fda.gov/search/IED/select?rows=5&wt=json&q=Fiscal_Year:2025',
+          ]
+          for u in urls:
+            print('\nAPI URL',u,flush=True)
+            try:
+              req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=18) as r:
+                b=r.read(16000)
+                print('HTTP',r.status,'CT',r.headers.get('Content-Type'),'BODY',b.decode('utf-8','replace')[:8000],flush=True)
+            except Exception as e:print('ERROR',repr(e),flush=True)
+          PY
