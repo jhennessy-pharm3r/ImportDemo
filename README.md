@@ -13,7 +13,8 @@ A preliminary **client-facing, single-page interactive report** exploring the ge
 - Drill-down record explorer, CSV export, source metadata, and an explicit limitations page.
 - Offline CSV/ZIP processing script with SHA-256 source checksums, row counters and exact duplicate handling.
 - Source endpoint tested against official FDA site using GitHub Actions; October 2026 monthly ZIP exists and supports byte-range requests.
-- A clearly marked synthetic fixture appears **only until an authentic source extract is loaded**; no fictional count is represented as an FDA statistic.
+- A real, provenance-carrying **partial FDA October 2026 sample** is bundled in `data/fda_imports.json` and loads automatically. The synthetic fixtures appear only as a fallback when that official file is unavailable.
+- Validated source subset: 16,777,216 bytes of the official October ZIP (WEEK-43.csv), 206,339 inspected CSV rows, 2,454 drug/biologics candidate records in the scanned prefix, and 2,000 published non-duplicate source-order records; 45 origin countries and 641 manufacturer FEIs. **This is a biased partial subset, not an October monthly population.**
 - GitHub Pages workflow included. The repository owner must enable Pages and select **GitHub Actions** as deployment source under Settings → Pages if the Pages creation API is unavailable.
 
 ## Load real FDA export directly (browser)
