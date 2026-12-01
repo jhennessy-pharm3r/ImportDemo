@@ -1,12 +1,7 @@
 {
-  "status": "FAIL",
-  "message": "AssertionError [ERR_ASSERTION]: JavaScript errors: JS: Map container is already initialized.; JS: Map container is already initialized.; JS: Map container is already initialized.; JS: Cannot read properties of undefined (reading '_leaflet_pos')\n\n4 !== 0\n",
-  "issues": [
-    "JS: Map container is already initialized.",
-    "JS: Map container is already initialized.",
-    "JS: Map container is already initialized.",
-    "JS: Cannot read properties of undefined (reading '_leaflet_pos')"
-  ],
+  "status": "PASS",
+  "base": "http://127.0.0.1:8000/",
+  "at": "2026-12-01T16:31:22.248Z",
   "findings": [
     {
       "view": "overview",
@@ -41,5 +36,15 @@
       "view": "mobile",
       "horizontal_overflow_px": 0
     }
+  ],
+  "issues": [],
+  "screenshots": [
+    "overview-desktop.png",
+    "products-drillthrough.png",
+    "materials-evidence.png",
+    "dea-regulatory.png",
+    "imports-audit.png",
+    "source-coverage.png",
+    "overview-mobile.png"
   ]
 }
