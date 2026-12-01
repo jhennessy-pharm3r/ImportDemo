@@ -164,8 +164,26 @@
     {
       "id": "usitc-historical-hts",
       "url": "https://hts.usitc.gov/",
-      "status": "blocked_or_validation_failed",
-      "reason": "Five official version downloads returned HTTP 403. Official public API release metadata identified 2026 Revision 23, but 10-digit export validation failed. No SKU or shipment tariff assigned."
+      "status": "current_export_verified_historical_archives_blocked",
+      "reason": "Official 2026 HTS Revision 23 export validated 35,805 full-source rows, 125 selected heading records, 94 ten-digit records. Five historical JSON archive downloads still return HTTP 403. No shipment classification or duty assigned."
+    },
+    {
+      "id": "fda-refusal-charge-reference",
+      "url": "https://datadashboard.fda.gov/oii/download/ACT_SECTION_CHARGES.csv",
+      "status": "verified_official_current_reference",
+      "reason": "287 dictionary rows scanned; all 4 observed charge IDs matched. Historical text validity separately unresolved."
+    },
+    {
+      "id": "expanded-candidate-registry",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "status": "verified_current_registry_check",
+      "reason": "45,129 registration rows scanned; 19 candidate FEIs checked, 0 exact matches. Group ownership not inferred."
+    },
+    {
+      "id": "catalogue-source-page-audit",
+      "url": "https://www.stago-us.com/sites/stago_us/files/2022-12/2019_USProduct_Catalog_lowres.pdf",
+      "status": "all_candidates_audited_manual_conflicts_remain",
+      "reason": "556 edition observations audited: 327 source-pair corroborations, 218 name conflict review, 11 unresolved. No current product identity inferred."
     }
   ],
   "limitations": "Candidate catalogue extractions are separate jurisdiction/date records, not additions to verified product master. Original PDFs and ZIPs not committed. No undocumented permit, tariff or shipment relationship inferred."

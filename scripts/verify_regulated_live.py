@@ -29,6 +29,11 @@ PATHS=[
   "data/regulated/stago_regulatory_site_evidence.json",
   "data/regulated/regulatory_rules.json",
   "data/regulated/source_expansion_status.json",
+  "data/regulated/refusal_charge_reference.json",
+  "data/regulated/hts_reference.json",
+  "data/regulated/stago_catalogue_history.json",
+  "data/regulated/stago_historical_fei_review.json",
+  "data/regulated/stago_candidate_registry_review.json",
   "data/regulated/materials_reference.json",
   "data/regulated/stago_recent_fda_composition.json",
 ]

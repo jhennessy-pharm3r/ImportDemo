@@ -358,6 +358,90 @@
       "source_sha256": "0a37d5d83f0970835e0b89ff0ab134c23967c335844d014514ecc37d3be42eea",
       "evidence_role": "historical product-family plasma source description",
       "limitations": "Not exact current REF or shipment."
+    },
+    {
+      "id": "fda-refusal-charges",
+      "authority": "FDA",
+      "name": "Official refusal charge dictionary",
+      "url": "https://datadashboard.fda.gov/oii/download/ACT_SECTION_CHARGES.csv",
+      "source_period": "Current reference downloaded 2026-12-01",
+      "status": "verified_current_reference",
+      "source_rows": 287,
+      "matched_rows": 4,
+      "evidence_role": "Exact ASC_ID lookup for existing refused FDA product lines",
+      "limitations": "Current charge definitions are not an archived historical dictionary. FDA charge is not an independent determination about all products or the entire company."
+    },
+    {
+      "id": "fda-candidate-registry-recheck",
+      "authority": "FDA",
+      "name": "Expanded historical manufacturer FEI registration check",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "source_period": "Current registration file; 19 candidate FEIs checked",
+      "status": "verified_current_registry_check",
+      "source_rows": 45129,
+      "matched_rows": 0,
+      "evidence_role": "Exact FEI_NUMBER lookup",
+      "limitations": "No match means absent in this registration snapshot, not no historical identity or ownership. Later discovered FEIs remain unchecked."
+    },
+    {
+      "id": "usitc-ivd-hts-reference",
+      "authority": "USITC",
+      "name": "Official current HTS headings 3822, 9018 and 9027",
+      "url": "https://hts.usitc.gov/reststop/exportList?format=JSON&from=0101&to=9999&styles=false",
+      "source_period": "2026 HTS Revision 23",
+      "status": "verified_current_export",
+      "source_rows": 35805,
+      "matched_rows": 125,
+      "evidence_role": "Tariff nomenclature and published duty columns; reference only",
+      "limitations": "No Stago SKU or FDA import line has a verified HTS classification. Historical direct archive downloads returned 403; current reference does not establish prior duty or additional tariffs."
+    },
+    {
+      "id": "stago-history-us-2019",
+      "authority": "Stago",
+      "name": "Dated manufacturer catalogue — US-2019",
+      "url": "https://www.stago-us.com/sites/stago_us/files/2022-12/2019_USProduct_Catalog_lowres.pdf",
+      "source_period": "us-2019",
+      "status": "source_page_audit_complete_review_required",
+      "source_rows": 144,
+      "matched_rows": 72,
+      "evidence_role": "Original PDF hash and source-page table/text corroboration",
+      "limitations": "Name variations and unresolved observations remain in separate dated review records. No current master, manufacturing origin, composition or shipment inferred."
+    },
+    {
+      "id": "stago-history-ca-2022",
+      "authority": "Stago",
+      "name": "Dated manufacturer catalogue — CA-2022",
+      "url": "https://webca.stago.com/sites/stago_ca/files/2022-12/Catalogue-Stago-English-2022.pdf",
+      "source_period": "ca-2022",
+      "status": "source_page_audit_complete_review_required",
+      "source_rows": 141,
+      "matched_rows": 95,
+      "evidence_role": "Original PDF hash and source-page table/text corroboration",
+      "limitations": "Name variations and unresolved observations remain in separate dated review records. No current master, manufacturing origin, composition or shipment inferred."
+    },
+    {
+      "id": "stago-history-ca-2025",
+      "authority": "Stago",
+      "name": "Dated manufacturer catalogue — CA-2025",
+      "url": "https://webca.stago.com/sites/stago_ca/files/2025-04/SCL%20Product%20Catalog_0.pdf",
+      "source_period": "ca-2025",
+      "status": "source_page_audit_complete_review_required",
+      "source_rows": 132,
+      "matched_rows": 67,
+      "evidence_role": "Original PDF hash and source-page table/text corroboration",
+      "limitations": "Name variations and unresolved observations remain in separate dated review records. No current master, manufacturing origin, composition or shipment inferred."
+    },
+    {
+      "id": "stago-history-it-2022",
+      "authority": "Stago",
+      "name": "Dated manufacturer catalogue — IT-2022",
+      "url": "https://webit.stago.com/sites/stago_it/files/2023-01/Catalogue-Stago-EN-2022.pdf",
+      "source_period": "it-2022",
+      "status": "source_page_audit_complete_review_required",
+      "source_rows": 139,
+      "matched_rows": 93,
+      "evidence_role": "Original PDF hash and source-page table/text corroboration",
+      "limitations": "Name variations and unresolved observations remain in separate dated review records. No current master, manufacturing origin, composition or shipment inferred."
     }
   ],
   "published_data_rule": "Do not mark a source healthy solely because its script exists; no implied zeros for inaccessible source files."

@@ -1,4 +1,4 @@
-name: Staged production browser QA
+name: Staged production browser QA — recovered official references
 on:
   workflow_dispatch:
   pull_request:

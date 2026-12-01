@@ -133,6 +133,35 @@ for s in months:
     assert s["counts"]["total_matched_and_review_rows"]==sum(x["confirmed_fei"]+x["name_or_filer_review"] for x in s["source_members"])
     assert s["official_archive_url"].startswith("https://datadashboard.fda.gov/")
     assert all(len(x["sourceMemberCompressedSha256"])==64 for x in s["source_members"])
+
+# Verified recovery reference datasets: no unsupported promotion.
+charge=load("data/regulated/refusal_charge_reference.json")
+assert charge["status"]=="verified_official_current_reference"
+assert len(charge["source_sha256"])==64 and charge["source_rows"]>=287
+assert set(charge["requested_charge_ids"])==set(charge["matched_charge_ids"])
+assert not charge["unmatched_charge_ids"]
+assert all(not r["historical_charge_text_verified"] for r in charge["records"])
+assert {str(i) for row in refusal_evidence["records"] for i in re.findall(r"\d+",row["refusal_charge_ids"])}<=set(charge["matched_charge_ids"])
+htsref=load("data/regulated/hts_reference.json")
+assert htsref["status"]=="verified_current_export"
+assert htsref["reference_rows"]==len(htsref["records"])
+assert htsref["statistical_10_digit_rows"]==sum(len(r["digits"])==10 for r in htsref["records"])
+assert all(not r["product_assignment_verified"] and not r["pga_flag_verified"] for r in htsref["records"])
+assert len({r["digits"] for r in htsref["records"]})==len(htsref["records"])
+assert all(len(s["source_sha256"])==64 for s in htsref["sources"])
+dated=load("data/regulated/stago_catalogue_history.json")
+assert dated["candidate_count"]==len(dated["records"])==sum(dated["by_status"].values())
+assert len({(r["edition_id"],r["reference_number"]) for r in dated["records"]})==len(dated["records"])
+assert all(not r["current_product_identity_verified"] and not r["ingredient_or_shipment_verified"] for r in dated["records"])
+assert all(len(r["source_pdf_sha256"])==64 and r["source_page"]>0 for r in dated["records"])
+expanded_registry=load("data/regulated/stago_candidate_registry_review.json")
+assert expanded_registry["status"]=="verified_current_registry_check"
+assert expanded_registry["candidate_FEIs"]==len(expanded_registry["records"])
+assert expanded_registry["candidate_current_registry_matches"]==sum(bool(r["current_fda_registration_match_count"]) for r in expanded_registry["records"])
+assert all(not r["group_ownership_and_current_operation_verified"] for r in expanded_registry["records"])
+assert set(r["fei"] for r in expanded_registry["records"])<=set(r["fei"] for r in expanded_candidates["records"])
+print("PASS: exact charge reference, official HTS nomenclature, dated catalogue observations and expanded FEI check")
+
 page=(ROOT/"regulated-materials.html").read_text(encoding="utf-8")
 script=(ROOT/"regulated-materials.js").read_text(encoding="utf-8")
 assert "Regulated Materials &amp; Trade Exposure" in page

@@ -37,6 +37,7 @@ try {
   findings.push({view:"products",filter:"00339",detail:"verified commercial catalogue reference"});
   assert.match(await page.locator("#tab-view").innerText(),/Taverny/i);
   assert.match(await page.locator("#tab-view").innerText(),/AccessGUDID/i);
+  assert.match(await page.locator("#tab-view").innerText(),/Dated market catalogue observations/i);
   await page.locator('a[data-tab="company"]').click();
   assert.equal(new URL(page.url()).searchParams.get("product"),"00339");
   assert.match(await page.locator("#tab-view").innerText(),/Taverny/i);
@@ -47,6 +48,8 @@ try {
   assert.equal(exported.filters.product,"00339");
   assert.ok(exported.declared_manufacturing_sites.some(x=>x.reference_number==="00339"));
   assert.ok(exported.exact_fei_contextual_import_lines.every(x=>!x.specific_commercial_product_verified));
+  assert.ok(exported.historical_catalogue_observations.length>0);
+  assert.ok(exported.historical_catalogue_observations.every(x=>x.reference_number==="00339"&&!x.current_product_identity_verified));
   const csvPromise=page.waitForEvent("download");await page.locator("#export-csv").click();
   const csv=await csvPromise;assert.match(await fs.readFile(await csv.path(),"utf8"),/record_type,record_identifier,role,record_json/);
   await page.locator("#clear").click();
@@ -66,6 +69,12 @@ try {
   const t=await page.locator("#tab-view").innerText();
   assert.match(t,/2016-01/);assert.match(t,/2026-10/);
   assert.match(t,/not verified|none verified|unverified/i);
+  assert.match(t,/Official USITC statistical classifications/i);
+  assert.match(t,/FRNMFGREG/);
+  assert.match(t,/LBLG ADVER/);
+  await page.getByText("Inspect official tariff nomenclature and duty columns",{exact:true}).click();
+  assert.match(await page.locator("#tab-view").innerText(),/3822.11.00.00/);
+  await page.getByText("Inspect official tariff nomenclature and duty columns",{exact:true}).click();
   await page.screenshot({path:out+"/imports-audit.png",fullPage:true});
   await page.locator('a[data-tab="company"]').click();
   await page.locator("#country").selectOption("FR");

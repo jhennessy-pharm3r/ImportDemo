@@ -25,3 +25,6 @@ button,input,select{font:inherit}a{color:var(--teal)}button{cursor:pointer}butto
 
 /* Compact, keyboard-accessible event pagination. */
 .pagination{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #dbe4e3}.pagination button:disabled{opacity:.5;cursor:not-allowed}
+
+/* Dated reference and charge expansion stays inside bounded card/table widths. */
+.card details summary{cursor:pointer;font-weight:600;color:var(--teal);padding:7px 0}.charge-definition{margin:4px 0}.charge-definition p{margin:3px 0;max-width:440px}.card details .scroll{margin-top:8px;max-height:400px}

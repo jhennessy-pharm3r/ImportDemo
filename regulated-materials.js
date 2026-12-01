@@ -3,7 +3,10 @@
   const paths={
     facilities:"data/stago/facility_registry.json",
     candidateFeis:"data/regulated/stago_historical_fei_review.json",
-    candidateRegistry:"data/stago/importer_relationships/candidate_fei_reconciliation.json",
+    candidateRegistry:"data/regulated/stago_candidate_registry_review.json",
+    catalogueHistory:"data/regulated/stago_catalogue_history.json",
+    chargeReference:"data/regulated/refusal_charge_reference.json",
+    htsReference:"data/regulated/hts_reference.json",
     history:"data/stago/corporate_history.json",
     products:"data/stago/regulatory/product_index.json",
     udi:"data/stago/udi/catalogue.json",
@@ -197,6 +200,8 @@
     const historic=all("historicalComposition");
     const familyLink=(historic.associated_modern_catalogue_refs_review_only||[]).includes(item.reference_number);
     const familyHtml=familyLink?'<div class="details"><strong>FDA historical product-family composition (2006)</strong><p class="small">'+sourceLink(historic.source_pdf_url+"#page="+historic.source_pdf_page_number,"K061805 original PDF")+' · no current exact-SKU composition assertion</p>'+(historic.direct_composition||[]).map(x=>'<p class="small"><strong>'+esc(x.material_name)+'</strong> · '+esc(x.role)+'<br>'+esc(x.notes)+'</p>').join("")+'</div>':"";
+    const datedHistory=list("catalogueHistory","records").filter(x=>x.reference_number===item.reference_number);
+    const datedHtml=datedHistory.length?'<div class="details"><strong>Dated market catalogue observations</strong>'+datedHistory.map(x=>'<p class="small">'+esc(x.jurisdiction)+' '+esc(x.source_year)+' · '+esc(x.product_name)+' · '+pill(x.review_status)+' · '+sourceLink(x.source_url+"#page="+x.source_page,"Original source")+'</p>').join("")+'<p class="small muted">Same REF is not sufficient to establish unchanged composition or commercial identity.</p></div>':"";
     const notesHtml=list("siteEvidence","composition_notes").filter(x=>x.reference_number===item.reference_number).map(x=>'<div class="details"><strong>Dated formulation description in '+esc(x.jurisdiction)+'</strong><p class="small">'+esc(x.note)+'</p>'+sourceLink(x.source_url+"#page="+x.source_pdf_page,"Original evidence")+'</div>').join("");
     const siteHtml=siteRecords.map(x=>'<p class="small"><strong>'+esc(x.declared_site_address)+'</strong> · '+esc(x.jurisdiction)+' · '+esc(x.decision_date)+' · '+sourceLink(x.source_url+"#page="+x.source_pdf_page,"DRAP decision page "+x.source_pdf_page)+'</p><p class="tiny">'+esc(x.limitations)+' '+esc(x.decision_condition)+'</p>').join("");
     const modelRecords=list("siteEvidence","udi_model_evidence").filter(x=>x.reference_number===item.reference_number);
@@ -211,12 +216,41 @@
       '<p class="small">Exact REF or normalized name matches; labeler and listing roles do not prove physical manufacturing or shipment.</p>'+
       (relatedUdi.length?relatedUdi.map(x=>'<p class="small">'+esc(x.record.device_identifier)+' • '+esc(x.basis)+' • '+esc((x.record.premarket_submissions||[]).map(s=>s.submission_number).join(", "))+' • '+sourceLink(x.record.source_endpoint,"FDA UDI source")+'</p>').join(""):'<p class="small">UDI relationship not established.</p>')+
       (relatedReg.length?relatedReg.map(x=>'<p class="small">'+esc(x.record.registered_establishment)+' • FEI '+esc(x.record.manufacturer_fei)+' • '+esc(x.record.k_number||"No linked application")+' • '+esc(x.basis)+(x.applicationCorroborated?" • UDI application corroborates":"")+'</p>').join(""):'<p class="small">Facility relationship not established.</p>')+modelHtml+'</div>'+
-      '<div class="details"><strong>Declared manufacturing site (independent regulator)</strong>'+(siteHtml||'<p class="small">No exact-reference independent site decision reviewed.</p>')+'</div>'+familyHtml+notesHtml+
+      '<div class="details"><strong>Declared manufacturing site (independent regulator)</strong>'+(siteHtml||'<p class="small">No exact-reference independent site decision reviewed.</p>')+'</div>'+familyHtml+notesHtml+datedHtml+
       '<p class="small">Matched material evidence: '+num(ev.length)+'. No verified import line or HTSUS classification is linked to this commercial reference.</p>'+
       (sds.length?'<div class="details"><strong>Manufacturer SDS inventory: listed</strong><p>'+num(sds.length)+' dated source-list record(s) mark this kit for SDS lookup. Individual SDS PDFs and their formulation data are not yet downloaded.</p>'+
       sds.map(x=>'<p class="small">'+esc(x.source_list_revision_date)+' · '+sourceLink(x.source_pdf_url+"#page="+x.source_pdf_page,"SDS inventory reference")+'</p>').join("")+'</div>':
       '<p class="small">No matching record in the two reviewed manufacturer SDS inventory lists; that does not prove an SDS is unnecessary.</p>')+
       (pieces||'<div class="details"><strong>Composition not established</strong><p>No reviewed IFU/SDS evidence for this product reference. It is not evidence that regulated materials are absent.</p></div>')+'</div>';
+  }
+  function historicalCatalogueRows(){
+    const ref=state.product;
+    const linked=new Set(catalogue().map(x=>x.reference_number));
+    return list("catalogueHistory","records").filter(x=>(!ref||x.reference_number===ref)&&
+      (!state.country&&!state.category&&!state.evidence||linked.has(x.reference_number))&&
+      contains([x.reference_number,x.product_name,x.jurisdiction,x.source_year,x.review_status,"Stago"]));
+  }
+  function historicalCatalogueTable(){
+    const rows=historicalCatalogueRows();
+    return card("Dated catalogue observations",'<div class="card-pad"><p class="small"><strong>'+num(rows.length)+'</strong> edition-specific observations in the current text/product scope. Market edition is not the manufacturing country. Source-page corroboration does not establish current commercial identity.</p><details><summary>Inspect dated references and review status</summary>'+
+      table(["Edition / REF","Original product name","Source-page evidence"],rows.map(x=>'<tr><td><strong>'+esc(x.jurisdiction)+' '+esc(x.source_year)+'</strong><small>'+esc(x.reference_number)+'</small></td><td>'+esc(x.product_name)+'</td><td>'+pill(x.review_status,x.review_status.includes("corroborated")?"":"review")+'<small>'+sourceLink(x.source_url+"#page="+x.source_page,"Original page "+x.source_page)+'</small></td></tr>'))+'</details></div>',
+      "Original PDFs independently re-downloaded and SHA-256 matched; conflict records remain separate");
+  }
+  function chargeDetails(record){
+    const ids=(String(record.refusal_charge_ids||"").match(/\d+/g)||[]);
+    const index=new Map(list("chargeReference","records").map(x=>[x.charge_id,x]));
+    return ids.map(id=>{
+      const hit=index.get(id);
+      if(!hit)return '<small>Charge '+esc(id)+' — definition not verified</small>';
+      return hit.official_reference_rows.map(x=>'<details class="charge-definition"><summary>'+esc(x.official_fields.CHRG_CODE)+' ('+esc(id)+')</summary><p class="small">'+esc(x.official_fields.CHRG_STMNT_TEXT)+'</p><small>'+esc(x.official_fields.SCTN_NAME)+' · '+sourceLink(all("chargeReference").url,"Current FDA dictionary")+'</small></details>').join("");
+    }).join("");
+  }
+  function htsReferenceCard(){
+    const d=all("htsReference");
+    const rows=list("htsReference","records").filter(x=>x.digits.length===10);
+    return card("Official USITC statistical classifications — reference only",'<div class="card-pad"><p>'+esc(d.version_label||"Release not verified")+' · '+num(rows.length)+' ten-digit statistical references in headings 3822, 9018 and 9027.</p><p class="small muted">The published general/special/other columns are reference text, not actual applicable duty. No product, material, customs origin or shipment has been assigned these classifications. Historical snapshots remain incomplete.</p><details><summary>Inspect official tariff nomenclature and duty columns</summary>'+
+      table(["HTSUS / description","Published general","Published special / other"],rows.map(x=>{const own=x.published_duty_columns||{},parent=x.parent_published_duty_columns||{};return '<tr><td><strong>'+esc(x.htsus)+'</strong>'+esc(x.description)+'</td><td>'+esc(own.general||parent.general||"Not stated")+(own.general?"":parent.general?'<small>Parent '+esc(x.parent_rate_hts8)+'</small>':"")+'</td><td>'+esc(own.special||parent.special||"Not stated")+'<small>'+esc(own.other||parent.other||"Not stated")+'</small></td></tr>'}))+'</details><p class="small">'+sourceLink(d.export_diagnostic?.url,"Original USITC export")+'</p></div>',
+      "Classification screen only — not a legal tariff or PGA determination");
   }
   function renderProducts(){
     const a=catalogue();
@@ -250,7 +284,7 @@
         "Showing up to 75 rows; full distinct combinations available: "+num(list("products","registered_products").length))+'</section>'+
       '<section style="margin:14px 0">'+card("Manufacturer hazardous-kit SDS discovery queue",
         table(["Kit designation","Reference and list date","Document status"],sdsRows),
-        num(all("sds").unique_catalogue_references)+" unique references across two dated list PDFs; individual SDSs downloaded: 0")+'</section>';
+        num(all("sds").unique_catalogue_references)+" unique references across two dated list PDFs; individual SDSs downloaded: 0")+'</section>'+historicalCatalogueTable();
   }
   function materialEvidenceRows(m){
     const rows=list("materialEvidence","evidence").filter(x=>x.material_id===m.id);
@@ -399,7 +433,7 @@
           refused.map(r=>'<tr><td><strong>'+esc(r.date)+'</strong><small>'+esc(r.establishment_name)+'</small>'+
             '<small>Manufacturer FEI '+esc(r.manufacturer_fei)+'</small></td><td>'+
             '<strong>'+esc(r.product_description)+'</strong><small>FDA '+esc(r.product_code)+'</small>'+
-            '<small>Original charge identifiers: '+esc(r.refusal_charge_ids)+'</small></td><td>'+
+            '<small>Original charge identifiers: '+esc(r.refusal_charge_ids)+'</small>'+chargeDetails(r)+'</td><td>'+
             sourceLink(r.source_zip_url,"Original FDA archive")+'<small>Entry '+esc(r.entry_number)+
             '; document '+esc(r.document_id)+'; line '+esc(r.line_number)+'</small></td></tr>'),
           "No source-verified refused lines match selected country/text filters. Missing archives are not zero refusals.")+
@@ -407,7 +441,7 @@
           ' archive groups successfully scanned (2002 onwards); '+num(blocked.length)+' source archive groups blocked'+
           (blocked.length?' — '+blocked.map(x=>esc(x.period)).join(", "):"")+
           '. Direct FDA refusal records are not a refusal rate: no corresponding same-period denominator has been established.</div>',
-          "Exact manufacturer-FEI final refusal lines, with source archive and unresolved gaps")+'</section>';
+          "Exact manufacturer-FEI final refusal lines, current FDA dictionary mapping, and unresolved historical gaps")+'</section>'+htsReferenceCard();
   }
   function timelineRows(){
     const base=list("history","events").map(e=>({date:String(e.year),name:e.entity,description:e.event,type:"corporate",source:e.source}));
@@ -537,7 +571,7 @@
     for(const id of ["q","country","category","evidence"])$(id).value=state[id];
   }
   function exportScope(format){
-    const s=scope(), data={schema_version:1,filters:{q:state.q,country:state.country,category:state.category,evidence:state.evidence,product:state.product},source_coverage:all("coverage").release_gate,catalogue:s.catalogue,registered_listings:s.registered,udi_labelers:s.udi,facility_addresses:s.facilities,material_evidence:s.evidence,sds_inventory:s.sds,declared_manufacturing_sites:s.siteEvidence,exact_fei_contextual_import_lines:s.direct,name_only_review:s.review};
+    const s=scope(), data={schema_version:1,filters:{q:state.q,country:state.country,category:state.category,evidence:state.evidence,product:state.product},source_coverage:all("coverage").release_gate,catalogue:s.catalogue,registered_listings:s.registered,udi_labelers:s.udi,facility_addresses:s.facilities,material_evidence:s.evidence,sds_inventory:s.sds,declared_manufacturing_sites:s.siteEvidence,exact_fei_contextual_import_lines:s.direct,name_only_review:s.review,historical_catalogue_observations:historicalCatalogueRows()};
     let content=JSON.stringify(data,null,2),mime="application/json",extension="json";
     if(format==="csv"){const cols=["record_type","record_identifier","role","record_json"];const csv=x=>'"'+String(x??"").replace(/^[=+@\-\t\r]/,"'function bind(){").replace(/"/g,'""')+'"';const groups=Object.entries(data).filter(([k,v])=>Array.isArray(v));content=[cols.join(","),...groups.flatMap(([k,v])=>v.map(x=>[k,x.reference_number||x.device_identifier||x.evidence_id||x.id||x.fei||x.k_number||x.catalogue_reference||"",x.role||x.evidence_role||x.relationship_grade||k,JSON.stringify(x)].map(csv).join(",")))].join("\r\n");mime="text/csv;charset=utf-8";extension="csv";}
     const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement("a");a.href=url;a.download="pharm3r-regulated-evidence."+extension;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
