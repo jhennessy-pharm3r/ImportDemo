@@ -1,4 +1,4 @@
-name: Original-source expansion audit (parser repair and evidence recheck)
+name: Original-source expansion audit (serial PDF table parsing)
 on:
   workflow_dispatch:
   push:

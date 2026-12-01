@@ -423,11 +423,11 @@
       .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,160);
   }
   function renderTimeline(){
-    const a=timelineRows();
+    const allRows=timelineRows();const perPage=20;const pages=Math.max(1,Math.ceil(allRows.length/perPage));state.page=Math.min(state.page,pages-1);const a=allRows.slice(state.page*perPage,(state.page+1)*perPage);
     return '<section class="card"><div class="header-line"><div><h2>Corporate & FDA regulatory timeline</h2><p>Acquisition dates define company ownership; 510(k) and recalls relate to products, not historical ownership without independent evidence.</p></div></div>'+
       '<div class="card-pad">'+a.map(x=>'<div class="event"><div class="date">'+esc(x.date)+'</div><div><strong>'+
       esc(x.name||"")+'</strong> '+pill(x.type,x.type==="corporate"?"":"review")+'<p class="small">'+esc(x.description)+'</p>'+
-      sourceLink(x.source,"Original source")+'</div></div>').join("")+'</div></section>';
+      sourceLink(x.source,"Original source")+'</div></div>').join("")+'<div class="pagination"><button class="btn" data-page="-1" '+(state.page===0?'disabled':'')+'>Previous</button> <span class="small">Page '+(state.page+1)+' / '+pages+' · '+num(allRows.length)+' events</span> <button class="btn" data-page="1" '+(state.page>=pages-1?'disabled':'')+'>Next</button></div></div></section>';
   }
   function regulatoryCards(view){
     const rows=list("rules","records").filter(x=>x.view===view);

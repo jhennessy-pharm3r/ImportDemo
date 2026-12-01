@@ -101,8 +101,8 @@ def main():
         url="https://www.accessdata.fda.gov/scripts/importrefusals/downloads/Import_Refusal_"+group+".zip"
         tasks.append(("refusals-"+group,url,refusal,"refusals-"+group,url))
     tasks.append(("ifu-sds-portal","https://ifu.stago.com/detail/",portal))
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        results=list(pool.map(lambda t:safe(*t),tasks))
+    # PyMuPDF document/table parsing is not thread-safe. Serialize PDF work.
+    results=[safe(*task) for task in tasks]
     report={"as_of":dt.datetime.now(dt.timezone.utc).isoformat(),"status":"partial_audit_results","sources":results,"limitations":"Candidate catalogue extractions are separate jurisdiction/date records, not additions to verified product master. Original PDFs and ZIPs not committed. No undocumented permit, tariff or shipment relationship inferred."}
     (OUT/"manifest.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     for x in results:print(x["id"],x["status"],x.get("rows_passing_bounded_text_check",x.get("unique_product_reference_name_pairs",x.get("reason",""))),flush=True)

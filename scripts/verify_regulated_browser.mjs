@@ -76,6 +76,10 @@ try {
   await page.goBack();
   assert.notEqual(page.url(),current,"Browser back failed to navigate filter selection");
   findings.push({view:"company",countryFilter:"FR",url_state:true,back_navigation:true});
+  await page.locator('a[data-tab="timeline"]').click();
+  assert.ok(await page.locator(".event").count()<=20);
+  if(await page.locator('[data-page="1"]').isEnabled()){await page.locator('[data-page="1"]').click();assert.match(await page.locator(".pagination").innerText(),/Page 2/);}
+  findings.push({view:"timeline",pagination:true});
   await page.locator('a[data-tab="sources"]').click();
   assert.match(await page.locator("#tab-view").innerText(),/source coverage/i);
   await page.screenshot({path:out+"/source-coverage.png",fullPage:true});

@@ -56,6 +56,7 @@ def from_tables(page):
     if not hasattr(page,"find_tables"):return result
     try:tables=page.find_tables()
     except Exception:return result
+    if tables is None:return result
     for table in tables.tables:
         try:rows=table.extract()
         except Exception:continue
