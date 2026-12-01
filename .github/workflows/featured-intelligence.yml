@@ -1,0 +1,34 @@
+name: Publish FDA featured company and product evidence
+on:
+  push:
+    branches: [feature/company-product-tariff-2026]
+    paths:
+      - scripts/build_featured_intelligence.py
+      - .github/workflows/featured-intelligence.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  featured:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate verified company/product spotlights
+        run: |
+          python scripts/verify_intelligence.py
+          python scripts/build_featured_intelligence.py
+          python - <<'PY'
+          import json
+          r=json.load(open('data/intelligence/featured.json'))
+          assert len(r['companyExamples'])==4 and len(r['productCodeExamples'])==4
+          assert all(c['count']>0 and c['topCodes'] for c in r['companyExamples'])
+          PY
+      - name: Commit source-backed feature cards
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/intelligence/featured.json
+          git commit -m 'data: company and product featured cases from verified FDA full-cohort associations'
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
