@@ -1,0 +1,43 @@
+name: Verify public ImportDemo deployment
+on:
+  push:
+    paths:
+      - .github/workflows/site-smoke.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check published site and verified FDA JSON
+        run: |
+          python - <<'PY'
+          import json,time,urllib.request
+          base="https://jhennessy-pharm3r.github.io/ImportDemo/"
+          for path in ("index.html","data/fda_imports.json"):
+              err=None
+              for attempt in range(5):
+                  try:
+                      req=urllib.request.Request(base+path,headers={"User-Agent":"Mozilla/5.0 (Pharm3rImportDemo deployment verifier)","Cache-Control":"no-cache"})
+                      with urllib.request.urlopen(req,timeout=35) as r:
+                          raw=r.read(12_000_000)
+                          print(path,"HTTP",r.status,"bytes",len(raw),"Content-Type",r.headers.get("Content-Type"),flush=True)
+                          if r.status!=200:raise RuntimeError("Non-200 response")
+                      break
+                  except Exception as e:
+                      err=e
+                      if attempt==4:raise
+                      time.sleep(4)
+              if path=="index.html":
+                  doc=raw.decode("utf-8","replace")
+                  assert "FDA entry / product-line records" in doc and "Section 232 screening" in doc
+              else:
+                  d=json.loads(raw)
+                  assert d["metadata"]["fullArchiveCrcValidated"] is True
+                  assert d["metadata"]["fullCohortRows"]==89155
+                  assert d["aggregate"]["fullCohortRows"]==sum(x["count"] for x in d["aggregate"]["cube"])
+                  assert len(d["rows"])==10000
+                  print("PUBLIC SITE SMOKE TEST PASS: complete verified October 2026 FDA cohort",flush=True)
+          PY
