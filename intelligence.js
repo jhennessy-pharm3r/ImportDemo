@@ -244,7 +244,10 @@ async function companyProfile(id){
     '<div class="int-grid"><div class="int-panel"><h3>FDA disposition actions</h3><p>FDA outcomes are distinct from CBP customs duties or legal shipment restrictions.</p>'+bars(intoObj(dispositions),x=>x,9)+'</div>'+
     '<div class="int-panel"><h3>Reported aliases and site identities</h3><p>Names linked to this exact FEI in the archive; ownership and facility roles need separate validation.</p>'+alt+
     '<p style="margin-top:14px">Observed weekly periods: '+esc(weeks.map(x=>x[0]).sort().join(", "))+'</p></div></div>'+
-    labelPanel(examples.filter(x=>x.companyId===id))+evidences()+'</div>';
+    labelPanel(examples.filter(x=>x.companyId===id))+
+    '<div id="company-registry-panel" data-company-id="'+esc(id)+'" class="int-wrap"><div class="int-skeleton">Loading separate FDA NDC, approvals and recall evidence…</div></div>'+
+    evidences()+'</div>';
+  window.dispatchEvent(new CustomEvent('pharm3r:company-profile-rendered',{detail:{companyId:id}}));
 }
 async function productProfile(code){
   const p=productMap.get(code);if(!p){el("int-products").innerHTML='<div class="int-alert">FDA product code not found in verified cohort.</div>';return}
