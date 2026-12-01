@@ -176,15 +176,34 @@ function labelPanel(list){
  '<p>Separate official SPL evidence enriches the company or ingredient story. These are <strong>not</strong> verified import-line-to-NDC joins or proof of the physical manufacturing site.</p>'+
  '<div class="int-grid">'+items+'</div></div>';
 }
+/* Derive each profile from precisely the same globally filtered full-source rows
+ * as every other dashboard widget. When no shared filter engine is present,
+ * fall back to the October source shard and validate it against October only.
+ * Historical-only identifiers have no October shard, which is expected.
+ */
+async function profileLinks(kind,id,item){
+ const controller=window.ImportDemoDashboard;
+ if(controller?.active){
+  const ix=kind==="companies"?1:2;
+  const links=controller.getFilteredRows().filter(r=>r[ix]===id)
+   .map(r=>[r[1],r[2],r[3],r[4],r[0]+" "+r[5],r[6]]);
+  const observed=links.reduce((n,r)=>n+r[5],0);
+  const expected=kind==="companies"?controller.getFilteredCompanyCount(id):controller.getFilteredProductCount(id);
+  if(observed!==expected)throw Error("Filtered source crosswalk and profile counts do not reconcile");
+  return {edges:links,controller,shared:true};
+ }
+ const expected=masterLoaded?(item.periodCounts?.["2026-10"]||0):item.count;
+ if(!expected)return {edges:[],controller,shared:false};
+ const links=await shardFor(kind,id);
+ const actual=links.reduce((n,r)=>n+r[5],0);
+ if(actual!==expected)throw Error("Historical company/product identity does not reconcile with October source shard");
+ return {edges:links,controller,shared:false};
+}
 async function companyProfile(id){
   const c=companyMap.get(id);if(!c){el("int-companies").innerHTML='<div class="int-alert">Company not found in selected FDA cohort.</div>';return}
   el("int-companies").innerHTML='<div class="int-skeleton">Loading verified company-to-FDA product relationships…</div>';
-  const [edges,examples]=await Promise.all([shardFor("companies",id),loadLabels()]);
-  const total=edges.reduce((n,x)=>n+x[5],0);
-  if(total!==c.count)throw Error("Profile source counts do not reconcile; refusing to render");
-  const controller=window.ImportDemoDashboard;
-  const scoped=controller?.active?controller.getFilteredRows().filter(r=>r[1]===id)
-     .map(r=>[r[1],r[2],r[3],r[4],r[0]+" "+r[5],r[6]]):edges;
+  const [source,examples]=await Promise.all([profileLinks("companies",id,c),loadLabels()]);
+  const scoped=source.edges,controller=source.controller;
   const scopedTotal=scoped.reduce((n,r)=>n+r[5],0);
   const productCounts=group(scoped,1),origins=group(scoped,2),dispositions=group(scoped,3),weeks=group(scoped,4);
   const rows=productCounts.map(([code,n])=>{const p=productMap.get(code);return {id:code,cells:[
@@ -212,12 +231,8 @@ async function companyProfile(id){
 async function productProfile(code){
   const p=productMap.get(code);if(!p){el("int-products").innerHTML='<div class="int-alert">FDA product code not found in verified cohort.</div>';return}
   el("int-products").innerHTML='<div class="int-skeleton">Loading FDA product-to-manufacturer intersections…</div>';
-  const [edges,examples]=await Promise.all([shardFor("products",code),loadLabels()]);
-  const total=edges.reduce((n,x)=>n+x[5],0);
-  if(total!==p.count)throw Error("FDA product-code counts do not reconcile; refusing to render");
-  const controller=window.ImportDemoDashboard;
-  const scoped=controller?.active?controller.getFilteredRows().filter(r=>r[2]===code)
-     .map(r=>[r[1],r[2],r[3],r[4],r[0]+" "+r[5],r[6]]):edges;
+  const [source,examples]=await Promise.all([profileLinks("products",code,p),loadLabels()]);
+  const scoped=source.edges,controller=source.controller;
   const scopedTotal=scoped.reduce((n,r)=>n+r[5],0);
   const companiesList=group(scoped,0),origins=group(scoped,2),dispositions=group(scoped,3),weeks=group(scoped,4);
   const rows=companiesList.map(([id,n])=>{const c=companyMap.get(id);return {id,cells:[
