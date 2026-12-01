@@ -81,8 +81,9 @@ jobs:
           fi
           git config user.name 'pharm3r-import-demo[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add qa-regulated-materials/source_report.json qa-regulated-materials/report.json 2>/dev/null || true
-          git add qa-regulated-materials/source-validation.log 2>/dev/null || true
+          for file in qa-regulated-materials/source_report.json qa-regulated-materials/report.json qa-regulated-materials/source-validation.log; do
+            if [ -f "$file" ]; then git add "$file"; fi
+          done
           find qa-regulated-materials -maxdepth 1 -name '*.png' -print0 | xargs -0 -r git add
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'qa: actual desktop/mobile regulated-materials browser verification evidence'
