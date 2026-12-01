@@ -1,0 +1,484 @@
+"use strict";
+(() => {
+  const paths={
+    facilities:"data/stago/facility_registry.json",
+    history:"data/stago/corporate_history.json",
+    products:"data/stago/regulatory/product_index.json",
+    udi:"data/stago/udi/catalogue.json",
+    catalog:"data/stago/catalogues/product_master.json",
+    materials:"data/regulated/materials_reference.json",
+    materialEvidence:"data/regulated/stago_product_material_evidence.json",
+    sources:"data/regulated/source_registry.json",
+    import2016:"data/stago/historical/2016-01.json",
+    import2026:"data/stago/historical/2026-10.json",
+    coverage:"data/stago/historical/coverage.json",
+    importer:"data/stago/importer_relationships/relationships.json",
+    refusals:"data/stago/refusals/manifest.json",
+    geodata:"data/geo/countries_110m.geojson",
+    recalls:"data/stago/published/recall.json",
+    enforcement:"data/stago/published/enforcement.json"
+  };
+  const data={},errors={};
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const num=x=>x===null||x===undefined?"Not measured":Number(x).toLocaleString("en-US");
+  const text=v=>String(v??"");
+  const allowedTabs=new Set(["overview","company","products","materials","dea","animal","imports","timeline","sources","stago"]);
+  const params=new URLSearchParams(location.search);
+  const state={tab:"overview",q:params.get("q")||"",country:params.get("country")||"",
+    category:params.get("category")||"",evidence:params.get("evidence")||"",
+    product:params.get("product")||"",page:0};
+  let leafletMap=null;
+  function severity(status) {
+    if(!status)return "unknown";
+    if(/verified|documented_presence|confirmed/.test(status) && !/not_|unverified/.test(status))return "";
+    if(/pending|potential|review|blocked|candidate|unresolved|requires/.test(status))return "review";
+    return "unknown";
+  }
+  const pill=(label,level)=>'<span class="pill '+esc(level===undefined?severity(label):level)+'">'+esc(String(label).replace(/_/g," "))+'</span>';
+  const sourceLink=(url,label="Source")=>url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':"Source unavailable";
+  const card=(title,body,subtitle)=>'<section class="card"><div class="header-line"><div><h2>'+esc(title)+'</h2>'+(subtitle?'<p>'+esc(subtitle)+'</p>':'')+'</div></div>'+body+'</section>';
+  const kpi=(label,value,foot)=>'<div class="stat"><div class="caps">'+esc(label)+'</div><b>'+esc(value)+'</b><small>'+esc(foot||"")+'</small></div>';
+  const table=(heads,rows,empty="No verified records match these filters.")=>
+    '<div class="scroll"><table class="table"><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join("")+
+    '</tr></thead><tbody>'+(rows.length?rows.join(""):'<tr><td colspan="'+heads.length+'" class="empty">'+esc(empty)+'</td></tr>')+'</tbody></table></div>';
+  const normal=s=>text(s).trim().toLowerCase();
+  const contains=(fields)=>!state.q||fields.some(x=>normal(x).includes(normal(state.q)));
+  const matchCountry=(v)=>!state.country || text(v).toUpperCase()===state.country;
+  const all=(key)=>data[key]||{};
+  const list=(key,prop)=>Array.isArray(all(key)[prop])?all(key)[prop]:[];
+  const locations=()=>list("facilities","facilities").filter(f=>matchCountry(f.country)&&contains([f.name,f.address,f.fei,...(f.roles||[]),f.country]));
+  const catalogue=()=>list("catalog","products").filter(x=>contains([x.reference_number,x.product_name,x.source_year,x.source_page]));
+  const devices=()=>list("udi","records").filter(x=>contains([x.brand_name,x.company_name,x.device_identifier,x.version_model_number,...(x.product_codes||[])]));
+  const materialMatches=m=>(!state.category||(m.categories||[]).includes(state.category))
+    && (!state.evidence||(
+      state.evidence==="reference" ? /none_verified|assay_analyte|product_name_only/.test(m.product_link_status||"") :
+      state.evidence==="documented" ? /direct_product_evidence|documented_component/.test(m.product_link_status||"") :
+      /potential|unresolved|only/.test(m.product_link_status||"")
+    ))&&contains([m.name,m.id,...(m.categories||[]),...(m.synonyms||[])]);
+  const mats=()=>list("materials","materials").filter(materialMatches);
+  const evid=()=>list("materialEvidence","evidence").filter(e=>
+    (!state.category||((list("materials","materials").find(m=>m.id===e.material_id)?.categories)||[]).includes(state.category)) &&
+    (!state.evidence||(state.evidence==="documented"?e.evidence_status.startsWith("documented"):
+      state.evidence==="potential"?/candidate|potential|analyte/.test(e.evidence_status):false)) &&
+    contains([e.product_reference,e.product_name,e.short_supporting_text,e.material_id,e.analyst_reason]));
+  function counts() {
+    const docs=evid();
+    return {facilities:locations().length,products:catalogue().length,udi:devices().length,
+      materials:mats().length,documented:docs.filter(e=>e.evidence_status.startsWith("documented")).length,
+      potential:docs.filter(e=>!e.evidence_status.startsWith("documented")).length};
+  }
+  function restoreURL(){
+    const p=new URLSearchParams(location.search);
+    state.q=p.get("q")||"";state.country=p.get("country")||"";
+    state.category=p.get("category")||"";state.evidence=p.get("evidence")||"";
+    state.product=p.get("product")||"";state.page=0;
+    for(const k of ["q","country","category","evidence"]){if($(k))$(k).value=state[k];}
+    render();
+  }
+  function pushURL(replace=false){
+    const q=new URLSearchParams();
+    for(const k of ["q","country","category","evidence","product"]){if(state[k])q.set(k,state[k]);}
+    const url=location.pathname+(q.toString()?"?"+q:"")+location.hash;
+    history[replace?"replaceState":"pushState"]({}, "",url);
+  }
+  function heading(title,subtitle){$("heading").textContent=title;$("subtitle").textContent=subtitle;}
+  function statusArea(){
+    const v=counts();
+    return '<section class="kpis">'+kpi("Catalogue product references",num(v.products),"2024/2025 original manufacturer PDFs")+
+     kpi("FDA UDI records",num(v.udi),"Distinct labeler device IDs")+
+     kpi("Group locations",num(v.facilities),"Source-linked addresses, not 41 importers")+
+     kpi("Material evidence items",num(v.documented+v.potential),num(v.documented)+" documented; "+num(v.potential)+" require review")+'</section>';
+  }
+  function renderOverview(){
+    const a=all("import2016"),b=all("import2026");
+    const months=[a,b].filter(x=>x&&x.month);
+    const confirmed=months.reduce((n,x)=>n+(x.counts?.confirmed_manufacturer_fei||0),0);
+    const sourceCount=list("sources","sources").length;
+    const narrative='<div class="card-pad"><h3>What the records establish</h3><ul class="simple-list">'+
+      '<li>Current registered devices, 510(k), UDI identifiers and manufacturer catalogue references describe different product identities.</li>'+
+      '<li>One Stago product is explicitly described as containing <strong>human plasma</strong> in a commercial product catalogue. Venom and heparin references require contextual review.</li>'+
+      '<li>Only '+num(confirmed)+' manufacturer-FEI FDA entry/document/product lines are verified in <strong>two isolated monthly archives</strong>, not in the complete 2016–2026 period.</li>'+
+      '<li>Material regulatory classifications alone do not prove shipping permits, HTS classification or noncompliance.</li>'+
+      '</ul><div class="details"><strong>Audit boundary</strong><p class="small">The FDA official manifest advertises 130 archives from January 2016 to October 2026. The certified historical-month coverage remains incomplete.</p>'+
+      '<p class="small">'+sourceLink("https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm","FDA monthly source portal")+'</p></div></div>';
+    return statusArea()+'<section class="twocol">'+card("Global group footprint",
+      '<div id="countryMap"></div><div class="map-caption">Colored countries indicate source-linked Stago site addresses only; country polygons are not locations of individual factories or shipment routes. Click a country to filter.</div>',
+      "Country selection updates location and origin-specific views")+
+      card("Evidence chain and safeguards",narrative,"Why an FDA code is not a chemical composition or tariff code")+
+      '</section><section class="twocol equal">'+
+      card("Current source baseline",
+        '<div class="card-pad"><div class="summary-facts"><div><b>'+num(all("products").counts?.distinct_fei_proprietary_name_code_k_combinations)+'</b><small>FEI–registered product combinations</small></div>'+
+        '<div><b>'+num(all("products").counts?.matched_510k_records)+'</b><small>Direct applicant 510(k) matches</small></div>'+
+        '<div><b>'+num(all("udi").matched_distinct_record_keys)+'</b><small>FDA UDI labeler records</small></div>'+
+        '<div><b>'+num(sourceCount)+'</b><small>Source inventory entries</small></div></div>'+
+        '<p class="small muted">Reference counts are drawn from source extracts and are not additive distinct commercial product counts.</p></div>')+
+      card("Priority unresolved evidence",
+        '<div class="card-pad"><ul class="simple-list">'+
+        '<li>Manufacturer IFU and SDS composition for Barbital, venom, human/animal plasma and reagents.</li>'+
+        '<li>Product-specific DEA exemption and APHIS/wildlife applicability.</li>'+
+        '<li>Reliable importer-to-product or bill-of-lading identifiers.</li>'+
+        '<li>Ten-digit HTSUS classification and customs origin by actual imported product.</li>'+
+        '<li>Remaining historical FDA import archive and refusal coverage.</li></ul></div>')+
+      '</section>';
+  }
+  function facilityRows(){
+    return locations().map(f=>'<tr><td><strong>'+esc(f.name)+'</strong><small>'+esc(f.address)+'</small></td>'+
+      '<td>'+pill(f.country,"")+'<small>'+esc((f.roles||[]).join(", "))+'</small></td>'+
+      '<td>'+(f.fei?'<strong>'+esc(f.fei)+'</strong>':pill("FEI not verified","review"))+
+      '<small>'+esc(f.evidence_class)+'</small>'+sourceLink(f.source_url,"Source")+'</td></tr>');
+  }
+  function getImporterRows(){
+    const d=all("importer"),rs=d.relationships||{};
+    return Object.values(rs).flat().filter(x=>matchCountry(x.importer_country) && contains([
+      x.manufacturer_fei,x.importer_name,x.importer_country,x.source_relationship_type])).slice(0,200).map(r=>
+      '<tr><td><strong>'+esc(r.importer_name||"Name unresolved")+'</strong><small>'+esc(r.importer_country||"")+'</small></td>'+
+      '<td>'+esc(r.manufacturer_fei||"")+'<small>'+esc(r.source_relationship_type||"")+'</small></td><td>'+
+      pill(r.importer_identity_status||"FDA source declaration","review")+'</td></tr>');
+  }
+  function renderCompany(){
+    const rows=facilityRows(),d=all("importer");
+    return statusArea()+'<section class="twocol">'+
+      card("Facility geography",
+        '<div id="countryMap"></div><div class="map-caption">Country-polygons only, no inferred routes. '+num(rows.length)+' source-linked addresses currently visible.</div>',
+        "Group footprint by reported country")+
+      card("Legal entity relationship caution",
+        '<div class="card-pad"><p>Original FEIs, an additional historical FDA recalling-firm FEI, and company-site directory addresses are separate evidence classes. A shared location does not establish one legal entity.</p>'+
+        '<p>DSRV, Tcoag and HemoSonics corporate histories have valid-time implications; predecessor records should not automatically roll up to Stago.</p>'+
+        '<p><a href="stago.html">View complete Stago facility case study</a></p></div>')+'</section>'+
+      '<section style="margin:14px 0">'+card("Registered and associated facility addresses",
+         table(["Legal or site name","Country / roles","FDA FEI and source",],rows),"Nine user-supplied FEIs + one historical recall FEI; other locations are candidates")+'</section>'+
+      '<section style="margin:14px 0">'+card("Manufacturer–importer declarations",
+         table(["Reported importer","Linked manufacturer FEI","Evidence"],getImporterRows(),
+           "FDA manufacturer-to-importer ZIP ingestion is pending or contains no Stago-specific rows.")+
+         '<div class="card-pad small muted">Declared FDA parties are not independently verified importers of record for a specific shipment. '+sourceLink("https://www.fda.gov/medical-devices/medical-device-establishment-registration-device-registration-and-listing/establishment-registration-and-medical-device-listing-files-download","Official relationship files")+'</div>',
+         d.relationship_rows===undefined?"Source extraction pending":num(d.relationship_rows)+" FDA declaration rows (not shipments)")+'</section>';
+  }
+  function productButton(r){
+    return '<button class="btn" data-product="'+esc(r.reference_number)+'">Detail</button>';
+  }
+  function renderProductDetail(){
+    if(!state.product)return '<div class="card-pad small muted">Select a catalogue reference to inspect its evidence chain and source page.</div>';
+    const item=list("catalog","products").find(x=>x.reference_number===state.product);
+    if(!item)return '<div class="card-pad">Selected catalogue reference not found in this source version.</div>';
+    const ev=list("materialEvidence","evidence").filter(x=>x.product_reference===item.reference_number);
+    const pieces=ev.map(x=>'<div class="evidence '+(x.evidence_status.startsWith("documented")?"":"review")+'"><strong>'+esc(x.product_name)+'</strong>'+pill(x.evidence_status)+
+      '<p>'+esc(x.analyst_reason||"")+'</p><p class="tiny">Source: '+esc(x.source_page_label||"")+ " • "+sourceLink(x.source_url,"Original catalogue")+'</p></div>').join("");
+    return '<div class="card-pad"><h3>'+esc(item.product_name)+'</h3><div class="summary-facts">'+
+      '<div><small>Manufacturer catalogue reference</small><b>'+esc(item.reference_number)+'</b></div>'+
+      '<div><small>Publication edition</small><b>'+esc(item.source_year)+'</b></div></div>'+
+      '<p class="small">Original manufacturer document, PDF page '+num(item.source_page)+': '+sourceLink(item.source_catalogue_url+"#page="+item.source_page,"View evidence page")+'</p>'+
+      '<p class="small">Matched material evidence: '+num(ev.length)+'. No verified import line or HTSUS classification is linked to this commercial reference.</p>'+
+      (pieces||'<div class="details"><strong>Composition not established</strong><p>No reviewed IFU/SDS evidence for this product reference. It is not evidence that regulated materials are absent.</p></div>')+'</div>';
+  }
+  function renderProducts(){
+    const a=catalogue();
+    const rows=a.slice(state.page*75,(state.page+1)*75).map(p=>
+      '<tr><td><strong>'+esc(p.product_name)+'</strong><small>Catalogue '+esc(p.source_year)+', page '+esc(p.source_page)+'</small></td>'+
+      '<td>'+pill(p.reference_number,"")+'</td><td>'+sourceLink(p.source_catalogue_url+"#page="+p.source_page,"Original PDF")+' '+productButton(p)+'</td></tr>');
+    const totalPages=Math.max(1,Math.ceil(a.length/75));
+    const udiRows=devices().slice(0,90).map(r=>
+      '<tr><td><strong>'+esc(r.brand_name||"Brand not provided")+'</strong><small>'+esc(r.company_name||"")+'</small></td>'+
+      '<td>'+esc(r.device_identifier||"Not provided")+'<small>'+esc(r.version_model_number||"")+'</small></td>'+
+      '<td>'+esc((r.product_codes||[]).join(", "))+'<small>labeler ≠ manufacturing site</small></td></tr>');
+    const regRows=list("products","registered_products").filter(p=>contains([p.proprietary_name,p.manufacturer_fei,p.fda_product_code,p.k_number])).slice(0,75).map(x=>
+      '<tr><td><strong>'+esc(x.proprietary_name)+'</strong><small>'+esc(x.registered_establishment||"")+'</small></td>'+
+      '<td>'+esc(x.manufacturer_fei)+'</td><td>'+esc(x.fda_product_code)+'<small>'+esc(x.k_number||"No linked clearance")+'</small></td></tr>');
+    return statusArea()+'<section class="twocol">'+
+      card("Manufacturer catalogue",
+        table(["Product name","Catalogue reference","Original source / details"],rows)+
+        '<div class="card-pad"><button class="btn" data-page="-1" '+(state.page===0?"disabled":"")+'>Previous</button> <span class="small muted">Page '+(state.page+1)+' / '+totalPages+' • '+num(a.length)+' selected references</span> <button class="btn" data-page="1" '+(state.page+1>=totalPages?"disabled":"")+'>Next</button></div>',
+        "Stago US 2024/2025 official product reference data; no formulation inference")+
+      card("Product detail / evidence",renderProductDetail(),
+        "A full catalogue or UDI reference is not a shipment-level product match")+'</section>'+
+      '<section class="twocol equal">'+
+      card("FDA UDI labeler products",table(["Brand / labeler","Device identifier / model","FDA product code"],udiRows),
+        "Showing up to 90 rows; "+num(devices().length)+" matching identifiers")+
+      card("FDA registered device listing rows",table(["Registered proprietary name","Reported manufacturer FEI","FDA product code"],regRows),
+        "Showing up to 75 rows; full distinct combinations available: "+num(list("products","registered_products").length))+'</section>';
+  }
+  function materialEvidenceRows(m){
+    const rows=list("materialEvidence","evidence").filter(x=>x.material_id===m.id);
+    if(!rows.length)return '<div class="details">No directly established link to a Stago commercial product in the reviewed evidence.</div>';
+    return rows.map(x=>'<div class="evidence '+(x.evidence_status.startsWith("documented")?"":"review")+'"><strong>'+
+      esc(x.product_name)+' ('+esc(x.product_reference)+')</strong>'+pill(x.evidence_status)+
+      '<p>'+esc(x.analyst_reason)+'</p><p class="tiny">'+sourceLink(x.source_url,"Manufacturer source")+
+      ' · '+esc(x.source_page_label||"")+'</p></div>').join("");
+  }
+  function renderMaterials(){
+    const selected=mats();
+    return statusArea()+
+      '<section class="twocol"><section class="card"><div class="header-line"><div><h2>Material master</h2><p>'+
+      num(selected.length)+' visible source-qualified material or taxonomic reference records. Inclusion does not imply product use.</p></div></div>'+
+      '<div class="scroll">'+selected.map(m=>'<div class="term-card" data-material="'+esc(m.id)+'">'+
+      '<strong>'+esc(m.name)+'</strong><div class="small muted">'+esc((m.categories||[]).join(" • "))+'</div>'+
+      '<div style="margin-top:7px">'+pill(m.product_link_status)+'</div></div>').join("")+'</div></section>'+
+      card("Material evidence and rule context",
+      '<div class="card-pad" id="materialDetail"><p>Select a material to view explicit product evidence, candidate relationships, agency authority and limitations.</p>'+
+      '<p>Example: barbital is a DEA-listed substance, but there is currently no verified evidence in this pilot establishing it is present in a specific Stago product.</p></div>',
+      "Multiple classifications can apply, independently and conditionally")+'</section>';
+  }
+  function materialDetail(id){
+    const m=list("materials","materials").find(x=>x.id===id);if(!m)return;
+    const rule=m.regulatory||{};
+    const area=$("materialDetail");if(!area)return;
+    area.innerHTML='<h3>'+esc(m.name)+'</h3><p>'+pill(m.product_link_status)+'</p>'+
+      '<div class="details"><strong>Classification</strong><p>'+esc((m.categories||[]).join("; "))+'</p>'+
+      '<p class="small">Biological species: '+esc(m.species||"Unresolved")+'</p>'+
+      '<p class="small">Legal authority: '+esc(rule.authority||"Not yet determined")+'; applicability: '+
+      esc(rule.applicability||"Requires product- and jurisdiction-specific evaluation")+'</p>'+
+      '<p>'+sourceLink(m.source,"Source/reference")+'</p></div><h3 style="margin-top:17px">Product relationships</h3>'+
+      materialEvidenceRows(m);
+  }
+  function renderDEA(){
+    const s=list("materials","materials").filter(x=>(x.categories||[]).some(t=>/dea|chemical|hazard/.test(t)));
+    return '<section class="kpis">'+kpi("Verified Stago product–barbital links","Not established","Do not interpret as confirmation of zero use")+
+      kpi("Barbital federal schedule","IV","DEA code 2145")+
+      kpi("Exempt preparation matches","Not established","Product and supplier specific")+
+      kpi("Official DEA schedule list","2026","Legal interpretation requires actual preparation")+'</section>'+
+      '<section class="twocol">'+card("Barbital — verified substance-level classification",
+      '<div class="card-pad"><h3>Schedule IV, code 2145</h3><p>Barbital is listed under 21 CFR §1308.14(c)(3). Applicable salts and a preparation’s exact formulation must be assessed independently; scheduling alone is not a determination about a Stago product.</p>'+
+      '<p>'+sourceLink("https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.14","Current 21 CFR §1308.14")+'</p>'+
+      '<div class="details"><strong>Exemption rule</strong><p>Search the product-, manufacturer- and preparation-specific DEA exempt chemical preparations list. An exemption for a different manufacturer or formulation cannot be borrowed.</p>'+
+      '<p>'+sourceLink("https://www.deadiversion.usdoj.gov/schedules/exempt/exempt_chemlist.pdf","DEA exempt preparations list, Apr 2026")+'</p></div></div>')+
+      card("Review queue: materials, not violations",'<div class="card-pad">'+s.map(m=>
+        '<div class="evidence review"><strong>'+esc(m.name)+'</strong>'+pill(m.product_link_status)+
+        '<p class="small">'+esc(m.regulatory?.applicability||"Material-specific agency analysis is outstanding")+'</p>'+
+        sourceLink(m.source,"Official reference")+'</div>').join("")+'</div>',
+        "Chemical hazards, DEA schedules and commercial formulation must be separately evaluated")+'</section>';
+  }
+  function renderAnimal(){
+    const sel=list("materials","materials").filter(m=>m.type==="biological"&&(m.categories||[]).some(x=>/origin|venom|animal|wildlife|species|human|plasma/.test(x)));
+    const evidence=sel.map(m=>'<tr><td><strong>'+esc(m.name)+'</strong><small>'+esc(m.species||"Species not established")+'</small></td><td>'+
+      pill(m.product_link_status)+'</td><td>'+sourceLink(m.source,"Evidence / guidance")+'</td></tr>');
+    return '<section class="kpis">'+kpi("Confirmed human plasma product","1 reviewed link","Pool Norm, source description is explicit")+
+      kpi("Confirmed wildlife species used","Not established","Assay method ≠ species or source")+
+      kpi("Species-level permits","Requires review","APHIS / USFWS / CITES conditional tests")+
+      kpi("Protected species matches","Not established","No validated product + species + listing-date linkage")+'</section>'+
+      '<section class="twocol">'+card("Biological and animal-origin materials",
+       table(["Reference material / species","Product evidence","Source"],evidence),
+       "Candidate references are not verified product compositions")+
+       card("Agency applicability conditions",'<div class="card-pad">'+
+       '<h3>APHIS animal-derived materials</h3><p>Review species, material form, source country, processing, intended use and whether a kit is finished versus bulk.</p>'+
+       '<p>'+sourceLink("https://www.aphis.usda.gov/animal-product-import","USDA APHIS animal-product import requirements")+'</p>'+
+       '<h3>USFWS / CITES wildlife rules</h3><p>A venom-based assay is not, by itself, evidence of imported wildlife, a CITES-listed species or a protected wildlife shipment.</p>'+
+       '<p>'+sourceLink("https://trade.cites.org/","CITES trade records")+' · '+sourceLink("https://www.fws.gov/program/office-of-law-enforcement/information-importers-exporters","USFWS imports/exports")+'</p>'+
+       '<div class="details"><strong>Case review required</strong><p>DRVV methods, Reptilase enzyme source and bovine/porcine candidate materials require IFU/SDS or validated supplier documentation before applying species controls.</p></div></div>')+'</section>';
+  }
+  function importOverviewRows(){
+    const entries=[all("import2016"),all("import2026")].filter(d=>d.month);
+    return entries.map(d=>'<tr><td><strong>'+esc(d.month)+'</strong><small>'+num(d.counts?.source_rows_scanned)+' full FDA source lines screened</small></td>'+
+      '<td><strong>'+num(d.counts?.confirmed_manufacturer_fei)+'</strong><small>Exact declared manufacturer FEI</small></td>'+
+      '<td>'+num((d.counts?.manufacturer_name_review||0)+(d.counts?.filer_name_review||0))+
+      '<small>Name/filer review candidates, not confirmed</small></td>'+
+      '<td>'+sourceLink(d.official_archive_url,"Original FDA ZIP")+'</td></tr>');
+  }
+  function originSummary(){
+    const entries=[all("import2016"),all("import2026")].filter(d=>d.month);
+    const rows=[];
+    for(const d of entries){
+      for(const [country,count] of Object.entries(d.by_reported_origin||{})){
+        if(!matchCountry(country))continue;
+        rows.push({country,month:d.month,count});
+      }
+    }
+    rows.sort((a,b)=>b.count-a.count);
+    return table(["FDA reported origin","Archive month","Matched and review lines"],rows.map(x=>
+       '<tr><td>'+esc(x.country)+'</td><td>'+esc(x.month)+'</td><td>'+num(x.count)+'</td></tr>'),
+       "No source line origin matches for selected country.");
+  }
+  function codesSummary(){
+    const entries=[all("import2016"),all("import2026")].filter(x=>x.month);
+    return entries.flatMap(d=>Object.entries(d.by_fda_product_code||{}).map(([code,count])=>({month:d.month,code,count})))
+      .sort((a,b)=>b.count-a.count).slice(0,45).map(v=>'<tr><td><strong>'+esc(v.code)+'</strong><small>FDA product code, not HTSUS</small></td>'+
+        '<td>'+esc(v.month)+'</td><td>'+num(v.count)+'</td></tr>');
+  }
+  function renderImports(){
+    const d=all("coverage"),complete=d.verified_month_count;
+    return '<section class="kpis">'+kpi("Official monthly archive periods","130","January 2016 to October 2026")+
+      kpi("Complete multi-month audit",complete===undefined?"In progress":num(complete)+" / 130","Do not imply full history if any month is missing")+
+      kpi("Product-specific import links","Not verified","No SKU or material listed in FDA product line")+
+      kpi("HTSUS customs classification","Unverified","FDA product code is not 10-digit HTSUS")+'</section>'+
+      '<section style="margin:14px 0">'+card("Verified source-period import cohort",table(
+      ["FDA archive","Manufacturer FEI lines","Unreviewed name candidates","Source"],importOverviewRows()),
+      "Full all-industry scans for two sample months, not a unique physical shipment count")+'</section>'+
+      '<section class="twocol equal">'+card("Countries reported in matched FDA lines",originSummary(),
+      "Totals include FEI-confirmed and name-only candidates, separately identified in monthly audit")+
+      card("FDA product codes in matched lines",table(["FDA code","Source month","Lines"],codesSummary()),
+      "No verified commercial SKU or HTSUS assignment")+'</section>'+
+      '<section class="twocol equal">'+card("Potential HTS heading screening",
+        '<div class="card-pad"><p><strong>3822</strong> · prepared laboratory/diagnostic reagents</p>'+
+        '<p><strong>9027</strong> · instruments for physical or chemical analysis, where fitting</p>'+
+        '<p><strong>9018</strong> · medical equipment, where legally applicable</p>'+
+        '<p class="small muted">Illustrative classification headings only. Ten-digit code, origin, export location, transaction date, statutory exclusions, other duties and customs declarations are unknown for Stago lines.</p>'+
+        '<p>'+sourceLink("https://hts.usitc.gov/","USITC official tariff schedule")+'</p></div>')+
+      card("Evidence grades for product-to-import relationships",
+        '<div class="card-pad"><ul class="simple-list"><li><strong>A:</strong> directly identified commercial SKU in a shipment — none verified.</li>'+
+        '<li><strong>B:</strong> direct imported material and reliable company link — none verified.</li>'+
+        '<li><strong>C:</strong> strong family-level evidence — requires shipper/product corroboration.</li>'+
+        '<li><strong>D:</strong> company/commodity-level FEI association — original FDA code matches only.</li>'+
+        '<li><strong>E:</strong> product-material exposure with no verified shipment — annotated separately.</li></ul></div>')+'</section>';
+  }
+  function timelineRows(){
+    const base=list("history","events").map(e=>({date:String(e.year),name:e.entity,description:e.event,type:"corporate",source:e.source}));
+    const apps=list("products","direct_510k").map(e=>({date:e.decision_date,name:e.applicant,
+      description:(e.k_number||"")+" · "+(e.device_name||""),type:"FDA 510(k)",source:e.source_url}));
+    const recalls=list("recalls","records").map(x=>x.record||{}).map(r=>({date:r.event_date_initiated||"",
+      name:r.recalling_firm,description:(r.product_res_number||"")+" · "+(r.product_description||"").slice(0,100),
+      type:"FDA device recall",source:"https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm"}));
+    return [...base,...apps,...recalls].filter(x=>contains([x.date,x.name,x.description,x.type]))
+      .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,160);
+  }
+  function renderTimeline(){
+    const a=timelineRows();
+    return '<section class="card"><div class="header-line"><div><h2>Corporate & FDA regulatory timeline</h2><p>Acquisition dates define company ownership; 510(k) and recalls relate to products, not historical ownership without independent evidence.</p></div></div>'+
+      '<div class="card-pad">'+a.map(x=>'<div class="event"><div class="date">'+esc(x.date)+'</div><div><strong>'+
+      esc(x.name||"")+'</strong> '+pill(x.type,x.type==="corporate"?"":"review")+'<p class="small">'+esc(x.description)+'</p>'+
+      sourceLink(x.source,"Original source")+'</div></div>').join("")+'</div></section>';
+  }
+  function renderSources(){
+    const rows=list("sources","sources").filter(s=>contains([s.name,s.authority,s.source_period,s.status]))
+      .map(s=>'<tr><td><strong>'+esc(s.name)+'</strong><small>'+esc(s.authority||"")+'</small></td>'+
+      '<td>'+pill(s.status)+'<small>'+esc(s.source_period||"")+'</small></td>'+
+      '<td>'+num(s.source_rows)+'</td><td>'+num(s.matched_rows)+'</td>'+
+      '<td>'+sourceLink(s.url,"Official source")+'<small>'+esc(s.limitations||"")+'</small></td></tr>');
+    const missing=all("coverage")?.missing_or_failed_months;
+    const blockers=(all("refusals")?.records||[]).filter(x=>x.source_status!=="verified");
+    return '<section class="kpis">'+kpi("Registered source definitions",num(list("sources","sources").length),"Explicit implementation stages")+
+      kpi("FDA multi-month archive status",all("coverage")?.verified_month_count===undefined?"Incomplete":num(all("coverage").verified_month_count)+" / 130","CI outputs, not script existence")+
+      kpi("Unverified monthly archives",missing?.length===undefined?"Not measured":num(missing.length),"No inferred zeros for missing periods")+
+      kpi("Historical refusal source blockers",all("refusals")?.records?" "+num(blockers.length):"Not measured","Access failures remain distinct from zero refusals")+'</section>'+
+      card("Source coverage, measured records and blockers",table(["Source","Status / vintage","Source rows","Matched rows","Original evidence"],rows),
+        "No source is called complete without an actual ingestion output")+
+      '<section class="twocol equal" style="margin-top:14px">'+
+      card("Validation rules",'<div class="card-pad"><ul class="simple-list">'+
+      '<li>Source SHA-256 and original ZIP/CRC matching when available</li>'+
+      '<li>Exact FEI on original FDA source versus name-only quarantine</li>'+
+      '<li>Original product catalogue document page and revision</li>'+
+      '<li>Separate commercial product/ingredient/analyte roles</li>'+
+      '<li>Distinct customs HTSUS, FDA commodity code and legal rate</li>'+
+      '<li>Unknown source/missing permit never treated as a violation</li></ul></div>')+
+      card("Outstanding source limitations",'<div class="card-pad"><p>Source materials under review include Stago IFUs and SDSs, historical FDA importer files, complete FDA historical archive, DEA exempt preparations, APHIS and USFWS/CITES historical status.</p>'+
+      '<p>Registered importer relationships are declared regulatory roles, not equivalent to a transaction-specific importer-of-record.</p>'+
+      '<p>'+sourceLink("https://github.com/jhennessy-pharm3r/ImportDemo/pull/4","Follow verified extraction work")+'</p></div>')+'</section>';
+  }
+  function renderStago(){
+    const matsList=list("materialEvidence","evidence");
+    const documented=matsList.filter(x=>x.evidence_status.startsWith("documented"));
+    return statusArea()+'<section class="twocol">'+
+      card("What Stago makes",'<div class="card-pad"><p>Stago manufactures coagulation diagnostic instruments and reagents. The source-backed case study combines the group facility directory, FDA device listings, direct 510(k) applicants, manufacturer catalogues and UDI-labelled commercial products.</p>'+
+      '<div class="summary-facts"><div><b>'+num(list("facilities","facilities").length)+'</b><small>source-linked site/address rows</small></div>'+
+      '<div><b>'+num(all("catalog").distinct_latest_reference_numbers)+'</b><small>distinct catalogue references</small></div>'+
+      '<div><b>'+num(list("products","direct_510k").length)+'</b><small>direct applicant-name 510(k) records</small></div>'+
+      '<div><b>'+num(list("udi","records").length)+'</b><small>UDI labeler identifiers</small></div></div>'+
+      '<p>'+sourceLink("stago.html","Full Stago facilities and FDA product viewer")+'</p></div>')+
+      card("Regulated-material evidence under review",
+        '<div class="card-pad">'+matsList.map(e=>'<div class="evidence '+(e.evidence_status.startsWith("documented")?"":"review")+'"><strong>'+
+        esc(e.product_name)+'</strong><span class="small"> Catalogue '+esc(e.product_reference)+'</span><p>'+esc(e.analyst_reason)+'</p>'+
+        pill(e.evidence_status)+'</div>').join("")+'</div>',
+        "Only explicit formulation disclosures establish contents; method and analyte references are not composition")+'</section>'+
+      '<section class="twocol equal">'+card("Trade theory corrected",'<div class="card-pad"><p>Stago primarily operates in IVD devices and diagnostic reagents. The prior pharma-only tariff screening does not establish legal duties for this product mix.</p>'+
+      '<p>Device, reagent, and component-specific 10-digit HTS classification plus customs transaction details remain required.</p></div>')+
+      card("Case study evidence gaps",'<div class="card-pad"><p>Validated IFU/SDS compositions, exact DEA exemption applicability, venom species and source, manufacturer-to-importer identity, direct imported SKU and historical tariff classification remain incomplete.</p>'+
+      '<p><strong>Compliance status:</strong> No noncompliance is inferred from these missing datasets.</p></div>')+'</section>';
+  }
+  const views={
+    overview:["Regulated materials overview","Verified evidence, source quality and conditional trade exposure.",renderOverview],
+    company:["Company regulatory exposure","Corporate footprint, manufacturing identities and FDA importer declarations.",renderCompany],
+    products:["Product & reagent explorer","Original catalogue references, FDA registered devices and UDI labeler identifiers.",renderProducts],
+    materials:["Materials explorer","Human, animal, wildlife, hazardous and DEA reference records with evidence roles.",renderMaterials],
+    dea:["DEA & regulated chemicals","Separate a scheduled substance from a documented commercial formulation or exemption.",renderDEA],
+    animal:["Animal & wildlife materials","Species, assay principles, human origin and conditional import requirements.",renderAnimal],
+    imports:["Imports & tariff exposure","Verified FDA source lines, geography and legal customs-classification gaps.",renderImports],
+    timeline:["Corporate & regulatory timeline","Source-linked clearances, corporate events and recalled products.",renderTimeline],
+    sources:["Data quality & provenance","Downloaded versus reviewed sources, date coverage and known blockers.",renderSources],
+    stago:["Diagnostica Stago case study","Integrated product, site, material and international supply-chain evidence.",renderStago]
+  };
+  function render(){
+    if(leafletMap){leafletMap.remove();leafletMap=null;}
+    const h=decodeURIComponent(location.hash).match(/^#\/([a-z-]+)/);
+    state.tab=h&&allowedTabs.has(h[1])?h[1]:"overview";
+    const entry=views[state.tab];heading(entry[0],entry[1]);
+    for(const el of document.querySelectorAll("[data-tab]"))el.classList.toggle("active",el.dataset.tab===state.tab);
+    state.page=state.page||0;
+    $("tab-view").innerHTML=entry[2]();
+    if($("countryMap")) setTimeout(renderMap,40);
+  }
+  function renderMap(){
+    const target=$("countryMap"),geo=all("geodata");
+    if(!target||!geo.features||!window.L)return;
+    const map=L.map(target,{zoomControl:true,worldCopyJump:false}).setView([23,12],2);
+    leafletMap=map;
+    const counts={};for(const f of list("facilities","facilities"))counts[f.country]=(counts[f.country]||0)+1;
+    L.geoJSON(geo,{style:f=>{
+      const n=counts[f.properties?.code]||0,active=state.country&&f.properties?.code===state.country;
+      return {color:active?"#a85e47":"#c3d2cc",weight:active?2:0.65,
+        fillColor:active?"#b7775d":n?"#528781":"#ecf2ee",fillOpacity:active?0.88:n?0.76:0.45};
+    },onEachFeature:(f,layer)=>{
+      const code=f.properties?.code||"",n=counts[code]||0;
+      layer.bindTooltip(esc(f.properties?.name||code)+": "+n+" source-linked addresses");
+      layer.on("click",()=>{if(!n)return;state.country=state.country===code?"":code;
+        $("country").value=state.country;pushURL();render();});
+    }}).addTo(map);
+    L.control.scale({imperial:false}).addTo(map);
+    setTimeout(()=>map.invalidateSize(),70);
+  }
+  function options(){
+    const countries=[...new Set(list("facilities","facilities").map(x=>x.country).concat(
+      [all("import2016"),all("import2026")].flatMap(d=>Object.keys(d.by_reported_origin||{}))))].filter(Boolean).sort();
+    $("country").innerHTML='<option value="">All countries</option>'+countries.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+    const cats=[...new Set(list("materials","materials").flatMap(x=>x.categories||[]))].sort();
+    $("category").innerHTML='<option value="">All material classes</option>'+cats.map(x=>'<option value="'+esc(x)+'">'+esc(x.replace(/_/g," "))+'</option>').join("");
+    for(const id of ["q","country","category","evidence"])$(id).value=state[id];
+  }
+  function bind(){
+    document.querySelectorAll("[data-tab]").forEach(a=>a.addEventListener("click",()=>{state.page=0;state.product="";pushURL(true);}));
+    for(const id of ["country","category","evidence"]){
+      $(id).addEventListener("change",()=>{state[id]=$(id).value;state.page=0;pushURL();render();});
+    }
+    let keyDebounce;
+    $("q").addEventListener("input",()=>{state.q=$("q").value;state.page=0;
+      clearTimeout(keyDebounce);keyDebounce=setTimeout(()=>{pushURL(true);render();$("q").focus();},160);});
+    $("clear").addEventListener("click",()=>{
+      state.q="";state.country="";state.category="";state.evidence="";state.product="";state.page=0;
+      for(const id of ["q","country","category","evidence"])$(id).value="";
+      pushURL();render();});
+    $("share").addEventListener("click",async()=>{
+      try{await navigator.clipboard.writeText(location.href);$("share").textContent="Link copied";}
+      catch { prompt("Copy this link",location.href); }
+      setTimeout(()=>$("share").textContent="Copy filtered link",1700);
+    });
+    $("tab-view").addEventListener("click",e=>{
+      const product=e.target.closest("[data-product]");
+      if(product){state.product=product.dataset.product;pushURL();render();return;}
+      const page=e.target.closest("[data-page]");
+      if(page){state.page=Math.max(0,state.page+Number(page.dataset.page));render();return;}
+      const mat=e.target.closest("[data-material]");
+      if(mat){materialDetail(mat.dataset.material);}
+    });
+    window.addEventListener("hashchange",()=>{state.page=0;render();});
+    window.addEventListener("popstate",restoreURL);
+  }
+  async function fetchJson(path,required=false){
+    try{
+      const res=await fetch(path,{cache:"no-cache"});
+      if(!res.ok)throw new Error("HTTP "+res.status+" "+path);
+      const obj=await res.json();return obj;
+    }catch(e){errors[path]=String(e);if(required)throw e;return null;}
+  }
+  async function start(){
+    try{
+      const fields=Object.entries(paths);
+      await Promise.all(fields.map(async ([id,path])=>{
+        const required=["facilities","products","udi","materials","materialEvidence","sources","catalog"].includes(id);
+        data[id]=await fetchJson(path,required);
+      }));
+      options();bind();render();
+    }catch(err){
+      $("tab-view").innerHTML='<div class="sourcing"><strong>Required source file failed to load</strong><p>'+
+        esc(String(err.message||err))+'</p><p>The module cannot claim verified output until its required data are published.</p></div>';
+      console.error("Regulated materials source failure",err,errors);
+    }
+  }
+  start();
+})();
