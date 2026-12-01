@@ -13,7 +13,7 @@ const fname="https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm";
 const productBuilder="https://www.fda.gov/industry/import-program-tools/product-codes-and-product-code-builder";
 const names={};
 const country=c=>{if(!c||c==="Unknown")return "Unknown";if(names[c])return names[c];try{const n=new Intl.DisplayNames(["en"],{type:"region"}).of(c);return names[c]=n===c?c:n+" ("+c+")"}catch(e){return c}};
-let companies=[],products=[],manifest=null,loaded=false,loading=null,routing=false;
+let companies=[],products=[],manifest=null,loaded=false,loading=null,routing=false,masterLoaded=false;
 let officialLabels=null,labelPromise=null;
 let companyFilter="",productFilter="",companyPage=0,productPage=0,companyCountry="",productCat="";
 const companyMap=new Map(),productMap=new Map(),cache=new Map();
@@ -25,19 +25,45 @@ async function getJson(path){
   return response.json();
 }
 async function ensure(){
-  if(loaded)return;
-  if(loading)return loading;
-  loading=Promise.all([getJson("manifest.json"),getJson("companies.json"),getJson("products.json")]).then(([m,c,p])=>{
-    if(!m.totalFDAProductLineRecords||!Array.isArray(c)||!Array.isArray(p))throw Error("Invalid intelligence dataset");
-    manifest=m;companies=c;products=p;
-    c.forEach(x=>companyMap.set(x.id,x));p.forEach(x=>productMap.set(x.code,x));
-    loaded=true;
-  }).catch(err=>{loading=null;throw err});
-  return loading;
+ if(loaded)return;
+ if(loading)return loading;
+ const baseline=Promise.all([getJson("manifest.json"),getJson("companies.json"),getJson("products.json")]);
+ const master=Promise.all([
+  fetch("data/history/overview.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null),
+  fetch("data/history/master_manifest.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null),
+  fetch("data/history/master_companies.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null),
+  fetch("data/history/master_products.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null)
+ ]).then(([overview,m,c,p])=>{
+  if(!overview?.crossfilterReady||!m||!Array.isArray(c)||!Array.isArray(p))return null;
+  const count=overview.archivePeriods.reduce((n,x)=>n+x.selectedRows,0);
+  if(m.selectedFdaProductLineRows!==count||c.length!==overview.distinctCompanyIdentities||p.length!==overview.distinctFdaCodes)
+   throw Error("Longitudinal company/product source manifest mismatches verified FDA archives");
+  if(c.reduce((n,x)=>n+x.count,0)!==count||p.reduce((n,x)=>n+x.count,0)!==count)
+   throw Error("Longitudinal company/product row totals fail reconciliation");
+  if(new Set(c.map(x=>x.id)).size!==c.length||new Set(p.map(x=>x.code)).size!==p.length)
+   throw Error("Duplicate source identities in verified longitudinal directory");
+  return {manifest:m,companies:c,products:p};
+ }).catch(e=>{console.warn("Longitudinal directory unavailable; keeping verified October index",e.message);return null});
+ loading=Promise.all([baseline,master]).then(([old,longitudinal])=>{
+   const [m,c,p]=old;
+   if(!m.totalFDAProductLineRecords||!Array.isArray(c)||!Array.isArray(p))
+    throw Error("Invalid October verified FDA intelligence index");
+   if(longitudinal){
+    manifest={...longitudinal.manifest,
+      totalFDAProductLineRecords:longitudinal.manifest.selectedFdaProductLineRows,
+      uniqueFeis:longitudinal.manifest.manufacturerFeis};
+    companies=longitudinal.companies;products=longitudinal.products;masterLoaded=true;
+   }else{manifest=m;companies=c;products=p;masterLoaded=false}
+   companyMap.clear();productMap.clear();
+   companies.forEach(x=>companyMap.set(x.id,x));
+   products.forEach(x=>productMap.set(x.code,x));
+   loaded=true;
+ }).catch(err=>{loading=null;throw err});
+ return loading;
 }
 function stat(label,value){return '<div class="int-stat"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>'}
 function tag(label,style=""){return '<span class="int-tag '+style+'">'+esc(label)+'</span>'}
-function heading(title,subtitle){return '<div class="int-hero"><div><div class="int-kicker">FDA Import Intelligence / October 2026</div><h2>'+esc(title)+'</h2><p>'+esc(subtitle)+'</p></div>'+tag("Official FDA source","")+'</div>'}
+function heading(title,subtitle){return '<div class="int-hero"><div><div class="int-kicker">FDA Import Intelligence / Aug–Oct 2026</div><h2>'+esc(title)+'</h2><p>'+esc(subtitle)+'</p></div>'+tag("Official FDA source","")+'</div>'}
 function breadcrumb(kind,slug){
   return '<div class="int-breadcrumb"><button data-back="'+esc(kind)+'">← Back to '+(kind==="companies"?"company directory":"product directory")+'</button><span>/</span><span>'+esc(slug)+'</span></div>';
 }
