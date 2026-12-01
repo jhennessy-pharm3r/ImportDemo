@@ -139,6 +139,45 @@ def main():
                 "name_candidates_in_master":related_name_rows}
             matches[kind]=found
     fetch_source("registration")
+    # Independently reconcile original FDA import-source manufacturer FEI/name
+    # review candidates against current FDA REG_KEY/FEI_NUMBER master. This
+    # is NOT a declaration that any candidate is currently in the Stago group.
+    candidate_file=ROOT/"data/stago/facility_candidate_feis.json"
+    candidate_source=json.loads(candidate_file.read_text(encoding="utf-8"))
+    candidate_feis={x["fei"]:x for x in candidate_source["records"]}
+    matches_by_fei={fei:[] for fei in candidate_feis}
+    for value in registration_by_key.values():
+        original_fei=str(value.get("source_fei_number") or "").strip()
+        if original_fei in matches_by_fei:
+            matches_by_fei[original_fei].append({
+                "fda_registration_key":value.get("registration_key"),
+                "registration_number":value.get("registration_number"),
+                "reported_name":value.get("establishment_name"),
+                "address_line_1":value.get("establishment_address"),
+                "city":value.get("establishment_city"),
+                "iso_country":value.get("establishment_country"),
+                "fei":original_fei
+            })
+    candidate_report={
+        "as_of":dt.datetime.now(dt.timezone.utc).isoformat(),
+        "source":"FDA original Registration.zip REG_KEY/FEI_NUMBER source master",
+        "source_url":archives["registration"]["source_url"],
+        "source_zip_sha256":archives["registration"]["sha256"],
+        "fda_registrations_scanned":archives["registration"]["rows_processed"],
+        "candidate_FEIs":len(candidate_feis),
+        "candidate_current_registry_matches":sum(bool(x) for x in matches_by_fei.values()),
+        "records":[{"fei":fei,"source_reported_names":item["reported_names"],
+            "original_fda_import_line_rows":item["line_rows"],
+            "current_fda_registration_rows":matches_by_fei[fei],
+            "current_fda_registration_match_count":len(matches_by_fei[fei]),
+            "group_ownership_and_current_operation_verified":False}
+            for fei,item in candidate_feis.items()],
+        "limitations":["A current FDA REG_KEY listing is not proof of historic validity, physical site ownership, or imports.",
+            "No exact current registration match means unobserved in this snapshot, not an invalid historical FDA manufacturer FEI.",
+            "Candidate links remain name-review only until separately corroborated as group facilities."]}
+    (OUT/"candidate_fei_reconciliation.json").write_text(json.dumps(candidate_report,indent=2)+"\n",encoding="utf-8")
+    print("FDA candidate FEI current registration matches:",candidate_report["candidate_current_registry_matches"],
+          "/",len(candidate_feis),flush=True)
     if not reg_keys:
         diagnostic={"status":"unresolved_registration_key_mapping",
           "seed_registration_numbers":list(seed),
