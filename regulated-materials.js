@@ -11,6 +11,7 @@
     sources:"data/regulated/source_registry.json",
     import2016:"data/stago/historical/2016-01.json",
     import2026:"data/stago/historical/2026-10.json",
+    crosswalk:"data/regulated/stago_fda_code_crosswalk.json",
     coverage:"data/stago/historical/coverage.json",
     importer:"data/stago/importer_relationships/relationships.json",
     refusals:"data/stago/refusals/manifest.json",
@@ -297,7 +298,7 @@
     const d=all("coverage"),complete=d.verified_month_count;
     return '<section class="kpis">'+kpi("Official monthly archive periods","130","January 2016 to October 2026")+
       kpi("Complete multi-month audit",complete===undefined?"In progress":num(complete)+" / 130","Do not imply full history if any month is missing")+
-      kpi("Product-specific import links","Not verified","No SKU or material listed in FDA product line")+
+      kpi("Manufacturer + FDA code overlaps",num(all("crosswalk").exact_fei_and_product_code_overlap_lines),"Evidence grade D; not SKU-level imports")+
       kpi("HTSUS customs classification","Unverified","FDA product code is not 10-digit HTSUS")+'</section>'+
       '<section style="margin:14px 0">'+card("Verified source-period import cohort",table(
       ["FDA archive","Manufacturer FEI lines","Unreviewed name candidates","Source"],importOverviewRows()),
@@ -313,7 +314,7 @@
         '<p class="small muted">Illustrative classification headings only. Ten-digit code, origin, export location, transaction date, statutory exclusions, other duties and customs declarations are unknown for Stago lines.</p>'+
         '<p>'+sourceLink("https://hts.usitc.gov/","USITC official tariff schedule")+'</p></div>')+
       card("Evidence grades for product-to-import relationships",
-        '<div class="card-pad"><ul class="simple-list"><li><strong>A:</strong> directly identified commercial SKU in a shipment — none verified.</li>'+
+        '<div class="card-pad"><p><strong>'+num(all("crosswalk").exact_fei_and_product_code_overlap_lines)+'</strong> source lines overlap a current FDA registered device code under the same FEI; <strong>zero</strong> identify a specific imported SKU. This is grade D, not grade A or C.</p><ul class="simple-list"><li><strong>A:</strong> directly identified commercial SKU in a shipment — none verified.</li>'+
         '<li><strong>B:</strong> direct imported material and reliable company link — none verified.</li>'+
         '<li><strong>C:</strong> strong family-level evidence — requires shipper/product corroboration.</li>'+
         '<li><strong>D:</strong> company/commodity-level FEI association — original FDA code matches only.</li>'+
