@@ -17,6 +17,10 @@ udi=load("data/stago/udi/catalogue.json")
 mat=load("data/regulated/materials_reference.json")
 evidence=load("data/regulated/stago_product_material_evidence.json")
 sources=load("data/regulated/source_registry.json")
+sds=load("data/stago/sds/index.json")
+importers=load("data/stago/importer_relationships/normalized.json")
+crosswalk=load("data/regulated/stago_fda_code_crosswalk.json")
+historical_composition=load("data/regulated/stago_historical_fda_composition.json")
 months=[load("data/stago/historical/2016-01.json"),load("data/stago/historical/2026-10.json")]
 assert len(fac["facilities"])==fac["count"]>=41
 feis={str(x["fei"]) for x in fac["facilities"] if x.get("fei")}
@@ -52,7 +56,26 @@ assert plasma["material_id"]=="mat-human-plasma" and plasma["evidence_status"]==
 assert all(not e["evidence_status"].startswith("documented") for e in evidence["evidence"] if e["material_id"]=="mat-russell-viper-venom")
 assert not any(e["material_id"] in ("mat-barbital","mat-sodium-barbital") for e in evidence["evidence"])
 assert all(not item.get("import_shipment_confirmed",False) for item in udi["records"])
-assert len(sources["sources"])>=19
+assert sds["verified_list_count"]==2 and sds["total_index_rows"]==len(sds["records"])==118
+assert sds["unique_catalogue_references"]==len({x["catalogue_reference"] for x in sds["records"]})==73
+assert sds["actual_SDS_documents_downloaded"]==0
+assert all(x["SDS_downloaded"] is False and x["regulated_material_presence_verified"] is False for x in sds["records"])
+assert importers["declared_regulatory_source_rows"]==303
+assert importers["distinct_manufacturer_FEI_importer_registration_pairs"]==len(importers["records"])==4
+assert all(x["actual_customs_importer_of_record_confirmed"] is False and
+           x["product_specific_imports_confirmed"] is False for x in importers["records"])
+assert len({x["importer_fda_registration_key"] for x in importers["records"]})==1
+assert historical_composition["fda_k_number"]=="K061805"
+assert len(historical_composition["direct_composition"])==4
+assert all(x["material_id"] in ids for x in historical_composition["direct_composition"])
+assert historical_composition["current_product_composition_verified"] is False
+assert historical_composition["physical_shipment_verified"] is False
+assert crosswalk["exact_fei_and_product_code_overlap_lines"]==len(crosswalk["links"])==98
+assert crosswalk["raw_confirmed_FDA_line_rows"]==188
+assert crosswalk["unique_product_imports_confirmed"]==0
+assert all(x["evidence_grade"]=="D_company_commodity" and
+           x["specific_commercial_product_import_verified"] is False for x in crosswalk["links"])
+assert len(sources["sources"])>=21
 for s in sources["sources"]:
     assert s["url"].startswith("https://")
     if s["status"] in ("not_ingested","pending_validation","pending_bulk_reconciliation"):
@@ -84,5 +107,10 @@ print(json.dumps({
     "verified_archive_periods":[x["month"] for x in months],
     "verified_manufacturer_FEI_line_rows":sum(x["counts"]["confirmed_manufacturer_fei"] for x in months),
     "source_definitions":len(sources["sources"]),
+    "FDA_importer_declared_rows":importers["declared_regulatory_source_rows"],
+    "unique_registered_importer_pairs":len(importers["records"]),
+    "hazardous_kit_SDS_index_rows":len(sds["records"]),
+    "historical_verified_510k_reagent_components":len(historical_composition["direct_composition"]),
+    "FDA_manufacturer_code_overlap_lines":len(crosswalk["links"]),
     "status":"PASS"
 },indent=2))
