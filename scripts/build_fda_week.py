@@ -239,8 +239,8 @@ def main():
     if len(selected)!=1:raise RuntimeError("FDA manifest does not contain unique expected monthly archive")
     url=HOST+archive
     archive_info=locate_entries(url)
-    found=[x for x in archive_info["members"] if x["name"]==f"WEEK-{args.week}.csv"]
-    if len(found)!=1:raise ValueError(f"Expected exactly one WEEK-{args.week}.csv")
+    found=[x for x in archive_info["members"] if re.fullmatch(rf"WEEK\s*-\s*{args.week}\.csv", x["name"], flags=re.IGNORECASE)]
+    if len(found)!=1:raise ValueError(f"Expected exactly one week {args.week} CSV member; observed {[x['name'] for x in archive_info['members']}]}")
     with tempfile.TemporaryDirectory() as tmp:
         outfile=pathlib.Path(tmp)/f"week-{args.week}.csv"
         evidence=stream_member(url,found[0],outfile)
