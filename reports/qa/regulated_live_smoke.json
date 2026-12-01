@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "checked_at_utc": "2026-12-01T18:31:12.883865+00:00",
+  "checked_at_utc": "2026-12-01T18:40:21.436082+00:00",
   "public_site": "https://jhennessy-pharm3r.github.io/ImportDemo/",
   "check_type": "HTTP 200 and exact content SHA-256 comparison against checked-out main branch",
   "expected_asset_count": 25,
@@ -8,7 +8,7 @@
   "attempts": [
     {
       "attempt": 1,
-      "checked_at_utc": "2026-12-01T18:31:09.844000+00:00",
+      "checked_at_utc": "2026-12-01T18:40:18.222000+00:00",
       "matched": 25,
       "total": 25
     }
@@ -97,10 +97,10 @@
     {
       "path": "data/stago/historical/coverage.json",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/stago/historical/coverage.json",
-      "local_sha256": "1aff3511532bfedab5a239a3db8e76de3ed5f0339663413842298cc2054fc355",
-      "local_bytes": 201605,
-      "remote_sha256": "1aff3511532bfedab5a239a3db8e76de3ed5f0339663413842298cc2054fc355",
-      "remote_bytes": 201605,
+      "local_sha256": "fb59289ff0f8ee52bdef7ebcaa10dffd01fd6032fa0a0dc2caa4b7c470dab55f",
+      "local_bytes": 249045,
+      "remote_sha256": "fb59289ff0f8ee52bdef7ebcaa10dffd01fd6032fa0a0dc2caa4b7c470dab55f",
+      "remote_bytes": 249045,
       "http_status": 200,
       "match": true
     },
@@ -117,10 +117,10 @@
     {
       "path": "data/regulated/source_registry.json",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/source_registry.json",
-      "local_sha256": "f97fce2dfcd09494da10df2c3e239423c592887c5a86910a079574ebbe1fae6b",
-      "local_bytes": 23563,
-      "remote_sha256": "f97fce2dfcd09494da10df2c3e239423c592887c5a86910a079574ebbe1fae6b",
-      "remote_bytes": 23563,
+      "local_sha256": "dc05b4d02719ba9518a0ad3dff0bc3c88e998b1e5793ad352c74e7155a03be73",
+      "local_bytes": 23564,
+      "remote_sha256": "dc05b4d02719ba9518a0ad3dff0bc3c88e998b1e5793ad352c74e7155a03be73",
+      "remote_bytes": 23564,
       "http_status": 200,
       "match": true
     },
@@ -187,10 +187,10 @@
     {
       "path": "data/regulated/stago_historical_fei_review.json",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/stago_historical_fei_review.json",
-      "local_sha256": "37476523353e08fbb2148be528a899a8edbf1cbe45924a367168226607eebbf6",
-      "local_bytes": 50421,
-      "remote_sha256": "37476523353e08fbb2148be528a899a8edbf1cbe45924a367168226607eebbf6",
-      "remote_bytes": 50421,
+      "local_sha256": "8aab19fe53e78bba284e3b97c3eb96e9b23e61606de85dccec1d475fd77b2a78",
+      "local_bytes": 59068,
+      "remote_sha256": "8aab19fe53e78bba284e3b97c3eb96e9b23e61606de85dccec1d475fd77b2a78",
+      "remote_bytes": 59068,
       "http_status": 200,
       "match": true
     },
@@ -237,30 +237,30 @@
     {
       "path": "data/regulated/stago_import_lines.json",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/stago_import_lines.json",
-      "local_sha256": "fbfb0a369ac417f02c15db943d1107bad77872d9a1a89656c85a77891930bee0",
-      "local_bytes": 8989948,
-      "remote_sha256": "fbfb0a369ac417f02c15db943d1107bad77872d9a1a89656c85a77891930bee0",
-      "remote_bytes": 8989948,
+      "local_sha256": "7fa51e33b90054ba9ad425753eac4542048ce839e03007b369e42c7a3bde3f99",
+      "local_bytes": 11003230,
+      "remote_sha256": "7fa51e33b90054ba9ad425753eac4542048ce839e03007b369e42c7a3bde3f99",
+      "remote_bytes": 11003230,
       "http_status": 200,
       "match": true
     },
     {
       "path": "data/regulated/stago_import_audit.json",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/stago_import_audit.json",
-      "local_sha256": "231fabf7bb85f1ff1292126d4d5c8e14cf5d5371eac8bc6c01785a8fb711c05c",
-      "local_bytes": 166911,
-      "remote_sha256": "231fabf7bb85f1ff1292126d4d5c8e14cf5d5371eac8bc6c01785a8fb711c05c",
-      "remote_bytes": 166911,
+      "local_sha256": "0387d8b6d32155ef7da9c03c4deb359b3f4f267c157731ceb6dd054c71b8b243",
+      "local_bytes": 204871,
+      "remote_sha256": "0387d8b6d32155ef7da9c03c4deb359b3f4f267c157731ceb6dd054c71b8b243",
+      "remote_bytes": 204871,
       "http_status": 200,
       "match": true
     },
     {
       "path": "data/regulated/stago_fda_code_crosswalk.json",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/stago_fda_code_crosswalk.json",
-      "local_sha256": "61e0a7b893029d9b1efaae928df098453b0f1378ac89e9a692ffb3137f2b6227",
-      "local_bytes": 3092468,
-      "remote_sha256": "61e0a7b893029d9b1efaae928df098453b0f1378ac89e9a692ffb3137f2b6227",
-      "remote_bytes": 3092468,
+      "local_sha256": "cdf0978407ce9980309e9b658725ed5e9aad703b2f2ec31b03322245c234f306",
+      "local_bytes": 3920381,
+      "remote_sha256": "cdf0978407ce9980309e9b658725ed5e9aad703b2f2ec31b03322245c234f306",
+      "remote_bytes": 3920381,
       "http_status": 200,
       "match": true
     }
