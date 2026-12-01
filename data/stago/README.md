@@ -35,3 +35,24 @@ Never infer that a product is imported simply because it is listed under an FDA 
 ## Status
 
 Seed records and extraction code are committed. Source ZIP files have **not** yet been processed in this change; therefore no counts, countries, product totals or commercial import associations from this extractor are asserted. Full-site integration and tariff-specific customs classification remain outstanding.
+
+## Expanded corporate footprint and long-range FDA coverage — December 1, 2026
+
+The group-wide facility registry contains 40 source-linked name/address records across 20 countries/territories. Nine contain user-supplied FEIs. The other 31 are candidate site/office addresses from Stago company directories, **not 31 newly confirmed FDA-registered establishments**. Different addresses can reflect the same FEI, relocations, sales offices or shared industrial sites.
+
+### Committed research and ingestion files
+
+- `data/stago/facility_registry.json` — current/alternate site addresses, roles, country, official links, FEI when supplied, evidence status.
+- `data/stago/corporate_history.json` — acquisition timeline and address variants. DSRV, Tcoag and HemoSonics predecessors must be joined only for evidence-backed ownership periods.
+- `scripts/build_stago_historical.py` — discovers earliest and latest monthly archive from FDA's official source manifest and extracts original records across **all FDA industries**, exact manufacturer FEI matches separately from manufacturer-name and filer-name review queues. ZIP CRC, source hashes and source row counts are retained.
+- `scripts/build_stago_regulatory.py` — bulk scans all officially advertised device registration/listing, 510(k), PMA, recall, enforcement and classification ZIPs via api.fda.gov/download.json; source counts and SHA-256 checked, new FEIs written to a review queue.
+- `scripts/verify_stago_registry.py` — integrity checks for site count, source URLs, known FEI preservation and acquisition milestones.
+- `.github/workflows/stago-history.yml` and `.github/workflows/stago-regulatory.yml` — attempt actual source ingestion on branch push, without modifying the existing pharmaceutical dashboard population.
+
+Run official monthly archive discovery with `python scripts/build_stago_historical.py --discover`, then process a specific month with `python scripts/build_stago_historical.py --year 2026 --month 10`. To run bulk FDA regulatory extraction, install `ijson` and run `python scripts/build_stago_regulatory.py`.
+
+**History coverage:** Current ImportDemo imported Aug–Oct 2026 pharma-only FDA product lines; the archive extractor now scans all product categories for any month the FDA official monthly manifest exposes. The supplied CI workflow starts with earliest available, latest available and 2026-10 months; it does **not** claim to have ingested every intervening month. FDA import refusal historical archives go back to 2002, but only document refused lines. FDA device recalls include a documented Stago record in 2002; 510(k) and PMA records have older decision dates. Device registration listing is a current-view dataset, not a complete temporal FEI ledger. Historical FDA inspection classifications, individual 483s, warning letters and UDI/GUDID remain additional independent reconciliation sources.
+
+**Evidence boundaries:** manufacturer FEI in an FDA import line identifies a reported manufacturer, not necessarily the importer of record; filer legal name does not prove importer or subsidiary ownership; direct device registration/510(k)/recall matches do not prove a product was imported. The 40 site-address records must not be reported as 40 importing establishments. No HTSUS or legal duties are inferred from FDA codes, countries or these group relationships.
+
+**Validated extract status:** No actual source archive extraction outputs or completed CI run have been observed in the feature branch as of this update. Source download, cohort counts, newly discovered FEIs and browser UI integration must be verified before merger.
