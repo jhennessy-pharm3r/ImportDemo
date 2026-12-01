@@ -13,6 +13,7 @@
 </style>
 <link rel="stylesheet" href="intelligence.css">
 <link rel="stylesheet" href="dashboard-filters.css">
+<link rel="stylesheet" href="tariff-layout.css">
 </head>
 <body>
 <div class="shell"><aside class="side"><div class="brand">pharm<span>3</span>r<small>IMPORT INTELLIGENCE</small></div><nav class="nav" aria-label="Report sections"><button id="nav-overview" class="active" data-tab="overview">◫ &nbsp; Overview</button><button id="nav-records" data-tab="records">☷ &nbsp; Shipment explorer</button><button id="nav-atlas" data-tab="atlas">◉ &nbsp; Global map</button><button id="nav-companies" data-tab="companies">⌂ &nbsp; Companies</button><button id="nav-products" data-tab="products">▣ &nbsp; Products</button><button id="nav-tariff" data-tab="tariff">▧ &nbsp; Section 232 screening</button><button id="nav-sources" data-tab="sources">▤ &nbsp; Data & provenance</button><button id="nav-methodology" data-tab="methodology">◇ &nbsp; Methodology</button></nav><div class="sidefoot">PRELIMINARY PROOF OF CONCEPT<br>Built for pharmaceutical supply-chain screening · 01 Dec 2026<br>Not a customs or export license determination</div></aside>
@@ -66,20 +67,20 @@
 <section id="view-records" class="hidden"><div class="sectiontitle">Shipment and manufacturer explorer</div><p class="sub">Search available detail records. When a complete-period aggregate is loaded, the explorer contains a bounded sample, not all source rows.</p><div class="filters"><input id="recordSearch" placeholder="Shipment ID, FEI, firm, country or product..." aria-label="Search all records"><button class="btn" id="downloadFiltered">Export filtered CSV</button></div><div id="recordTable" class="tablewrap"></div><div class="pager"><span id="pageLabel"></span><div><button class="btn" id="prevPage">Previous</button> <button class="btn" id="nextPage">Next</button></div></div></section>
 <section id="view-companies" class="hidden"><div id="int-companies" class="int-wrap"></div></section>
 <section id="view-products" class="hidden"><div id="int-products" class="int-wrap"></div></section>
-<section id="view-tariff" class="hidden readable">
+<section id="view-tariff" class="hidden tariff-page">
 <div class="eyebrow">Trade-policy reference / United States</div>
 <div class="sectiontitle">Pharmaceutical Section 232 tariff screening</div>
 <p class="sub">Regulatory context only. FDA shipment data alone cannot determine which goods are dutiable, exempt or covered by a specific ten-digit HTSUS entry.</p>
-<div id="tariff-checker" class="int-wrap" aria-live="polite"></div>
-<div class="sourcegrid" style="margin-top:20px">
+<div id="tariff-checker" class="tariff-workspace" aria-live="polite"></div>
+<div class="sourcegrid tariff-sourcegrid">
 <div class="card sourcecard"><div class="eyebrow">02 Apr 2026 · Presidential action</div><h3>Proclamation 11020</h3><p>Introduced Section 232 tariffs on certain patented pharmaceuticals, associated active pharmaceutical ingredients and key starting materials. Treatment depends on importer details, jurisdiction, timing and product characteristics.</p><a href="https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06956.htm" target="_blank" rel="noopener">Federal Register · proclamation ↗</a></div>
 <div class="card sourcecard"><div class="eyebrow">23 Sep 2026 · Commerce clarification</div><h3>Product scope and specialty treatment</h3><p>The Commerce notice clarified the scope of finished products, APIs and key starting materials, noncommercial research/clinical-trial treatment, specialty-drug eligibility and updated HTS references.</p><a href="https://www.govinfo.gov/content/pkg/FR-2026-09-23/html/2026-19498.htm" target="_blank" rel="noopener">Commerce official notice ↗</a></div>
 <div class="card sourcecard"><div class="eyebrow">28 Sep 2026 · CBP guidance</div><h3>Customs entry instructions</h3><p>CBP's CSMS #70054007 addresses customs filings under Chapter 99 pharmaceutical headings 9903.04.60–9903.04.70, including clarifications, effective dates and category-specific tariff treatments.</p><a href="https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42cf077" target="_blank" rel="noopener">CBP updated guidance ↗</a></div>
 <div class="card sourcecard"><div class="eyebrow">10 Nov 2026 · Latest USITC revision</div><h3>2026 HTS Revision 23</h3><p>The current published Harmonized Tariff Schedule is Revision 23, released November 10, 2026. Current HTS descriptions must be checked separately from the September 23 pharmaceutical-specific amendments.</p><a href="https://www.usitc.gov/2026_hts_revision_23" target="_blank" rel="noopener">USITC Revision 23 ↗</a></div>
 <div class="card sourcecard"><div class="eyebrow">Analytical status · 01 Dec 2026</div><h3>FDA rows ≠ customs liability</h3><p>This dashboard cannot calculate tariff rates or duties because the FDA records lack verified HTSUS, patent status, transaction value, applicable importer approvals and customs-entry exceptions.</p></div>
 </div>
-<h2 style="margin-top:28px">Required data to classify shipment-level exposure</h2>
-<div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Field</th><th>Status</th><th>Why it matters</th></tr></thead><tbody>
+<h2 class="tariff-section-heading">Required data to classify shipment-level exposure</h2>
+<div class="tablewrap tariff-requirements"><table><thead><tr><th>Field</th><th>Status</th><th>Why it matters</th></tr></thead><tbody>
 <tr><td>FDA code, country, manufacturer FEI</td><td><span class="tinychip good">In source</span></td><td>FDA product/supplier screening, subject to verification</td></tr>
 <tr><td>HTSUS 10-digit and Chapter 99 heading</td><td><span class="tinychip">Not provided</span></td><td>Required for Section 232 scope and duties</td></tr>
 <tr><td>Patented vs generic and intended pharmaceutical use</td><td><span class="tinychip">Not verified</span></td><td>Scope and exemptions depend on actual product and intended use</td></tr>
@@ -87,7 +88,7 @@
 <tr><td>Customs entry date, value, importer of record</td><td><span class="tinychip">Not provided</span></td><td>Required to estimate duties and identify applicable effective dates</td></tr>
 <tr><td>Onshoring, MFN, specialty-drug or R&D exemption</td><td><span class="tinychip">Not established</span></td><td>May change the relevant Chapter 99 treatment</td></tr>
 </tbody></table></div>
-<h2 style="margin-top:26px">2026 effective dates and interpretation</h2>
+<h2 class="tariff-section-heading">2026 effective dates and interpretation</h2>
 <p>Proclamation 11020 introduced additional duties for certain covered patented pharmaceuticals and related ingredients on July 31, 2026 for products of the companies identified in its Annex III, and September 29, 2026 for others. The September 23 Commerce notice states that generic pharmaceuticals and their associated ingredients were not then subject to these pharmaceutical Section 232 duties. Different company, country, specialty-drug and research provisions may apply. These are rules to verify for a classified customs transaction—not rates assigned to FDA source rows.</p>
 <p><strong>Do not infer tariff exposure from a country label or an FDA product code alone.</strong> Until a reviewed HTSUS/CAS/product crosswalk and customs transaction records are supplied, every shipment's Section 232 determination remains unverified.</p>
 </section>
