@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "message": "Error: locator.waitFor: Error: strict mode violation: locator('#countryMap .leaflet-pane') resolved to 7 elements:\n    1) <div class=\"leaflet-pane leaflet-map-pane\">…</div> aka locator('.leaflet-pane').first()\n    2) <div class=\"leaflet-pane leaflet-tile-pane\"></div> aka locator('.leaflet-pane.leaflet-tile-pane')\n    3) <div class=\"leaflet-pane leaflet-overlay-pane\">…</div> aka locator('.leaflet-pane.leaflet-overlay-pane')\n    4) <div class=\"leaflet-pane leaflet-shadow-pane\"></div> aka locator('.leaflet-pane.leaflet-shadow-pane')\n    5) <div class=\"leaflet-pane leaflet-marker-pane\"></div> aka locator('.leaflet-pane.leaflet-marker-pane')\n    6) <div class=\"leaflet-pane leaflet-tooltip-pane\"></div> aka locator('.leaflet-pane.leaflet-tooltip-pane')\n    7) <div class=\"leaflet-pane leaflet-popup-pane\"></div> aka locator('.leaflet-pane.leaflet-popup-pane')\n\nCall log:\n  - waiting for locator('#countryMap .leaflet-pane') to be visible\n",
+  "issues": [
+    "Console: Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "findings": []
+}
