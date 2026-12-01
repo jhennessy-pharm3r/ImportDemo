@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-01T16:04:27.575354+00:00",
+  "source_type": "FDA_original_all_industry_entry_document_product_line",
+  "source_periods": [
+    "2016-01",
+    "2026-10"
+  ],
+  "available_official_months": 130,
+  "full_history_complete": false,
+  "source_all_industry_rows_scanned": 16197749,
+  "observed_confirmed_manufacturer_fei_line_rows": 188,
+  "separate_name_review_line_rows": 9,
+  "verified_product_level_import_links": 0,
+  "verified_material_level_import_links": 0,
+  "verified_customs_htsus_links": 0,
+  "limitations": [
+    "Not all source months were processed",
+    "FDA line count does not equal unique shipments",
+    "FDA declared manufacturer FEI is not importer of record",
+    "Country of Origin is an FDA field not independently verified customs origin",
+    "FDA product code does not prove imported SKU, exact ingredient, or HTSUS classification",
+    "A confirmed manufacturer+FDA category remains D-level association, never A-level direct SKU"
+  ],
+  "archive_audits": [
+    {
+      "archive_month": "2016-01",
+      "official_source": "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2016-01.zip",
+      "original_all_industries_csv_rows_scanned": 3314451,
+      "candidate_raw_line_rows": 155,
+      "confirmed_fei_line_rows": 147,
+      "name_review_line_rows": 8,
+      "source_zip_member_crc32_validated": true,
+      "published_gzip_sha256": "c25051921f9fe69c325a99493a0e8b1e487ffc4b147d75891ad32050e4816bca"
+    },
+    {
+      "archive_month": "2026-10",
+      "official_source": "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2026-10.zip",
+      "original_all_industries_csv_rows_scanned": 12883298,
+      "candidate_raw_line_rows": 42,
+      "confirmed_fei_line_rows": 41,
+      "name_review_line_rows": 1,
+      "source_zip_member_crc32_validated": true,
+      "published_gzip_sha256": "10c125b751fa423bfb571e339681c2dab8c2ee290fb8cd3c86fe763b4b3ec005"
+    }
+  ],
+  "by_reported_origin": [
+    {
+      "month": "2016-01",
+      "country": "FR",
+      "line_rows": 103
+    },
+    {
+      "month": "2016-01",
+      "country": "IE",
+      "line_rows": 37
+    },
+    {
+      "month": "2016-01",
+      "country": "US",
+      "line_rows": 7
+    },
+    {
+      "month": "2026-10",
+      "country": "FR",
+      "line_rows": 30
+    },
+    {
+      "month": "2026-10",
+      "country": "IE",
+      "line_rows": 10
+    },
+    {
+      "month": "2026-10",
+      "country": "US",
+      "line_rows": 1
+    }
+  ],
+  "by_manufacturer_fei": [
+    {
+      "month": "2016-01",
+      "fei": "2245451",
+      "line_rows": 7
+    },
+    {
+      "month": "2016-01",
+      "fei": "3001573851",
+      "line_rows": 18
+    },
+    {
+      "month": "2016-01",
+      "fei": "3002806856",
+      "line_rows": 16
+    },
+    {
+      "month": "2016-01",
+      "fei": "3003565434",
+      "line_rows": 69
+    },
+    {
+      "month": "2016-01",
+      "fei": "3009022753",
+      "line_rows": 37
+    },
+    {
+      "month": "2026-10",
+      "fei": "3001573851",
+      "line_rows": 4
+    },
+    {
+      "month": "2026-10",
+      "fei": "3003565434",
+      "line_rows": 26
+    },
+    {
+      "month": "2026-10",
+      "fei": "3009022753",
+      "line_rows": 10
+    },
+    {
+      "month": "2026-10",
+      "fei": "3014240198",
+      "line_rows": 1
+    }
+  ],
+  "by_fda_product_code": [
+    {
+      "month": "2016-01",
+      "fda_product_code": "75JIS",
+      "line_rows": 1
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "75OHQ",
+      "line_rows": 2
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81DAP",
+      "line_rows": 5
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81GFO",
+      "line_rows": 4
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81GGC",
+      "line_rows": 1
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81GGN",
+      "line_rows": 6
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81GGP",
+      "line_rows": 7
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81GGW",
+      "line_rows": 2
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81GHH",
+      "line_rows": 2
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81GIR",
+      "line_rows": 11
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81GIZ",
+      "line_rows": 1
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81GJA",
+      "line_rows": 2
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81GJS",
+      "line_rows": 5
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81GJT",
+      "line_rows": 13
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81JBN",
+      "line_rows": 2
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81JBQ",
+      "line_rows": 3
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81JCO",
+      "line_rows": 1
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81JPA",
+      "line_rows": 20
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81KFF",
+      "line_rows": 1
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81KQJ",
+      "line_rows": 5
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81LCO",
+      "line_rows": 3
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "81OTQ",
+      "line_rows": 33
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "82DDF",
+      "line_rows": 1
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "88KDT",
+      "line_rows": 1
+    },
+    {
+      "month": "2016-01",
+      "fda_product_code": "88LDT",
+      "line_rows": 15
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "75JLA",
+      "line_rows": 2
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "81DAP",
+      "line_rows": 2
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "81GGN",
+      "line_rows": 4
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "81GGP",
+      "line_rows": 2
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "81GGW",
+      "line_rows": 1
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "81GIR",
+      "line_rows": 1
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "81GJS",
+      "line_rows": 5
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "81JPA",
+      "line_rows": 4
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "81KFF",
+      "line_rows": 3
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "81KQJ",
+      "line_rows": 1
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "81OTQ",
+      "line_rows": 8
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "81QFR",
+      "line_rows": 1
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "82DBL",
+      "line_rows": 1
+    },
+    {
+      "month": "2026-10",
+      "fda_product_code": "88PPM",
+      "line_rows": 6
+    }
+  ]
+}
