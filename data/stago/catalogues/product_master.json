@@ -489,7 +489,7 @@
     },
     {
       "reference_number": "00594",
-      "product_name": "Staclot LA",
+      "product_name": "Staclot LA 20",
       "extraction_method": "pymupdf_table",
       "source_row_cells": 4,
       "source_year": 2025,
@@ -498,7 +498,8 @@
       "source_page": 37,
       "jurisdiction": "US",
       "regulatory_ingredient_composition_status": "not_determined",
-      "import_shipment_link_status": "not_verified"
+      "import_shipment_link_status": "not_verified",
+      "curated_name_review": "Confirmed in manufacturer 2025 detailed product table, not calibration summary; see source PDF page 36."
     },
     {
       "reference_number": "00595",
@@ -541,7 +542,7 @@
     },
     {
       "reference_number": "00600",
-      "product_name": "Staclot LA 20",
+      "product_name": "Staclot LA",
       "extraction_method": "pymupdf_table",
       "source_row_cells": 4,
       "source_year": 2025,
@@ -550,7 +551,8 @@
       "source_page": 37,
       "jurisdiction": "US",
       "regulatory_ingredient_composition_status": "not_determined",
-      "import_shipment_link_status": "not_verified"
+      "import_shipment_link_status": "not_verified",
+      "curated_name_review": "Confirmed in manufacturer 2025 detailed product table, not calibration summary; see source PDF page 36."
     },
     {
       "reference_number": "00606",
@@ -1346,7 +1348,7 @@
     },
     {
       "reference_number": "01139",
-      "product_name": "Pool Norm Normal human plasma pool",
+      "product_name": "Pool Norm",
       "extraction_method": "pymupdf_table",
       "source_row_cells": 4,
       "source_year": 2025,
@@ -1355,7 +1357,8 @@
       "source_page": 36,
       "jurisdiction": "US",
       "regulatory_ingredient_composition_status": "not_determined",
-      "import_shipment_link_status": "not_verified"
+      "import_shipment_link_status": "not_verified",
+      "curated_name_review": "Confirmed in manufacturer 2025 detailed product table, not calibration summary; see source PDF page 36."
     },
     {
       "reference_number": "01176",
@@ -1699,5 +1702,25 @@
     "Products with a reference may change composition between editions",
     "Catalogue inclusion is neither proof of import nor an HTSUS/DEA/APHIS permit determination",
     "If there are duplicate reference codes with different names, version-specific source records control"
+  ],
+  "manual_name_reconciliations": [
+    {
+      "reference_number": "00594",
+      "verified_product_name": "Staclot LA 20",
+      "source_url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf#page=36",
+      "source_status": "manufacturer detailed table vs later short summary conflict; verified name from detailed row"
+    },
+    {
+      "reference_number": "00600",
+      "verified_product_name": "Staclot LA",
+      "source_url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf#page=36",
+      "source_status": "manufacturer detailed table vs later short summary conflict; verified name from detailed row"
+    },
+    {
+      "reference_number": "01139",
+      "verified_product_name": "Pool Norm",
+      "source_url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf#page=36",
+      "source_status": "manufacturer detailed table vs later short summary conflict; verified name from detailed row"
+    }
   ]
 }
