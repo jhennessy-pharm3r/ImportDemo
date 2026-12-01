@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-01",
+  "original_fda_510k": "K260214",
+  "applicant": "Diagnostica Stago, Inc.",
+  "fda_product_code": "KFF",
+  "decision_date": "2026-09-24",
+  "device_family": "STA Liquid Anti-Xa",
+  "document_source": "FDA original publicly posted 510(k) PDF decision and device summary",
+  "source_pdf_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf26/K260214.pdf",
+  "source_pdf_sha256": "69f4e6cecfe6d2ba00c4a8d44a360e70acd4f3fd22e96beca801b8ea39959f23",
+  "source_pdf_page_number": 7,
+  "original_pdf_pages": 14,
+  "original_pdf_identity_status": "verified_pdf_and_K_number",
+  "manufacturer_product_catalogue_ref": null,
+  "product_level_statement": "FDA K260214 2026 device submission describes Liquid Anti-Xa reagent 1 as a chromogenic substrate and reagent 2 as bovine Factor Xa.",
+  "direct_composition": [
+    {
+      "material_id": "mat-bovine-factor-xa",
+      "name": "Bovine Factor Xa",
+      "role": "Reagent 2",
+      "evidence_status": "confirmed_fda_2026_subject_device_kit_component",
+      "species": "Bos taurus (described as bovine in FDA source)",
+      "specific_tissue_or_manufacturing_route": null,
+      "verified_origin_country": null,
+      "note": "FDA calls the enzyme bovine Factor Xa; no validated source farm, tissue, geographic origin, or actual import record."
+    },
+    {
+      "material_id": "mat-chromogenic-substrate",
+      "name": "Chromogenic substrate",
+      "role": "Reagent 1",
+      "evidence_status": "confirmed_fda_2026_subject_device_kit_component",
+      "species": null,
+      "specific_chemical_structure": null,
+      "verified_origin_country": null,
+      "note": "FDA describes a synthetic chromogenic substrate, not a specific CAS identity or solvent formulation."
+    }
+  ],
+  "assay_analytes_not_ingredients": [
+    {
+      "material_id": "mat-heparin",
+      "name": "Unfractionated and low-molecular-weight heparin",
+      "role": "patient_plasma_analyte",
+      "ingredient_presence_asserted": false,
+      "note": "The assay measures patient-plasma heparin. The fact that it tests for heparin is not evidence heparin is formulated into the assay reagent."
+    }
+  ],
+  "limits": [
+    "Official FDA K260214 device-family composition, not a specific shipment-line, customs importer, ingredient supplier or country of origin.",
+    "Bovine descriptor is source-confirmed, but farm/source tissue, inactivation/processing and APHIS applicability require product-specific evidence.",
+    "No current specific retail catalogue REF was independently linked to this 510(k) document.",
+    "Material may trigger an APHIS review conditionally; no permit requirement, exemption or violation is inferred."
+  ]
+}
