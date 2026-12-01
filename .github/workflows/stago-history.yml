@@ -1,0 +1,101 @@
+name: Discover and extract Stago FDA import history
+on:
+  push:
+    branches: [feature/stago-all-products-fei-scope]
+    paths:
+      - data/stago/**
+      - scripts/build_stago_historical.py
+      - scripts/verify_stago_registry.py
+      - .github/workflows/stago-history.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Stago directory and archival extractor
+        run: |
+          python -m py_compile scripts/build_stago_historical.py scripts/extract_stago_imports.py scripts/verify_stago_registry.py
+          python scripts/verify_stago_registry.py
+      - name: Discover oldest and newest official shipment archive months
+        run: |
+          python scripts/build_stago_historical.py --discover > stago-available.json
+          python - <<'PY'
+          import json
+          d=json.load(open("stago-available.json"))
+          print("OFFICIAL FDA ARCHIVE COVERAGE:",d["earliest"],d["latest"],"months:",d["count"])
+          PY
+      - name: Extract oldest source month plus modern reference months, all FDA industries
+        run: |
+          python -u - <<'PY'
+          import json,subprocess,sys
+          available=json.load(open("stago-available.json"))["periods"]
+          # Oldest is the strongest baseline for the requested retrospective study.
+          # Reference months detect data format drift and verify modern observations.
+          months=sorted(set([available[0],available[-1],"2026-10"]) & set(available))
+          for key in months:
+              year,month=key.split("-")
+              print("Processing original FDA ZIP month",key,flush=True)
+              subprocess.run([sys.executable,"-u","scripts/build_stago_historical.py",
+                              "--year",year,"--month",month,"--out","stago-extracted"],check=True)
+          PY
+      - name: Validate CRC-32 and monthly source row reconciliation
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          files=sorted(pathlib.Path("stago-extracted").glob("*.json"))
+          assert files
+          for p in files:
+              d=json.loads(p.read_text(encoding="utf-8"))
+              assert d["source_members"]
+              assert all(x["crcValidated"] for x in d["source_members"])
+              assert sum(x["rows_scanned"] for x in d["source_members"])==d["counts"]["source_rows_scanned"]
+              assert sum(x["confirmed_fei"] for x in d["source_members"])==d["counts"].get("confirmed_manufacturer_fei",0)
+              print("VERIFIED",d["month"],d["counts"])
+          PY
+      - name: Prepare complete matched original FDA lines and SHA-256 evidence
+        run: |
+          python - <<'PY'
+          import gzip,hashlib,json,pathlib,shutil
+          src=pathlib.Path("stago-extracted")
+          dest=pathlib.Path("data/stago/historical")
+          dest.mkdir(parents=True,exist_ok=True)
+          for p in src.glob("*.json"):
+              d=json.loads(p.read_text(encoding="utf-8"))
+              raw=src/d["raw_record_file"]
+              assert raw.is_file()
+              h=hashlib.sha256()
+              with raw.open("rb") as stream:
+                  for chunk in iter(lambda:stream.read(1024*1024),b""):
+                      h.update(chunk)
+              assert h.hexdigest()==d["raw_record_sha256"]
+              gz=dest/(raw.name+".gz")
+              with raw.open("rb") as source,gz.open("wb") as target:
+                  with gzip.GzipFile(filename="",fileobj=target,mode="wb",mtime=0,compresslevel=6) as archive:
+                      shutil.copyfileobj(source,archive,1024*1024)
+              d["compressed_rows_file"]=gz.name
+              d["compressed_rows_sha256"]=hashlib.sha256(gz.read_bytes()).hexdigest()
+              d["publication_status"]="verified source data; candidate matches are unconfirmed"
+              (dest/p.name).write_text(json.dumps(d,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+              print("PUBLISHABLE:",d["month"],"observed FEI",d["counts"].get("confirmed_manufacturer_fei",0))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stago-historical-raw-records
+          path: |
+            stago-available.json
+            stago-extracted/
+          retention-days: 30
+      - name: Commit verified history only to the Stago feature branch
+        run: |
+          git config user.name "pharm3r-import-demo[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stago/historical/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data: verified retrospective Stago all-industry FDA import archive"
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
