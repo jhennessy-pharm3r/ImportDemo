@@ -266,6 +266,33 @@ def main():
     write("ndc_products.json",product_rows)
     write("drugsfda_applications.json",app_detail)
     write("orangebook_applications.json",orange_detail)
+    # Export an independently searchable, compact marketed-product catalogue;
+    # products are linked to import companies by exact *labeler name* only.
+    ndc_index=[]
+    shard_map={k:{} for k in "0123456789abcdef"}
+    for cid,ndcs in company_products.items():
+        shard=hashlib.sha256(cid.encode("utf-8")).hexdigest()[0]
+        shard_map[shard][cid]=[product_rows[ndc] for ndc in sorted(ndcs)]
+        for ndc in ndcs:
+            row=product_rows[ndc]
+            ndc_index.append({"productNdc":ndc,
+              "brandName":row["brandName"],"genericName":row["genericName"],
+              "labelerName":row["labelerName"],"companyId":cid,
+              "application":row["application"],
+              "marketingCategory":row["marketingCategory"],
+              "dosageForm":row["dosageForm"],
+              "ingredientNames":[x["name"] for x in row["activeIngredients"] if x["name"]],
+              "drugsFdaConfirmedApplication":bool(row.get("drugsFdaConfirmedApplication")),
+              "orangeBookApplicationListed":bool(row.get("orangeBookApplicationListed")),
+              "companyShard":shard})
+    ndc_index.sort(key=lambda x:(x["brandName"].lower(),x["genericName"].lower(),x["productNdc"]))
+    write("ndc_index.json",ndc_index)
+    OUTPUT.joinpath("company-products").mkdir(exist_ok=True)
+    for shard,contents in shard_map.items():
+        (OUTPUT/"company-products"/(shard+".json")).write_text(
+          json.dumps(contents,separators=(",",":"),ensure_ascii=False),encoding="utf-8")
+    assert len(ndc_index)==len(product_rows)
+    assert sum(len(ndcs) for c in shard_map.values() for ndcs in c.values())==len(product_rows)
     print("FDA_REGISTRY_RESULT",json.dumps(output,indent=2),flush=True)
     assert all(x["ndcProductCount"]==len(x["labelerNdcs"]) for x in company_index.values())
     assert len(product_rows)==sum(x["ndcProductCount"] for x in company_index.values())
