@@ -1,0 +1,49 @@
+name: Build three-month company and product master directories
+on:
+  push:
+    branches: [feature/import-history-product-enrichment]
+    paths:
+      - scripts/build_history_master.py
+      - .github/workflows/history-master.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  company-product:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reuse nine independently validated FDA source-week records for original descriptions
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 46664889393
+          github-token: ${{ github.token }}
+          pattern: historical-fda-*
+          path: week-data
+          merge-multiple: true
+      - name: Generate complete longitudinal company/product indexes and verify totals
+        run: |
+          python -u scripts/build_history_master.py --weekly-dir week-data --output-dir data/history
+          python - <<'PY'
+          import json
+          o=json.load(open('data/history/overview.json'))
+          m=json.load(open('data/history/master_manifest.json'))
+          companies=json.load(open('data/history/master_companies.json'))
+          products=json.load(open('data/history/master_products.json'))
+          assert len(companies)==m['companyIdentities']==o['distinctCompanyIdentities']
+          assert len(products)==m['fdaProductCodes']==o['distinctFdaCodes']
+          assert sum(x['count'] for x in companies)==sum(x['count'] for x in products)==m['selectedFdaProductLineRows']
+          assert m['selectedFdaProductLineRows']==sum(p['selectedRows'] for p in o['archivePeriods'])
+          print('PASS verified longitudinal entity directory',m)
+          PY
+      - name: Commit extended source-verified FDA companies/products
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/history/master_*
+          git commit -m 'data: index all three months of FDA FEI companies, commodity codes and official descriptions'
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
