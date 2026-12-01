@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-01",
+  "verified_document_count": 1,
+  "source": "FDA public original 510(k) substantial equivalence summary",
+  "fda_k_number": "K061805",
+  "regulatory_product_family": "STA Staclot dRVV Screen and Confirm Kits",
+  "manufacturer_submitter": "Diagnostica Stago, Inc.",
+  "document_revision_date": "2006-11-29",
+  "decision_date": "2006-12-06",
+  "source_pdf_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061805.pdf",
+  "source_pdf_page_number": 2,
+  "source_text_evidence_area": "Reagent Composition row, submitted-device (left) column",
+  "relation_identity": "product_family_in_specific_2006_510k_not_a_2025_catalogue_ref",
+  "source_kind": "regulatory_filing_historical_composition",
+  "current_product_composition_verified": false,
+  "physical_shipment_verified": false,
+  "actual_venom_species_verified": false,
+  "actual_source_country_verified": false,
+  "associated_modern_catalogue_refs_review_only": [
+    "00333",
+    "00334",
+    "00339"
+  ],
+  "direct_composition": [
+    {
+      "material_id": "mat-russell-viper-venom",
+      "material_name": "Russell's viper venom",
+      "role": "submitted_device_reagent_component",
+      "evidence_status": "historical_510k_direct_reagent_composition",
+      "verified_taxon": null,
+      "notes": "Original regulatory submission names venom but does not identify exact species, procurement country or protected listing status."
+    },
+    {
+      "material_id": "mat-phospholipids",
+      "material_name": "Phospholipids",
+      "role": "submitted_device_reagent_component",
+      "evidence_status": "historical_510k_direct_reagent_composition",
+      "cas": null,
+      "notes": "Generic phospholipid mixture only; individual chemical structures and concentrations not reported."
+    },
+    {
+      "material_id": "mat-calcium",
+      "material_name": "Calcium",
+      "role": "submitted_device_reagent_component",
+      "evidence_status": "historical_510k_direct_reagent_composition",
+      "cas": null,
+      "notes": "Calcium form/salt and concentration not determined."
+    },
+    {
+      "material_id": "mat-heparin-inhibitor",
+      "material_name": "Heparin inhibitor",
+      "role": "submitted_device_reagent_component",
+      "evidence_status": "historical_510k_direct_reagent_composition",
+      "cas": null,
+      "notes": "Heparin inhibitor is NOT the same as heparin; inhibitor chemical identity not reported."
+    }
+  ],
+  "limitations": [
+    "FDA K061805 composition is for the historical 2006 device family submission, not all current catalogue SKUs.",
+    "The manufacturer catalogue alone described the dilute venom assay principle; FDA submission supports historical reagent contents.",
+    "This evidence does not establish CITES/USFWS/APHIS applicability without verified exact species, biological source, derivative, country and entry date.",
+    "This is a regulatory product description, not evidence of U.S. import shipments, customs classifications or chemical quantities."
+  ]
+}
