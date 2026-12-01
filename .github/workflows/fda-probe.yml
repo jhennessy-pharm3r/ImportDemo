@@ -119,3 +119,17 @@ jobs:
               print('ZIP LOCAL HEADER',parts,'FIRST MEMBER',b[30:30+parts[-2]],flush=True)
           except Exception as e:print('ZIP ERROR',repr(e),flush=True)
           PY
+
+      - name: Inspect FDA weekly CSV headers from partial ZIP range
+        run: |
+          python - <<'PY'
+          import urllib.request,struct,zlib
+          u='https://datadashboard.fda.gov/content/sdata/Shipment-Details-2026-10.zip'
+          req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0','Range':'bytes=0-1048575'})
+          with urllib.request.urlopen(req,timeout=40) as r: b=r.read()
+          sig,ver,flags,compression,tim,day,crc,compressed,uncompressed,nlen,elen=struct.unpack_from('<IHHHHHIIIHH',b,0)
+          beg=30+nlen+elen
+          out=zlib.decompressobj(-15).decompress(b[beg:],100000)
+          print('member',b[30:30+nlen],'compression',compression,'flags',flags)
+          print('CSV FIRST 10000 CHARS',repr(out.decode('utf-8','replace')[:10000]),flush=True)
+          PY
