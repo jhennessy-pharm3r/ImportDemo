@@ -79,7 +79,14 @@ def process(key,output,identities):
     with tempfile.TemporaryDirectory() as tmp:
         file=pathlib.Path(tmp)/"source.zip"
         try:
-            result["source_zip_sha256"]=download(url,file)
+            try:
+                result["source_zip_sha256"]=download(url,file)
+            except urllib.error.HTTPError as exc:
+                if exc.code!=404:raise
+                alternate="https://www.accessdata.fda.gov/scripts/ImportRefusals/downloads/"+SOURCES[key]
+                result["alternate_official_url_attempted"]=alternate
+                result["source_zip_sha256"]=download(alternate,file)
+                result["source_url"]=alternate
             with zipfile.ZipFile(file) as archive, (output/(key+".jsonl")).open("w",encoding="utf-8") as sink:
                 for entry in archive.infolist():
                     if not entry.filename.lower().endswith(".csv"):
