@@ -79,7 +79,7 @@ def extract(zips, destination):
                             audit["source_rows_scanned"] += 1
                             matched_feis = []
                             for col in fei_cols:
-                                for value in re.findall(r"\\d{7,10}", str(row.get(col) or "")):
+                                for value in re.findall(r"[0-9]{7,10}", str(row.get(col) or "")):
                                     if value in feis:
                                         matched_feis.append(value)
                             matched_names = [col for col in name_cols
