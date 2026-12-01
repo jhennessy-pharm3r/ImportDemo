@@ -9,7 +9,7 @@ async function main(){
  page.on("pageerror",e=>errors.push("pageerror: "+e.message));
  page.on("console",m=>{if(m.type()==="error")errors.push("console: "+m.text())});
  const base=process.env.TEST_URL||"http://127.0.0.1:8765/";
- async function go(route){const response=await page.goto(base+"#/"+route,{waitUntil:"domcontentloaded",timeout:60000});assert.equal(response.status(),200); }
+ async function go(route){const response=await page.goto(base+"#/"+route,{waitUntil:"domcontentloaded",timeout:60000});if(response)assert.equal(response.status(),200);else assert.equal(new URL(page.url()).hash,"#/"+route,"Hash-only navigation must update the browser URL"); }
  await go("companies");
  await page.locator("#int-companies .int-searchbox input").waitFor({timeout:60000});
  assert.match(await page.locator("#int-companies").textContent(),/Company intelligence/);
