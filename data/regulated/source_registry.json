@@ -140,12 +140,12 @@
       "authority": "FDA",
       "name": "Historical FDA import refusals",
       "url": "https://www.accessdata.fda.gov/scripts/importrefusals/index.cfm",
-      "source_period": "2002-present historical source sought",
-      "status": "pending_validation",
-      "source_rows": null,
-      "matched_rows": null,
-      "evidence_role": "refused lines only",
-      "limitations": "Cannot calculate refusal rate without same-period entry denominator."
+      "source_period": "2002–2013 and 2024–2026 verified source ZIP groups; 2014–2023 archived ZIPs inaccessible at retrieval",
+      "status": "partial_verified",
+      "source_rows": 393113,
+      "matched_rows": 2,
+      "evidence_role": "Two original exact-FEI FDA import refusal line records, 2012 and 2026",
+      "limitations": "Four of six official archives scanned; 2014–2018 and 2019–2023 ZIP links returned HTTP 404. No denominator or refusal percentage. Refusal charges preserved as raw IDs only."
     },
     {
       "id": "fda-reg-list",
@@ -244,6 +244,30 @@
       "matched_rows": 63,
       "evidence_role": "SDS-listed kit references, not ingredient declaration",
       "limitations": "Original 2-page source PDF retrieved and SHA-256 audited; individual SDS PDFs downloaded: 0; no chemical formulation asserted."
+    },
+    {
+      "id": "stago-k061805-composition",
+      "authority": "FDA",
+      "name": "Original FDA K061805 Staclot dRVV historical reagent components",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061805.pdf",
+      "source_period": "2006 FDA device family decision",
+      "status": "verified",
+      "source_rows": 1,
+      "matched_rows": 1,
+      "evidence_role": "K061805 original FDA PDF manually reviewed; Russell's viper venom, phospholipids, calcium and heparin inhibitor in historical subject-device reagent composition",
+      "limitations": "One historical product family, not confirmation of current 2025 catalogue reference formulas, exact species, importer, country of origin or actual shipments."
+    },
+    {
+      "id": "stago-original-510k-pdfs",
+      "authority": "FDA",
+      "name": "Original Stago group public 510(k) PDF source inventory",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/",
+      "source_period": "matched FDA decisions 2001–2026; source original PDF audit 2026-12-01",
+      "status": "partial_verified",
+      "source_rows": 34,
+      "matched_rows": 28,
+      "evidence_role": "28 of 34 distinct 510(k) original PDFs K-identity and SHA verified",
+      "limitations": "Five PDFs returned HTTP 404; one PDF identity not verified. Composition keywords on seven PDFs do not establish ingredients."
     },
     {
       "id": "wildlife",
