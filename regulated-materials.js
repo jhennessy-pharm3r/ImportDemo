@@ -35,7 +35,7 @@
   const state={tab:"overview",q:params.get("q")||"",country:params.get("country")||"",
     category:params.get("category")||"",evidence:params.get("evidence")||"",
     product:params.get("product")||"",page:0};
-  let leafletMap=null;
+  let leafletMap=null, mapRenderHandle=null, mapInvalidateHandle=null;
   function severity(status) {
     if(!status)return "unknown";
     if(/verified|documented_presence|confirmed/.test(status) && !/not_|unverified/.test(status))return "";
@@ -474,6 +474,8 @@
     stago:["Diagnostica Stago case study","Integrated product, site, material and international supply-chain evidence.",renderStago]
   };
   function render(){
+    if(mapRenderHandle!==null){clearTimeout(mapRenderHandle);mapRenderHandle=null;}
+    if(mapInvalidateHandle!==null){clearTimeout(mapInvalidateHandle);mapInvalidateHandle=null;}
     if(leafletMap){leafletMap.remove();leafletMap=null;}
     const h=decodeURIComponent(location.hash).match(/^#\/([a-z-]+)/);
     state.tab=h&&allowedTabs.has(h[1])?h[1]:"overview";
@@ -481,11 +483,11 @@
     for(const el of document.querySelectorAll("[data-tab]"))el.classList.toggle("active",el.dataset.tab===state.tab);
     state.page=state.page||0;
     $("tab-view").innerHTML=entry[2]();
-    if($("countryMap")) setTimeout(renderMap,40);
+    if($("countryMap")) mapRenderHandle=setTimeout(()=>{mapRenderHandle=null;renderMap();},40);
   }
   function renderMap(){
     const target=$("countryMap"),geo=all("geodata");
-    if(!target||!geo.features||!window.L)return;
+    if(!target||!geo.features||!window.L||leafletMap)return;
     const map=L.map(target,{zoomControl:true,worldCopyJump:false}).setView([23,12],2);
     leafletMap=map;
     const counts={};for(const f of list("facilities","facilities"))counts[f.country]=(counts[f.country]||0)+1;
@@ -500,7 +502,10 @@
         $("country").value=state.country;pushURL();render();});
     }}).addTo(map);
     L.control.scale({imperial:false}).addTo(map);
-    setTimeout(()=>map.invalidateSize(),70);
+    mapInvalidateHandle=setTimeout(()=>{
+      mapInvalidateHandle=null;
+      if(leafletMap===map && map._loaded)map.invalidateSize();
+    },70);
   }
   function options(){
     const countries=[...new Set(list("facilities","facilities").map(x=>x.country).concat(
