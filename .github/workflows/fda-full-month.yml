@@ -7,7 +7,6 @@ on:
       - scripts/build_fda_week.py
       - scripts/build_company_product_intelligence.py
       - scripts/combine_fda_month.py
-      - scripts/verify_intelligence.py
   workflow_dispatch:
 permissions:
   contents: write
