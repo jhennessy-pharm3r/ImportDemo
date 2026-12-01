@@ -1,0 +1,2714 @@
+{
+  "current_public_api": {
+    "status": "verified_current_export",
+    "sources": [
+      {
+        "heading": "3822",
+        "url": "https://hts.usitc.gov/reststop/exportList?format=JSON&from=0101&to=9999&styles=false",
+        "http_status": 200,
+        "source_sha256": "532e0c00ff4300e1e0844b7e4e46d38769f5e66575ad552964d73a12ceabd709",
+        "source_bytes": 12642109,
+        "source_rows": 35805,
+        "records": [
+          {
+            "htsus": "3822",
+            "digits": "3822",
+            "heading": "3822",
+            "description": "Diagnostic or laboratory reagents on a backing, prepared diagnostic or laboratory reagents whether or not on a backing, whether or not put up in the form of kits, other than those of heading 3006; certified reference materials:",
+            "indent": "0",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 9731,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "3822.11.00.00",
+            "digits": "3822110000",
+            "heading": "3822",
+            "description": "For malaria",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "Free"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 9733,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "3822.12.00.00",
+            "digits": "3822120000",
+            "heading": "3822",
+            "description": "For Zika and other diseases transmitted by mosquitoes of the genus Aedes",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "Free"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 9734,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "3822.13.00.00",
+            "digits": "3822130000",
+            "heading": "3822",
+            "description": "For blood-grouping ",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "Free"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 9735,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "3822.19.00",
+            "digits": "38221900",
+            "heading": "3822",
+            "description": "Other",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "25%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 9736,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "3822.19.00.10",
+            "digits": "3822190010",
+            "heading": "3822",
+            "description": "Containing methyl chloroform (1,1,1-trichloroethane) or carbon tetrachloride ",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "3822.19.00",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "25%"
+            },
+            "source_row_index": 9738,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "3822.19.00.30",
+            "digits": "3822190030",
+            "heading": "3822",
+            "description": "Other",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "3822.19.00",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "25%"
+            },
+            "source_row_index": 9739,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "3822.19.00.40",
+            "digits": "3822190040",
+            "heading": "3822",
+            "description": "Containing methyl chloroform (1,1,1-trichloroethane) or carbon tetrachloride",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "3822.19.00",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "25%"
+            },
+            "source_row_index": 9741,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "3822.19.00.80",
+            "digits": "3822190080",
+            "heading": "3822",
+            "description": "Other",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "3822.19.00",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "25%"
+            },
+            "source_row_index": 9742,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "3822.90.00.00",
+            "digits": "3822900000",
+            "heading": "3822",
+            "description": "Certified reference materials",
+            "indent": "1",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "25%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 9743,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          }
+        ]
+      },
+      {
+        "heading": "9018",
+        "url": "https://hts.usitc.gov/reststop/exportList?format=JSON&from=0101&to=9999&styles=false",
+        "http_status": 200,
+        "source_sha256": "532e0c00ff4300e1e0844b7e4e46d38769f5e66575ad552964d73a12ceabd709",
+        "source_bytes": 12642109,
+        "source_rows": 35805,
+        "records": [
+          {
+            "htsus": "9018",
+            "digits": "9018",
+            "heading": "9018",
+            "description": "Instruments and appliances used in medical, surgical, dental or veterinary sciences, including scintigraphic apparatus, other electro-medical apparatus and sight-testing instruments; parts and accessories thereof:",
+            "indent": "0",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30032,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.11",
+            "digits": "901811",
+            "heading": "9018",
+            "description": "Electrocardiographs, and parts and accessories thereof:",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30034,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.11.30.00",
+            "digits": "9018113000",
+            "heading": "9018",
+            "description": "Electrocardiographs",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30035,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.11.60.00",
+            "digits": "9018116000",
+            "heading": "9018",
+            "description": "Printed circuit assemblies",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30036,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.11.90.00",
+            "digits": "9018119000",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30037,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.12.00.00",
+            "digits": "9018120000",
+            "heading": "9018",
+            "description": "Ultrasonic scanning apparatus",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30038,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.13.00.00",
+            "digits": "9018130000",
+            "heading": "9018",
+            "description": "Magnetic resonance imaging apparatus",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30039,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.14.00.00",
+            "digits": "9018140000",
+            "heading": "9018",
+            "description": "Scintigraphic apparatus",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30040,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.19",
+            "digits": "901819",
+            "heading": "9018",
+            "description": "Other:",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30041,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.19.40.00",
+            "digits": "9018194000",
+            "heading": "9018",
+            "description": "Apparatus for functional exploratory examination, and parts and accessories thereof",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "55%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30042,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.19.55.00",
+            "digits": "9018195500",
+            "heading": "9018",
+            "description": "Patient monitoring systems",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30044,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.19.75.00",
+            "digits": "9018197500",
+            "heading": "9018",
+            "description": "Printed circuit assemblies for parameter acquisition modules",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30045,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.19.95",
+            "digits": "90181995",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30046,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.19.95.30",
+            "digits": "9018199530",
+            "heading": "9018",
+            "description": "Basal metabolism and blood pressure apparatus",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.19.95",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "source_row_index": 30047,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.19.95.35",
+            "digits": "9018199535",
+            "heading": "9018",
+            "description": "Electroencephalographs (EEG) and electromyographs (EMG)",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.19.95",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "source_row_index": 30048,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.19.95.50",
+            "digits": "9018199550",
+            "heading": "9018",
+            "description": "Other apparatus",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.19.95",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "source_row_index": 30049,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.19.95.60",
+            "digits": "9018199560",
+            "heading": "9018",
+            "description": "Parts and accessories",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.19.95",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "source_row_index": 30050,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.20.00",
+            "digits": "90182000",
+            "heading": "9018",
+            "description": "Ultraviolet or infrared ray apparatus, and parts and accessories thereof",
+            "indent": "1",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30051,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.20.00.40",
+            "digits": "9018200040",
+            "heading": "9018",
+            "description": "Therapeutic",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.20.00",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "source_row_index": 30052,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.20.00.80",
+            "digits": "9018200080",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.20.00",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "source_row_index": 30053,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.31.00",
+            "digits": "90183100",
+            "heading": "9018",
+            "description": "Syringes, with or without needles; parts and accessories thereof",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "60%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30055,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.31.00.40",
+            "digits": "9018310040",
+            "heading": "9018",
+            "description": "Hypodermic",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.31.00",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "60%"
+            },
+            "source_row_index": 30057,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.31.00.80",
+            "digits": "9018310080",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.31.00",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "60%"
+            },
+            "source_row_index": 30058,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.31.00.90",
+            "digits": "9018310090",
+            "heading": "9018",
+            "description": "Parts and accessories",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.31.00",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "60%"
+            },
+            "source_row_index": 30059,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.32.00.00",
+            "digits": "9018320000",
+            "heading": "9018",
+            "description": "Tubular metal needles and needles for sutures and parts and accessories thereof",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "55%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30060,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.39.00",
+            "digits": "90183900",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "30%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30061,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.39.00.20",
+            "digits": "9018390020",
+            "heading": "9018",
+            "description": "Rubber catheters",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.39.00",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "30%"
+            },
+            "source_row_index": 30063,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.39.00.40",
+            "digits": "9018390040",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.39.00",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "30%"
+            },
+            "source_row_index": 30064,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.39.00.50",
+            "digits": "9018390050",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.39.00",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "30%"
+            },
+            "source_row_index": 30065,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.41.00.00",
+            "digits": "9018410000",
+            "heading": "9018",
+            "description": "Dental drill engines, whether or not combined on a single base with other dental equipment, and parts and accessories thereof",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30067,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.49",
+            "digits": "901849",
+            "heading": "9018",
+            "description": "Other:",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30068,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.49.40.00",
+            "digits": "9018494000",
+            "heading": "9018",
+            "description": "Dental burs",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30069,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.49.80",
+            "digits": "90184980",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30070,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.49.80.40",
+            "digits": "9018498040",
+            "heading": "9018",
+            "description": "Dental hand instruments and parts and accessories thereof",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.49.80",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "source_row_index": 30071,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.49.80.80",
+            "digits": "9018498080",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.49.80",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "source_row_index": 30072,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.50.00.00",
+            "digits": "9018500000",
+            "heading": "9018",
+            "description": "Other ophthalmic instruments and appliances and parts and accessories thereof",
+            "indent": "1",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "60%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30073,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90",
+            "digits": "901890",
+            "heading": "9018",
+            "description": "Other instruments and appliances and parts and accessories thereof:",
+            "indent": "1",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30074,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.10.00",
+            "digits": "9018901000",
+            "heading": "9018",
+            "description": "Mirrors and reflectors",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "45%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30076,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.20.00",
+            "digits": "9018902000",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "60%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30077,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.30.00",
+            "digits": "9018903000",
+            "heading": "9018",
+            "description": "Anesthetic instruments and appliances and parts and accessories thereof",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "45%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30079,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.40.00",
+            "digits": "9018904000",
+            "heading": "9018",
+            "description": "Percussion hammers, stethoscopes and parts of stethoscopes",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "45%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30080,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.50",
+            "digits": "90189050",
+            "heading": "9018",
+            "description": "Sphygmomanometers, tensimeters and oscillometers; all the foregoing and parts and accessories thereof",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "27.5%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30081,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.50.40",
+            "digits": "9018905040",
+            "heading": "9018",
+            "description": "Sphygmomanometers and parts and accessories thereof",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.90.50",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "27.5%"
+            },
+            "source_row_index": 30082,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.50.80",
+            "digits": "9018905080",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.90.50",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "27.5%"
+            },
+            "source_row_index": 30083,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.60.00",
+            "digits": "9018906000",
+            "heading": "9018",
+            "description": "Electro-surgical instruments and appliances, other than extracorporeal shock wave lithotripters; all the foregoing and parts and accessories thereof",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "55%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30085,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.64.00",
+            "digits": "9018906400",
+            "heading": "9018",
+            "description": "Defibrillators",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30087,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.68.00",
+            "digits": "9018906800",
+            "heading": "9018",
+            "description": "Printed circuit assemblies for the defibrillators of subheading 9018.90.64",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30088,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.75",
+            "digits": "90189075",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30089,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.75.20",
+            "digits": "9018907520",
+            "heading": "9018",
+            "description": "Dialysis instruments and apparatus",
+            "indent": "6",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.90.75",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "source_row_index": 30090,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.75.40",
+            "digits": "9018907540",
+            "heading": "9018",
+            "description": "Ultrasonic",
+            "indent": "7",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.90.75",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "source_row_index": 30092,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.75.60",
+            "digits": "9018907560",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "7",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.90.75",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "source_row_index": 30093,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.75.70",
+            "digits": "9018907570",
+            "heading": "9018",
+            "description": "Parts and accessories of dialysis instruments and apparatus",
+            "indent": "6",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.90.75",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "source_row_index": 30094,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.75.80",
+            "digits": "9018907580",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "6",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9018.90.75",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "35%"
+            },
+            "source_row_index": 30095,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9018.90.80.00",
+            "digits": "9018908000",
+            "heading": "9018",
+            "description": "Other",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "55%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30096,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          }
+        ]
+      },
+      {
+        "heading": "9027",
+        "url": "https://hts.usitc.gov/reststop/exportList?format=JSON&from=0101&to=9999&styles=false",
+        "http_status": 200,
+        "source_sha256": "532e0c00ff4300e1e0844b7e4e46d38769f5e66575ad552964d73a12ceabd709",
+        "source_bytes": 12642109,
+        "source_rows": 35805,
+        "records": [
+          {
+            "htsus": "9027",
+            "digits": "9027",
+            "heading": "9027",
+            "description": "Instruments and apparatus for physical or chemical analysis (for example, polarimeters, refractometers, spectrometers, gas or smoke analysis apparatus); instruments and apparatus for measuring or checking viscosity, porosity, expansion, surface tension or the like; instruments and apparatus for measuring or checking quantities of heat, sound or light (including exposure meters); microtomes; parts and accessories thereof:",
+            "indent": "0",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30214,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.10",
+            "digits": "902710",
+            "heading": "9027",
+            "description": "Gas or smoke analysis apparatus:",
+            "indent": "1",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30215,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.10.20.00",
+            "digits": "9027102000",
+            "heading": "9027",
+            "description": "Electrical",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30216,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.10.40.00",
+            "digits": "9027104000",
+            "heading": "9027",
+            "description": "Optical instruments and apparatus",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "50%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30218,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.10.60.00",
+            "digits": "9027106000",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30219,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.20",
+            "digits": "902720",
+            "heading": "9027",
+            "description": "Chromatographs and electrophoresis instruments:",
+            "indent": "1",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30220,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.20.50",
+            "digits": "90272050",
+            "heading": "9027",
+            "description": "Electrical",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30221,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.20.50.30",
+            "digits": "9027205030",
+            "heading": "9027",
+            "description": "Electrophoresis instruments",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.20.50",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30222,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.20.50.50",
+            "digits": "9027205050",
+            "heading": "9027",
+            "description": "Gas chromatographs",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.20.50",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30223,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.20.50.60",
+            "digits": "9027205060",
+            "heading": "9027",
+            "description": "Liquid chromatographs",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.20.50",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30224,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.20.50.80",
+            "digits": "9027205080",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.20.50",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30225,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.20.80",
+            "digits": "90272080",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30226,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.20.80.30",
+            "digits": "9027208030",
+            "heading": "9027",
+            "description": "Gas chromatographs",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.20.80",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30227,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.20.80.60",
+            "digits": "9027208060",
+            "heading": "9027",
+            "description": "Liquid chromatographs",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.20.80",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30228,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.20.80.90",
+            "digits": "9027208090",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.20.80",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30229,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.30",
+            "digits": "902730",
+            "heading": "9027",
+            "description": "Spectrometers, spectrophotometers and spectrographs using optical radiations (ultraviolet, visible, infrared):",
+            "indent": "1",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30230,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.30.40",
+            "digits": "90273040",
+            "heading": "9027",
+            "description": "Electrical",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30231,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.30.40.40",
+            "digits": "9027304040",
+            "heading": "9027",
+            "description": "Spectrophotometers",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.30.40",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30232,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.30.40.80",
+            "digits": "9027304080",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.30.40",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30233,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.30.80",
+            "digits": "90273080",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "50%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30234,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.30.80.20",
+            "digits": "9027308020",
+            "heading": "9027",
+            "description": "Spectroscopes",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.30.80",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "50%"
+            },
+            "source_row_index": 30235,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.30.80.80",
+            "digits": "9027308080",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.30.80",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "50%"
+            },
+            "source_row_index": 30236,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.50",
+            "digits": "902750",
+            "heading": "9027",
+            "description": "Other instruments and apparatus using optical radiations (ultraviolet, visible, infrared):",
+            "indent": "1",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30237,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.50.10.00",
+            "digits": "9027501000",
+            "heading": "9027",
+            "description": "Exposure meters",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "1.2%",
+              "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+              "other": "27.5%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30238,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.50.40",
+            "digits": "90275040",
+            "heading": "9027",
+            "description": "Electrical",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30240,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.50.40.15",
+            "digits": "9027504015",
+            "heading": "9027",
+            "description": "Chemical analysis instruments and apparatus",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.50.40",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30241,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.50.40.20",
+            "digits": "9027504020",
+            "heading": "9027",
+            "description": "Thermal analysis instruments and apparatus",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.50.40",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30242,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.50.40.50",
+            "digits": "9027504050",
+            "heading": "9027",
+            "description": "Photometers",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.50.40",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30243,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.50.40.60",
+            "digits": "9027504060",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.50.40",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30244,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.50.80",
+            "digits": "90275080",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "50%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30245,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.50.80.15",
+            "digits": "9027508015",
+            "heading": "9027",
+            "description": "Chemical analysis instruments and apparatus",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.50.80",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "50%"
+            },
+            "source_row_index": 30246,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.50.80.20",
+            "digits": "9027508020",
+            "heading": "9027",
+            "description": "Thermal analysis instruments and apparatus",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.50.80",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "50%"
+            },
+            "source_row_index": 30247,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.50.80.60",
+            "digits": "9027508060",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.50.80",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "50%"
+            },
+            "source_row_index": 30248,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.81.00.00",
+            "digits": "9027810000",
+            "heading": "9027",
+            "description": "Mass spectrometers",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30250,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.89",
+            "digits": "902789",
+            "heading": "9027",
+            "description": "Other:",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30251,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.89.25.00",
+            "digits": "9027892500",
+            "heading": "9027",
+            "description": "Nuclear magnetic resonance instruments",
+            "indent": "3",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30252,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.89.45",
+            "digits": "90278945",
+            "heading": "9027",
+            "description": "Electrical",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30254,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.89.45.30",
+            "digits": "9027894530",
+            "heading": "9027",
+            "description": "Chemical analysis instruments and apparatus",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.89.45",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30255,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.89.45.60",
+            "digits": "9027894560",
+            "heading": "9027",
+            "description": "Physical analysis instruments and apparatus",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.89.45",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30256,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.89.45.90",
+            "digits": "9027894590",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.89.45",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30257,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.89.80",
+            "digits": "90278980",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30258,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.89.80.30",
+            "digits": "9027898030",
+            "heading": "9027",
+            "description": "Chemical analysis instruments and apparatus",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.89.80",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30259,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.89.80.60",
+            "digits": "9027898060",
+            "heading": "9027",
+            "description": "Physical analysis instruments and apparatus",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.89.80",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30260,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.89.80.90",
+            "digits": "9027898090",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.89.80",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30261,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90",
+            "digits": "902790",
+            "heading": "9027",
+            "description": "Microtomes; parts and accessories:",
+            "indent": "1",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30262,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.20.00",
+            "digits": "9027902000",
+            "heading": "9027",
+            "description": "Microtomes",
+            "indent": "2",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30263,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.45.00",
+            "digits": "9027904500",
+            "heading": "9027",
+            "description": "Printed circuit assemblies for the goods of subheading 9027.81 or 9027.89",
+            "indent": "4",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30266,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.54.00",
+            "digits": "9027905400",
+            "heading": "9027",
+            "description": "Of electrophoresis instruments not incorporating an optical or other measuring device",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30268,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.56",
+            "digits": "90279056",
+            "heading": "9027",
+            "description": "Of instruments and apparatus of subheading 9027.20, 9027.30, 9027.50, 9027.81 or 9027.89",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30269,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.56.25",
+            "digits": "9027905625",
+            "heading": "9027",
+            "description": "Of articles of subheading 9027.20.50",
+            "indent": "6",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.90.56",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30270,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.56.30",
+            "digits": "9027905630",
+            "heading": "9027",
+            "description": "Of articles of subheading 9027.30.40",
+            "indent": "6",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.90.56",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30271,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.56.40",
+            "digits": "9027905640",
+            "heading": "9027",
+            "description": "Of articles of subheading 9027.50.10",
+            "indent": "6",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.90.56",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30272,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.56.50",
+            "digits": "9027905650",
+            "heading": "9027",
+            "description": "Of articles of subheading 9027.50.40",
+            "indent": "6",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.90.56",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30273,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.56.95",
+            "digits": "9027905695",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "6",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.90.56",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30274,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.59",
+            "digits": "90279059",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30275,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.59.10",
+            "digits": "9027905910",
+            "heading": "9027",
+            "description": "Of articles of subheading 9027.10.20",
+            "indent": "6",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.90.59",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30276,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.59.95",
+            "digits": "9027905995",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "6",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": null,
+              "special": null,
+              "other": null
+            },
+            "parent_rate_hts8": "9027.90.59",
+            "parent_published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "source_row_index": 30277,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.64.00",
+            "digits": "9027906400",
+            "heading": "9027",
+            "description": "Of instruments and apparatus of subheading 9027.20, 9027.30, 9027.50, 9027.81 or 9027.89",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "50%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30280,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.68.00",
+            "digits": "9027906800",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "50%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30281,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.84.00",
+            "digits": "9027908400",
+            "heading": "9027",
+            "description": "Of instruments and apparatus of subheading 9027.20, 9027.30, 9027.50, 9027.81 or 9027.89",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30283,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          },
+          {
+            "htsus": "9027.90.88.00",
+            "digits": "9027908800",
+            "heading": "9027",
+            "description": "Other",
+            "indent": "5",
+            "unit": null,
+            "footnotes": [],
+            "published_duty_columns": {
+              "general": "Free",
+              "special": null,
+              "other": "40%"
+            },
+            "parent_rate_hts8": null,
+            "parent_published_duty_columns": null,
+            "source_row_index": 30284,
+            "product_assignment_verified": false,
+            "pga_flag_verified": false
+          }
+        ]
+      }
+    ],
+    "release_metadata": {
+      "name": "2026HTSRev23",
+      "description": "2026 HTS Revision 23",
+      "title": "Revision 23 (2026)"
+    },
+    "release_metadata_sha256": "a7995ca8b689bcfd041246385994f033bb24d6a7ea73ee06ef208d0bc1a1a681",
+    "export_diagnostic": {
+      "url": "https://hts.usitc.gov/reststop/exportList?format=JSON&from=0101&to=9999&styles=false",
+      "http_status": 200,
+      "source_bytes": 12642109,
+      "source_sha256": "532e0c00ff4300e1e0844b7e4e46d38769f5e66575ad552964d73a12ceabd709",
+      "response_type": "list",
+      "source_rows": 35805
+    }
+  },
+  "as_of": "2026-12-01T18:09:03.851410+00:00",
+  "status": "reference_snapshots_only",
+  "headings": [
+    "3822",
+    "9018",
+    "9027"
+  ],
+  "versions": [
+    {
+      "release": "2025 revision 32",
+      "publication_date": "2025-12-05",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2025_revision_32_json.json",
+      "official_release_page": "https://www.usitc.gov/2025_hts_revision_32",
+      "status": "blocked_or_validation_failed",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "records": []
+    },
+    {
+      "release": "2026 revision 3",
+      "publication_date": "2026-02-11",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_revision_3_json.json",
+      "official_release_page": "https://www.usitc.gov/2026_hts_revision_3",
+      "status": "blocked_or_validation_failed",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "records": []
+    },
+    {
+      "release": "2026 revision 4",
+      "publication_date": "2026-02-25",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_revision_4_json.json",
+      "official_release_page": "https://www.usitc.gov/2026_hts_revision_4",
+      "status": "blocked_or_validation_failed",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "records": []
+    },
+    {
+      "release": "2026 revision 20",
+      "publication_date": "2026-09-28",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_revision_20_json.json",
+      "official_release_page": "https://www.usitc.gov/2026_hts_revision_20",
+      "status": "blocked_or_validation_failed",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "records": []
+    },
+    {
+      "release": "2026 revision 23",
+      "publication_date": "2026-11-10",
+      "url": "https://www.usitc.gov/sites/default/files/tata/hts/hts_2026_revision_23_json.json",
+      "official_release_page": "https://www.usitc.gov/2026_hts_revision_23",
+      "status": "blocked_or_validation_failed",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "records": []
+    }
+  ],
+  "limitations": [
+    "Selected publication snapshots, not exhaustive effective-date legal tariff history.",
+    "Column 1 and 2 text does not establish Chapter 99 duties, special origin eligibility or payable duty.",
+    "No Stago SKU, FDA product code, shipment or ACE PGA flag is assigned an HTSUS code."
+  ]
+}

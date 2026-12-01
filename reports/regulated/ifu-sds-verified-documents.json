@@ -1,0 +1,14 @@
+{
+  "as_of": "2026-12-01T18:25:29.313017+00:00",
+  "source": "https://ifu.stago.com/detail/",
+  "market": "US",
+  "search_status": "public_search_audited_no_verified_document",
+  "references_requested": 78,
+  "references_attempted": 2,
+  "unique_original_pdfs_downloaded": 0,
+  "candidate_document_observations": 0,
+  "by_status": {},
+  "records": [],
+  "actual_product_specific_documents_manually_verified": 0,
+  "limitation": "No product-specific composition, current formulation, permit, exemption or shipment asserted from a PDF download alone."
+}

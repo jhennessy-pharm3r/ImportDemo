@@ -1,0 +1,52 @@
+name: Reconcile verified FDA archive checkpoints (second validated batch)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/importdemo-production-readiness]
+    paths: ['.github/workflows/stago-incremental-reconcile.yml']
+permissions:
+  contents: write
+concurrency:
+  group: stago-incremental-reconcile
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconcile snapshot, verify and commit atomically
+        run: |
+          git config user.name 'Pharm3r evidence audit'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in $(seq 1 10); do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+            python scripts/publish_stago_history.py
+            python scripts/test_stago_history.py
+            python scripts/verify_regulated_materials.py
+            node scripts/test_regulated_relationships.cjs
+            node --check regulated-materials.js
+            python scripts/stage_site.py --output "$RUNNER_TEMP/stago-site-$attempt"
+            git add data/stago/historical/coverage.json data/stago/archive_availability.json data/regulated/stago_import_lines.json data/regulated/stago_import_audit.json data/regulated/stago_fda_code_crosswalk.json data/regulated/stago_historical_fei_review.json data/regulated/source_registry.json
+            git diff --cached --quiet && exit 0
+            git commit -m 'data: reconcile validated FDA archive checkpoints and manufacturer-name review cohort'
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - name: Upload compact measured reconciliation
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stago-reconciled-coverage
+          path: |
+            data/stago/historical/coverage.json
+            data/regulated/stago_import_audit.json
+            data/regulated/stago_historical_fei_review.json
+          if-no-files-found: error

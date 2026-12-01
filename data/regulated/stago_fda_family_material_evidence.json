@@ -1,0 +1,108 @@
+{
+  "as_of": "2026-12-01",
+  "status": "dated_fda_subject_device_descriptions_visually_reviewed",
+  "source_documents": 2,
+  "record_count": 4,
+  "records": [
+    {
+      "id": "family-K111822-sta-multi-hep-calibrator",
+      "fda_k_number": "K111822",
+      "fda_decision_date": "2011-10-26",
+      "applicant": "Diagnostica Stago, Inc.",
+      "product_family": "STA Multi Hep Calibrator",
+      "associated_modern_catalogue_refs_review_only": [
+        "00348"
+      ],
+      "material_ids": [
+        "mat-human-plasma",
+        "mat-heparin"
+      ],
+      "description": "The 2011 subject-device summary describes human-plasma calibration reagents containing heparin.",
+      "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf11/K111822.pdf",
+      "source_pdf_page": 3,
+      "source_pdf_sha256": "b77573c612a434508f9f30c929a59bfd3440f5a7191ec861663c32161b19b383",
+      "source_identity_status": "prior_original_PDF_download_hash_and_current_source_page_visual_review",
+      "evidence_role": "dated_subject_device_description",
+      "exact_current_REF_formulation_verified": false,
+      "physical_shipment_verified": false,
+      "biological_geographic_origin_verified": false,
+      "permit_or_exemption_verified": false,
+      "limitations": "Historical calibrator family; modern REF association from catalogue name only. Heparin species, source country and current formulation not established."
+    },
+    {
+      "id": "family-K111822-sta-quality-hnf-ufh",
+      "fda_k_number": "K111822",
+      "fda_decision_date": "2011-10-26",
+      "applicant": "Diagnostica Stago, Inc.",
+      "product_family": "STA Quality HNF/UFH",
+      "associated_modern_catalogue_refs_review_only": [
+        "00381"
+      ],
+      "material_ids": [
+        "mat-human-plasma",
+        "mat-heparin"
+      ],
+      "description": "The 2011 subject-device summary describes human-plasma quality controls containing unfractionated heparin.",
+      "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf11/K111822.pdf",
+      "source_pdf_page": 3,
+      "source_pdf_sha256": "b77573c612a434508f9f30c929a59bfd3440f5a7191ec861663c32161b19b383",
+      "source_identity_status": "prior_original_PDF_download_hash_and_current_source_page_visual_review",
+      "evidence_role": "dated_subject_device_description",
+      "exact_current_REF_formulation_verified": false,
+      "physical_shipment_verified": false,
+      "biological_geographic_origin_verified": false,
+      "permit_or_exemption_verified": false,
+      "limitations": "Historical control family; no inference of porcine or bovine heparin origin, current formulation or imported material."
+    },
+    {
+      "id": "family-K111822-sta-quality-hbpm-lmwh",
+      "fda_k_number": "K111822",
+      "fda_decision_date": "2011-10-26",
+      "applicant": "Diagnostica Stago, Inc.",
+      "product_family": "STA Quality HBPM/LMWH",
+      "associated_modern_catalogue_refs_review_only": [
+        "00686"
+      ],
+      "material_ids": [
+        "mat-human-plasma",
+        "mat-heparin"
+      ],
+      "description": "The 2011 subject-device summary describes human-plasma quality controls containing low-molecular-weight heparin.",
+      "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf11/K111822.pdf",
+      "source_pdf_page": 3,
+      "source_pdf_sha256": "b77573c612a434508f9f30c929a59bfd3440f5a7191ec861663c32161b19b383",
+      "source_identity_status": "prior_original_PDF_download_hash_and_current_source_page_visual_review",
+      "evidence_role": "dated_subject_device_description",
+      "exact_current_REF_formulation_verified": false,
+      "physical_shipment_verified": false,
+      "biological_geographic_origin_verified": false,
+      "permit_or_exemption_verified": false,
+      "limitations": "Historical control family; no inferred species or country, current formulation or imported material."
+    },
+    {
+      "id": "family-K211485-sta-neoptimal",
+      "fda_k_number": "K211485",
+      "fda_decision_date": "2022-12-23",
+      "applicant": "Diagnostica Stago S.A.S",
+      "product_family": "STA NeoPTimal",
+      "associated_modern_catalogue_refs_review_only": [],
+      "material_ids": [
+        "mat-rabbit-thromboplastin",
+        "mat-calcium",
+        "mat-heparin-inhibitor"
+      ],
+      "description": "The 2022 subject-device description identifies rabbit-derived thromboplastin, an unspecified heparin inhibitor and a calcium-containing solvent.",
+      "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf21/K211485.pdf",
+      "source_pdf_page": 4,
+      "source_pdf_sha256": "f32214796dc7e44d6d24484111acd2c6b6d7fa312f178f647ee154c62a79c559",
+      "source_identity_status": "prior_original_PDF_download_hash_and_current_source_page_visual_review",
+      "evidence_role": "dated_subject_device_description",
+      "exact_current_REF_formulation_verified": false,
+      "physical_shipment_verified": false,
+      "biological_geographic_origin_verified": false,
+      "permit_or_exemption_verified": false,
+      "limitations": "Human plasma is the test sample, not a stated kit ingredient. The predicate uses a different tissue source. No exact commercial REF, species-level taxonomy, country, current formulation or import permit asserted."
+    }
+  ],
+  "limitations": "Historical family-level material evidence only; no current product-specific formulation or import, tariff, exemption, protected species or permit determination."
+}

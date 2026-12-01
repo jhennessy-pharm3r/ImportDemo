@@ -1,0 +1,39 @@
+name: Official IVD and instrument HTS snapshots (documented export API recheck)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/importdemo-production-readiness]
+    paths: ['.github/workflows/regulated-hts-snapshots.yml']
+permissions:
+  contents: write
+jobs:
+  snapshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download, hash and normalize official USITC releases
+        run: python scripts/build_regulated_hts_snapshots.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-hts-reference-snapshots
+          path: reports/regulated/hts-snapshots.json
+      - name: Commit measured reference data
+        if: always()
+        run: |
+          test -f reports/regulated/hts-snapshots.json
+          git config user.name 'Pharm3r evidence audit'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/regulated/hts-snapshots.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: verified selected official USITC IVD and instrument reference snapshots'
+          for attempt in $(seq 1 10); do
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep 5
+          done
+          exit 1

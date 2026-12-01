@@ -1,0 +1,355 @@
+{
+  "as_of": "2026-12-01T18:08:58.593589+00:00",
+  "refusal_charge_reference": {
+    "status": "verified_official_current_reference",
+    "url": "https://datadashboard.fda.gov/oii/download/ACT_SECTION_CHARGES.csv",
+    "source_sha256": "513f521c334809ec4f27c53c4471595c4c82e1f3aa71280a9409426d01590b6c",
+    "source_bytes": 83233,
+    "source_rows": 287,
+    "source_columns": [
+      "ASC_ID",
+      "CHRG_CODE",
+      "CHRG_STMNT_TEXT",
+      "SCTN_NAME"
+    ],
+    "requested_charge_ids": [
+      "118",
+      "2020",
+      "3280",
+      "508"
+    ],
+    "matched_charge_ids": [
+      "118",
+      "2020",
+      "3280",
+      "508"
+    ],
+    "unmatched_charge_ids": [],
+    "records": [
+      {
+        "charge_id": "118",
+        "official_reference_rows": [
+          {
+            "source_csv_row": 175,
+            "official_fields": {
+              "ASC_ID": "118",
+              "CHRG_CODE": "NOT LISTED",
+              "CHRG_STMNT_TEXT": "It appears the drug or device is not included in a list required by Section 510(j), or a notice or other information respecting it was not provided as required by section 510(j) or 510(k).",
+              "SCTN_NAME": "502(o), 801(a)(3); MISBRANDING"
+            }
+          }
+        ],
+        "historical_charge_text_verified": false
+      },
+      {
+        "charge_id": "2020",
+        "official_reference_rows": [
+          {
+            "source_csv_row": 120,
+            "official_fields": {
+              "ASC_ID": "2020",
+              "CHRG_CODE": "LBLG ADVER",
+              "CHRG_STMNT_TEXT": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that it appears to be misbranded because its labeling is misleading in a particular, namely that it fails to reveal facts (non-sterility) that are material with respect to consequences which may result from the use of the article according to the labeling, or advertising, or under such conditions of use as are customary or usual.",
+              "SCTN_NAME": "502(a), 201(n) and 801(a)(3) Misbranding"
+            }
+          }
+        ],
+        "historical_charge_text_verified": false
+      },
+      {
+        "charge_id": "3280",
+        "official_reference_rows": [
+          {
+            "source_csv_row": 201,
+            "official_fields": {
+              "ASC_ID": "3280",
+              "CHRG_CODE": "FRNMFGREG",
+              "CHRG_STMNT_TEXT": "The article is subject to refusal of admission pursuant to section 801(a)(3) in that it appears to be misbranded as defined in section 502(o) of the FD&C Act. It appears that it was manufactured, prepared, propagated, compounded, or processed in an establishment not duly registered under section 510 of the Act.",
+              "SCTN_NAME": "502(o), 801(a)(3); MISBRANDING"
+            }
+          }
+        ],
+        "historical_charge_text_verified": false
+      },
+      {
+        "charge_id": "508",
+        "official_reference_rows": [
+          {
+            "source_csv_row": 87,
+            "official_fields": {
+              "ASC_ID": "508",
+              "CHRG_CODE": "NO 510(K)",
+              "CHRG_STMNT_TEXT": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that it is a post 1976 device for which a Section 510(k)application does not appear to have been determined substantially equivalent or otherwise filed.",
+              "SCTN_NAME": "801(a)(3); 502(o) Misbranding"
+            }
+          }
+        ],
+        "historical_charge_text_verified": false
+      }
+    ],
+    "limitations": "Current FDA dictionary, not an archived version at the refusal date. No independent finding of violation."
+  },
+  "candidate_fei_registry_check": {
+    "status": "verified_current_registry_check",
+    "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+    "source_zip_sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
+    "source_bytes": 2094568,
+    "fda_registrations_scanned": 45129,
+    "source_members": [
+      {
+        "member": "Registration.txt",
+        "rows": 45129,
+        "columns": [
+          "REG_KEY",
+          "REGISTRATION_NUMBER",
+          "FEI_NUMBER",
+          "REG_STATUS_ID",
+          "INITIAL_IMPORTER_FLAG",
+          "REG_EXPIRY_DATE_YEAR",
+          "ADDRESS_TYPE_ID",
+          "NAME",
+          "ADDRESS_LINE_1",
+          "ADDRESS_LINE_2",
+          "CITY",
+          "STATE_ID",
+          "ISO_COUNTRY_CODE",
+          "ZIP_CODE",
+          "POSTAL_CODE"
+        ],
+        "crc32": "d854d109",
+        "sha256": "cb1334acb0d7d87b09d77b695305a10c12c1aa5a049deec784387759b7df30b4"
+      }
+    ],
+    "candidate_FEIs": 19,
+    "candidate_current_registry_matches": 0,
+    "candidate_source_periods": [
+      "2016-01",
+      "2016-02",
+      "2016-03",
+      "2016-04",
+      "2016-05",
+      "2016-06",
+      "2016-07",
+      "2016-08",
+      "2016-09",
+      "2016-10",
+      "2016-11",
+      "2016-12",
+      "2017-01",
+      "2017-02",
+      "2017-03",
+      "2017-04",
+      "2017-05",
+      "2017-06",
+      "2017-07",
+      "2017-08",
+      "2017-09",
+      "2017-10",
+      "2017-11",
+      "2017-12",
+      "2018-01",
+      "2018-02",
+      "2018-03",
+      "2018-04",
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08",
+      "2018-09",
+      "2026-10"
+    ],
+    "records": [
+      {
+        "fei": "1000174108",
+        "source_reported_names": [
+          "Diagnostica Stago"
+        ],
+        "original_fda_import_line_rows": 1,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3002519602",
+        "source_reported_names": [
+          "Biocytex Biotechnology"
+        ],
+        "original_fda_import_line_rows": 4,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3003221690",
+        "source_reported_names": [
+          "Agro Bio"
+        ],
+        "original_fda_import_line_rows": 4,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3005646812",
+        "source_reported_names": [
+          "Thrombinoscope Bv"
+        ],
+        "original_fda_import_line_rows": 159,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3007167642",
+        "source_reported_names": [
+          "Agro Bio"
+        ],
+        "original_fda_import_line_rows": 1,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3009856291",
+        "source_reported_names": [
+          "Stago Canada"
+        ],
+        "original_fda_import_line_rows": 1,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3010397973",
+        "source_reported_names": [
+          "Diagnostica Stago"
+        ],
+        "original_fda_import_line_rows": 27,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3010833378",
+        "source_reported_names": [
+          "Diagnostica Stago Sas"
+        ],
+        "original_fda_import_line_rows": 17,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3012137356",
+        "source_reported_names": [
+          "BIOCYTEX"
+        ],
+        "original_fda_import_line_rows": 5,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3012232139",
+        "source_reported_names": [
+          "Stago Canada Ltd"
+        ],
+        "original_fda_import_line_rows": 1,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3012356636",
+        "source_reported_names": [
+          "TCOAG IRELAND LTD"
+        ],
+        "original_fda_import_line_rows": 365,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3012393256",
+        "source_reported_names": [
+          "THROMBINOSCOPE BV"
+        ],
+        "original_fda_import_line_rows": 46,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3012563690",
+        "source_reported_names": [
+          "AGRO-BIO"
+        ],
+        "original_fda_import_line_rows": 11,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3012648552",
+        "source_reported_names": [
+          "HEMOSONICS LLC"
+        ],
+        "original_fda_import_line_rows": 9,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3012885987",
+        "source_reported_names": [
+          "TCOAG IRELAND LTD"
+        ],
+        "original_fda_import_line_rows": 2,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3012897464",
+        "source_reported_names": [
+          "DIAGNOSTICA STAGO TAVERNY"
+        ],
+        "original_fda_import_line_rows": 8,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3013068604",
+        "source_reported_names": [
+          "DIAGNOSTICA STAGO"
+        ],
+        "original_fda_import_line_rows": 7,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3013091098",
+        "source_reported_names": [
+          "HEMOSONICS, LLC."
+        ],
+        "original_fda_import_line_rows": 1,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      },
+      {
+        "fei": "3013185398",
+        "source_reported_names": [
+          "DIAGNOSTICA STAGO - TAVERNY"
+        ],
+        "original_fda_import_line_rows": 22,
+        "current_fda_registration_rows": [],
+        "current_fda_registration_match_count": 0,
+        "group_ownership_and_current_operation_verified": false
+      }
+    ],
+    "limitations": "Exact current FDA FEI match, if observed, does not establish group ownership, site history, or that a prior shipment belonged to Stago."
+  }
+}

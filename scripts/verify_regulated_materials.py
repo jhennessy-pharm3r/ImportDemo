@@ -27,7 +27,8 @@ original_fda_docs=load("data/stago/fda_documents/manifest.json")
 candidate_feis=load("data/stago/facility_candidate_feis.json")
 candidate_fda_current=load("data/stago/importer_relationships/candidate_fei_reconciliation.json")
 archive_coverage=load("data/stago/historical/coverage.json")
-months=[load("data/stago/historical/2016-01.json"),load("data/stago/historical/2026-10.json")]
+months=[x["manifest"] for x in archive_coverage.get("archive_audits",[])] or [load("data/stago/historical/2016-01.json"),load("data/stago/historical/2026-10.json")]
+import_lines=load("data/regulated/stago_import_lines.json")
 assert len(fac["facilities"])==fac["count"]>=41
 feis={str(x["fei"]) for x in fac["facilities"] if x.get("fei")}
 assert len(feis)>=10 and "3005261996" in feis
@@ -76,8 +77,8 @@ assert len(historical_composition["direct_composition"])==4
 assert all(x["material_id"] in ids for x in historical_composition["direct_composition"])
 assert historical_composition["current_product_composition_verified"] is False
 assert historical_composition["physical_shipment_verified"] is False
-assert crosswalk["exact_fei_and_product_code_overlap_lines"]==len(crosswalk["links"])==98
-assert crosswalk["raw_confirmed_FDA_line_rows"]==188
+assert crosswalk["exact_fei_and_product_code_overlap_lines"]==len(crosswalk["links"])>=98
+assert crosswalk["raw_confirmed_FDA_line_rows"]==len(import_lines["confirmed"])>=188
 assert crosswalk["unique_product_imports_confirmed"]==0
 assert all(x["evidence_grade"]=="D_company_commodity" and
            x["specific_commercial_product_import_verified"] is False for x in crosswalk["links"])
@@ -99,9 +100,25 @@ assert len(candidate_feis["records"])==candidate_feis["additional_distinct_candi
 assert sum(x["line_rows"] for x in candidate_feis["records"])==9
 assert candidate_fda_current["candidate_FEIs"]==5
 assert candidate_fda_current["candidate_current_registry_matches"]==0
-assert archive_coverage["verified_month_count"]==2
-assert archive_coverage["required_month_count"]==130
-assert len(archive_coverage["missing_or_failed_months"])==128
+assert archive_coverage["verified_month_count"]==len(archive_coverage["verified_months"])>=2
+assert archive_coverage["required_month_count"]==len(archive_coverage["required_periods"])>=130
+assert set(archive_coverage["verified_months"]) | set(archive_coverage["missing_or_failed_months"]) == set(archive_coverage["required_periods"])
+assert not set(archive_coverage["verified_months"]) & set(archive_coverage["missing_or_failed_months"])
+assert archive_coverage["partial"]==bool(archive_coverage["missing_or_failed_months"])
+assert set(import_lines["summary"]["source_periods"])==set(archive_coverage["verified_months"])
+assert len({x["evidence_id"] for x in import_lines["confirmed"]+import_lines["review"]})==len(import_lines["confirmed"])+len(import_lines["review"])
+assert len(import_lines["confirmed"])==archive_coverage["aggregate_source_rows"]["confirmed_manufacturer_fei"]
+expanded_candidates=load("data/regulated/stago_historical_fei_review.json")
+assert set(expanded_candidates["source_periods"])==set(archive_coverage["verified_months"])
+assert expanded_candidates["additional_distinct_candidate_FEIs"]==len(expanded_candidates["records"])
+assert sum(x["line_rows"] for x in expanded_candidates["records"])==expanded_candidates["original_unresolved_candidate_name_lines"]
+assert not {str(x["fei"]) for x in expanded_candidates["records"]}&feis
+review_by_id={x["evidence_id"]:x for x in import_lines["review"]}
+for x in expanded_candidates["records"]:
+    assert x["line_rows"]==len(x["source_evidence_ids"])
+    assert all(review_by_id[e]["match_type"]=="manufacturer_name_review" and str(review_by_id[e]["reported_manufacturer_fei"])==str(x["fei"]) for e in x["source_evidence_ids"])
+assert len(import_lines["review"])==archive_coverage["aggregate_source_rows"].get("manufacturer_name_review",0)+archive_coverage["aggregate_source_rows"].get("filer_name_review",0)
+assert sum(x["counts"]["source_rows_scanned"] for x in months)==archive_coverage["aggregate_source_rows"]["source_rows_scanned"]
 assert "stago-k260214-2026" in {x["id"] for x in sources["sources"]}
 assert "stago-historical-candidate-feis" in {x["id"] for x in sources["sources"]}
 assert len(sources["sources"])>=25
@@ -112,10 +129,39 @@ for s in sources["sources"]:
 for s in months:
     assert all(m["crcValidated"] for m in s["source_members"])
     assert s["counts"]["source_rows_scanned"]==sum(x["rows_scanned"] for x in s["source_members"])
-    assert s["counts"]["confirmed_manufacturer_fei"]==sum(x["confirmed_fei"] for x in s["source_members"])
+    assert s["counts"].get("confirmed_manufacturer_fei",0)==sum(x["confirmed_fei"] for x in s["source_members"])
     assert s["counts"]["total_matched_and_review_rows"]==sum(x["confirmed_fei"]+x["name_or_filer_review"] for x in s["source_members"])
     assert s["official_archive_url"].startswith("https://datadashboard.fda.gov/")
     assert all(len(x["sourceMemberCompressedSha256"])==64 for x in s["source_members"])
+
+# Verified recovery reference datasets: no unsupported promotion.
+charge=load("data/regulated/refusal_charge_reference.json")
+assert charge["status"]=="verified_official_current_reference"
+assert len(charge["source_sha256"])==64 and charge["source_rows"]>=287
+assert set(charge["requested_charge_ids"])==set(charge["matched_charge_ids"])
+assert not charge["unmatched_charge_ids"]
+assert all(not r["historical_charge_text_verified"] for r in charge["records"])
+assert {str(i) for row in refusal_evidence["records"] for i in re.findall(r"\d+",row["refusal_charge_ids"])}<=set(charge["matched_charge_ids"])
+htsref=load("data/regulated/hts_reference.json")
+assert htsref["status"]=="verified_current_export"
+assert htsref["reference_rows"]==len(htsref["records"])
+assert htsref["statistical_10_digit_rows"]==sum(len(r["digits"])==10 for r in htsref["records"])
+assert all(not r["product_assignment_verified"] and not r["pga_flag_verified"] for r in htsref["records"])
+assert len({r["digits"] for r in htsref["records"]})==len(htsref["records"])
+assert all(len(s["source_sha256"])==64 for s in htsref["sources"])
+dated=load("data/regulated/stago_catalogue_history.json")
+assert dated["candidate_count"]==len(dated["records"])==sum(dated["by_status"].values())
+assert len({(r["edition_id"],r["reference_number"]) for r in dated["records"]})==len(dated["records"])
+assert all(not r["current_product_identity_verified"] and not r["ingredient_or_shipment_verified"] for r in dated["records"])
+assert all(len(r["source_pdf_sha256"])==64 and r["source_page"]>0 for r in dated["records"])
+expanded_registry=load("data/regulated/stago_candidate_registry_review.json")
+assert expanded_registry["status"]=="verified_current_registry_check"
+assert expanded_registry["candidate_FEIs"]==len(expanded_registry["records"])
+assert expanded_registry["candidate_current_registry_matches"]==sum(bool(r["current_fda_registration_match_count"]) for r in expanded_registry["records"])
+assert all(not r["group_ownership_and_current_operation_verified"] for r in expanded_registry["records"])
+assert set(r["fei"] for r in expanded_registry["records"])<=set(r["fei"] for r in expanded_candidates["records"])
+print("PASS: exact charge reference, official HTS nomenclature, dated catalogue observations and expanded FEI check")
+
 page=(ROOT/"regulated-materials.html").read_text(encoding="utf-8")
 script=(ROOT/"regulated-materials.js").read_text(encoding="utf-8")
 assert "Regulated Materials &amp; Trade Exposure" in page
@@ -138,7 +184,7 @@ print(json.dumps({
     "regulated_material_references":len(mat["materials"]),
     "curated_evidence_relationships":len(evidence["evidence"]),
     "verified_archive_periods":[x["month"] for x in months],
-    "verified_manufacturer_FEI_line_rows":sum(x["counts"]["confirmed_manufacturer_fei"] for x in months),
+    "verified_manufacturer_FEI_line_rows":sum(x["counts"].get("confirmed_manufacturer_fei",0) for x in months),
     "source_definitions":len(sources["sources"]),
     "FDA_importer_declared_rows":importers["declared_regulatory_source_rows"],
     "unique_registered_importer_pairs":len(importers["records"]),
@@ -156,3 +202,22 @@ print(json.dumps({
     "missing_FDA_import_months":len(archive_coverage["missing_or_failed_months"]),
     "status":"PASS"
 },indent=2))
+
+# Additional dated material-family evidence cannot become a current REF or shipment assertion.
+family=load("data/regulated/stago_fda_family_material_evidence.json")
+assert family["record_count"]==len(family["records"])>=4
+assert family["source_documents"]==len({x["fda_k_number"] for x in family["records"]})
+for row in family["records"]:
+    assert set(row["material_ids"])<=ids
+    assert set(row["associated_modern_catalogue_refs_review_only"])<=set(refs)
+    assert row["source_pdf_sha256"]==next(x["pdf_sha256"] for x in original_fda_docs["documents"] if x["k_number"]==row["fda_k_number"])
+    assert not any(row[k] for k in ("exact_current_REF_formulation_verified","physical_shipment_verified","biological_geographic_origin_verified","permit_or_exemption_verified"))
+print("PASS: additional dated FDA family evidence and strict non-promotion")
+
+archive=htsref["historical_archive_documents"]
+assert archive["requested_chapter_documents"]==archive["verified_chapter_documents"]==len(archive["records"])==10
+assert len({(x["release"],x["chapter"]) for x in archive["records"]})==10
+for row in archive["records"]:
+    assert row["status"]=="verified_dated_official_chapter_pdf" and len(row["source_sha256"])==64 and row["release_header_pages"]
+    assert all(not x["rate_text_verified"] and not x["product_assignment_verified"] for x in row["records"])
+print("PASS: historical original HTS archive provenance")

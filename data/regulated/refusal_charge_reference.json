@@ -1,0 +1,90 @@
+{
+  "as_of": "2026-12-01T18:08:58.593589+00:00",
+  "status": "verified_official_current_reference",
+  "url": "https://datadashboard.fda.gov/oii/download/ACT_SECTION_CHARGES.csv",
+  "source_sha256": "513f521c334809ec4f27c53c4471595c4c82e1f3aa71280a9409426d01590b6c",
+  "source_bytes": 83233,
+  "source_rows": 287,
+  "source_columns": [
+    "ASC_ID",
+    "CHRG_CODE",
+    "CHRG_STMNT_TEXT",
+    "SCTN_NAME"
+  ],
+  "requested_charge_ids": [
+    "118",
+    "2020",
+    "3280",
+    "508"
+  ],
+  "matched_charge_ids": [
+    "118",
+    "2020",
+    "3280",
+    "508"
+  ],
+  "unmatched_charge_ids": [],
+  "records": [
+    {
+      "charge_id": "118",
+      "official_reference_rows": [
+        {
+          "source_csv_row": 175,
+          "official_fields": {
+            "ASC_ID": "118",
+            "CHRG_CODE": "NOT LISTED",
+            "CHRG_STMNT_TEXT": "It appears the drug or device is not included in a list required by Section 510(j), or a notice or other information respecting it was not provided as required by section 510(j) or 510(k).",
+            "SCTN_NAME": "502(o), 801(a)(3); MISBRANDING"
+          }
+        }
+      ],
+      "historical_charge_text_verified": false
+    },
+    {
+      "charge_id": "2020",
+      "official_reference_rows": [
+        {
+          "source_csv_row": 120,
+          "official_fields": {
+            "ASC_ID": "2020",
+            "CHRG_CODE": "LBLG ADVER",
+            "CHRG_STMNT_TEXT": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that it appears to be misbranded because its labeling is misleading in a particular, namely that it fails to reveal facts (non-sterility) that are material with respect to consequences which may result from the use of the article according to the labeling, or advertising, or under such conditions of use as are customary or usual.",
+            "SCTN_NAME": "502(a), 201(n) and 801(a)(3) Misbranding"
+          }
+        }
+      ],
+      "historical_charge_text_verified": false
+    },
+    {
+      "charge_id": "3280",
+      "official_reference_rows": [
+        {
+          "source_csv_row": 201,
+          "official_fields": {
+            "ASC_ID": "3280",
+            "CHRG_CODE": "FRNMFGREG",
+            "CHRG_STMNT_TEXT": "The article is subject to refusal of admission pursuant to section 801(a)(3) in that it appears to be misbranded as defined in section 502(o) of the FD&C Act. It appears that it was manufactured, prepared, propagated, compounded, or processed in an establishment not duly registered under section 510 of the Act.",
+            "SCTN_NAME": "502(o), 801(a)(3); MISBRANDING"
+          }
+        }
+      ],
+      "historical_charge_text_verified": false
+    },
+    {
+      "charge_id": "508",
+      "official_reference_rows": [
+        {
+          "source_csv_row": 87,
+          "official_fields": {
+            "ASC_ID": "508",
+            "CHRG_CODE": "NO 510(K)",
+            "CHRG_STMNT_TEXT": "The article is subject to refusal of admission pursuant to Section 801(a)(3) in that it is a post 1976 device for which a Section 510(k)application does not appear to have been determined substantially equivalent or otherwise filed.",
+            "SCTN_NAME": "801(a)(3); 502(o) Misbranding"
+          }
+        }
+      ],
+      "historical_charge_text_verified": false
+    }
+  ],
+  "limitations": "Current FDA dictionary, not an archived version at the refusal date. No independent finding of violation."
+}
