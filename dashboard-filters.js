@@ -328,6 +328,41 @@ function onTab(name){
   });
  }
 }
+function renderProvenance(stats){
+ const target=$("metadata");if(!target)return;
+ const periods=filters.period==="all"?getAvailable():[filters.period];
+ const docs=periods.map(p=>data.periodDocs.get(p)).filter(Boolean);
+ const sourceRows=docs.reduce((n,x)=>n+(x.totals?.sourceRows||0),0);
+ const selected=docs.reduce((n,x)=>n+(x.totals?.selectedRows||0),0);
+ const sampleRows=filterSample(window.ImportDemoLegacy?.getRows()||[]).length;
+ const summary=[
+  ["Source coverage",periods.join(", ")+" — complete FDA archive weeks"],
+  ["FDA records in verified source archives",fmt(sourceRows)],
+  ["Pharma-related selected-industry lines before dashboard filters",fmt(selected)],
+  ["Full-source records matching current global filters",fmt(stats.total)],
+  ["Reported origin countries matching filters",fmt(stats.distinctCountry)],
+  ["Manufacturer FEIs matching filters",fmt(stats.distinctFeis)],
+  ["Sample record examples matching filters",fmt(sampleRows)+" (sample, not full source)"],
+  ["FDA source row unit","Entry/document/product line; physical shipments and customs entries are not counted"],
+  ["Current tariff/HTSUS attribution","Not established from FDA commodity code or reported country"],
+  ["Date model","FDA ZIP archive week/month, not U.S. CBP customs entry date"]
+ ];
+ let block=summary.map(([name,value])=>'<div class="detail"><span>'+escapeHtml(name)+'</span><strong>'+escapeHtml(value)+'</strong></div>').join("");
+ for(const doc of docs){
+  const m=doc.metadata||{},source=m.sourceUrl||"";
+  const safe=/^https:\/\/datadashboard\.fda\.gov\//.test(source)?source:null;
+  block+='<h3 style="margin:20px 0 5px">'+escapeHtml(m.period||"Verified FDA archive")+'</h3>'+
+   '<p class="int-small">'+escapeHtml((m.sourceWeeks||[]).length)+" verified weekly files"+
+   (safe?' · <a href="'+escapeHtml(safe)+'" target="_blank" rel="noopener">Official FDA archive ↗</a>':'')+'</p>';
+  for(const week of m.weeklySources||[]){
+   block+='<div class="detail"><span>'+escapeHtml(week.archiveMember||("W"+week.week))+
+     ' · '+escapeHtml(week.CRCValidated?"CRC verified":"NOT verified")+'</span><strong>'+
+     fmt(week.selectedRows)+' selected lines · SHA256 '+escapeHtml((week.sourceCompressedSha256||"").slice(0,16))+'…</strong></div>';
+  }
+ }
+ target.innerHTML=block;
+}
+
 function render(){
  if(!data.active||data.paused)return;
  Object.assign(filters,readFilters());
@@ -354,7 +389,7 @@ function render(){
  barList("dispositionBars",pairs(stats.action));
  weeklyTrend(stats.periods,stats.weekly);
  renderProductTable(stats);renderTopCompanies(stats);renderDynamicFeatured(stats);
- renderTariffOrigins(stats);renderPreview();renderAtlas(stats);refreshMapLayers();
+ renderTariffOrigins(stats);renderPreview();renderProvenance(stats);renderAtlas(stats);refreshMapLayers();
  window.dispatchEvent(new CustomEvent("pharm3r:filtered",{detail:{filters:{...filters},counts:{
    rows:stats.total,countries:stats.distinctCountry,feis:stats.distinctFeis,refusal:stats.refusal,
    companies:Object.fromEntries(stats.companies),products:Object.fromEntries(stats.codes)}}}));
