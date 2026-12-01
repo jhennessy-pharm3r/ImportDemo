@@ -14,6 +14,7 @@ const productBuilder="https://www.fda.gov/industry/import-program-tools/product-
 const names={};
 const country=c=>{if(!c||c==="Unknown")return "Unknown";if(names[c])return names[c];try{const n=new Intl.DisplayNames(["en"],{type:"region"}).of(c);return names[c]=n===c?c:n+" ("+c+")"}catch(e){return c}};
 let companies=[],products=[],manifest=null,loaded=false,loading=null,routing=false;
+let officialLabels=null,labelPromise=null;
 let companyFilter="",productFilter="",companyPage=0,productPage=0,companyCountry="",productCat="";
 const companyMap=new Map(),productMap=new Map(),cache=new Map();
 const size=28;
@@ -117,10 +118,38 @@ function evidences(){
  '<a href="https://www.accessdata.fda.gov/scripts/cder/daf/" target="_blank" rel="noopener">FDA Drugs@FDA (application research)</a>'+
  '</div><div class="int-alert" style="margin-top:15px">Source quality: exact reported FEI and FDA commodity-code intersections; not confirmed manufacturer-to-marketed-product, patent, material source or corporate ownership.</div></div>';
 }
+async function loadLabels(){
+ if(officialLabels)return officialLabels;
+ if(!labelPromise)labelPromise=fetch("data/marketed_product_examples.json",{cache:"no-cache"}).then(r=>{
+   if(!r.ok)throw Error("Official label example data not available");
+   return r.json();
+ }).then(data=>{
+   if(data.source?.includes("DailyMed")&&Array.isArray(data.records))return officialLabels=data.records;
+   throw Error("Unexpected label source schema");
+ }).catch(()=>officialLabels=[]);
+ return labelPromise;
+}
+function labelPanel(list){
+ if(!list.length)return "";
+ const items=list.map(p=>
+  '<div class="int-panel" style="background:#fbfcfa"><div class="int-kicker">Independent DailyMed SPL label evidence</div>'+
+  '<h3>'+esc(p.name)+'</h3><p>'+esc(p.labelRole)+' · '+esc(p.labelCategory)+' · '+esc(p.form)+'</p>'+
+  '<div class="int-stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+
+  stat("Product NDC",esc(p.productNdc))+stat("Approval/marketing identifier",esc(p.application))+'</div>'+
+  '<p style="margin-top:12px"><strong>Active ingredients and official identifiers</strong></p>'+
+  '<div class="int-list">'+(p.ingredients||[]).map(x=>'<div class="int-listentry"><span><strong>'+esc(x.name)+'</strong><span class="int-small"> · UNII '+esc(x.unii||"Not provided")+'</span></span><span>'+esc(x.strength||"")+'</span></div>').join("")+'</div>'+
+  '<p style="margin-top:12px">SPL Set ID: '+esc(p.setid)+' · Label effective '+esc(p.effectiveDate)+'</p>'+
+  '<div class="int-alert"><strong>Relationship limitation:</strong> '+esc(p.companyMatch)+
+  ' This label does not identify which FDA import line, if any, represents the marketed product.</div>'+
+  '<div class="int-actions"><a class="int-action" href="'+esc(p.url)+'" target="_blank" rel="noopener">View official DailyMed label ↗</a></div></div>').join("");
+ return '<div class="int-panel"><h3>Documented marketed-product examples</h3>'+
+ '<p>Separate official SPL evidence enriches the company or ingredient story. These are <strong>not</strong> verified import-line-to-NDC joins or proof of the physical manufacturing site.</p>'+
+ '<div class="int-grid">'+items+'</div></div>';
+}
 async function companyProfile(id){
   const c=companyMap.get(id);if(!c){el("int-companies").innerHTML='<div class="int-alert">Company not found in selected FDA cohort.</div>';return}
   el("int-companies").innerHTML='<div class="int-skeleton">Loading verified company-to-FDA product relationships…</div>';
-  const edges=await shardFor("companies",id);
+  const [edges,examples]=await Promise.all([shardFor("companies",id),loadLabels()]);
   const total=edges.reduce((n,x)=>n+x[5],0);
   if(total!==c.count)throw Error("Profile source counts do not reconcile; refusing to render");
   const productCounts=group(edges,1),origins=group(edges,2),dispositions=group(edges,3),weeks=group(edges,4);
@@ -144,12 +173,12 @@ async function companyProfile(id){
     '<div class="int-grid"><div class="int-panel"><h3>FDA disposition actions</h3><p>FDA outcomes are distinct from CBP customs duties or legal shipment restrictions.</p>'+bars(intoObj(dispositions),x=>x,9)+'</div>'+
     '<div class="int-panel"><h3>Reported aliases and site identities</h3><p>Names linked to this exact FEI in the archive; ownership and facility roles need separate validation.</p>'+alt+
     '<p style="margin-top:14px">Observed weekly periods: '+esc(weeks.map(x=>x[0]).sort().join(", "))+'</p></div></div>'+
-    evidences()+'</div>';
+    labelPanel(examples.filter(x=>x.companyId===id))+evidences()+'</div>';
 }
 async function productProfile(code){
   const p=productMap.get(code);if(!p){el("int-products").innerHTML='<div class="int-alert">FDA product code not found in verified cohort.</div>';return}
   el("int-products").innerHTML='<div class="int-skeleton">Loading FDA product-to-manufacturer intersections…</div>';
-  const edges=await shardFor("products",code);
+  const [edges,examples]=await Promise.all([shardFor("products",code),loadLabels()]);
   const total=edges.reduce((n,x)=>n+x[5],0);
   if(total!==p.count)throw Error("FDA product-code counts do not reconcile; refusing to render");
   const companiesList=group(edges,0),origins=group(edges,2),dispositions=group(edges,3),weeks=group(edges,4);
@@ -179,7 +208,7 @@ async function productProfile(code){
     bars(intoObj(dispositions),x=>x,9)+'</div>'+
     '<div class="int-panel"><h3>Official description variants</h3><p>As reported in the FDA source for this single code.</p>'+aliases+
     '<p style="margin-top:14px">Observed source periods: '+esc(weeks.map(x=>x[0]).sort().join(", "))+'</p></div></div>'+
-    evidences()+'</div>';
+    labelPanel(examples.filter(x=>x.fdaCodeHint===code))+evidences()+'</div>';
 }
 async function route(){
   const hash=decodeURIComponent(location.hash.replace(/^#\/?/,""));
