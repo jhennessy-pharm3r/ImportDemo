@@ -2,6 +2,8 @@
 (() => {
   const paths={
     facilities:"data/stago/facility_registry.json",
+    candidateFeis:"data/stago/facility_candidate_feis.json",
+    candidateRegistry:"data/stago/importer_relationships/candidate_fei_reconciliation.json",
     history:"data/stago/corporate_history.json",
     products:"data/stago/regulatory/product_index.json",
     udi:"data/stago/udi/catalogue.json",
@@ -145,6 +147,19 @@
       '<small>'+num(Object.values(r.source_rows_by_relation_type||{}).reduce((a,b)=>a+b,0))+' source declaration rows</small>'+
       '<small>Not customs importer-of-record evidence</small></td></tr>');
   }
+  function candidateFeiRows(){
+    const registryByFEI=Object.fromEntries(list("candidateRegistry","records").map(x=>[x.fei,x]));
+    return list("candidateFeis","records")
+      .filter(x=>(!state.country||(x.reported_manufacturer_countries||[]).includes(state.country))&&
+        contains([x.fei,...(x.reported_names||[]),...(x.reported_manufacturer_countries||[]),...(x.reported_fda_product_codes||[])]))
+      .map(x=>'<tr><td><strong>'+esc((x.reported_names||[]).join("; "))+'</strong><small>FEI '+esc(x.fei)+'</small></td>'+
+        '<td>'+esc((x.reported_manufacturer_countries||[]).join(", "))+'<small>'+
+          esc((x.observed_archive_months||[]).join(", "))+' · '+num(x.line_rows)+' FDA source lines</small></td>'+
+        '<td>'+pill("Group/site identity review","review")+
+          '<small>2026 FDA registration-master FEI matches: '+
+          num(registryByFEI[x.fei]?.current_fda_registration_match_count??"Not checked")+'</small>'+
+          '<small>Not added to confirmed FEI imports or site count</small></td></tr>');
+  }
   function renderCompany(){
     const rows=facilityRows(),d=all("importer");
     return statusArea()+'<section class="twocol">'+
@@ -157,6 +172,9 @@
         '<p><a href="stago.html">View complete Stago facility case study</a></p></div>')+'</section>'+
       '<section style="margin:14px 0">'+card("Registered and associated facility addresses",
          table(["Legal or site name","Country / roles","FDA FEI and source",],rows),"Nine user-supplied FEIs + one historical recall FEI; other locations are candidates")+'</section>'+
+      '<section style="margin:14px 0">'+card("Historical additional FEIs — separate reconciliation queue",
+          table(["FDA-reported manufacturer","Manufacturer country / period","Evidence boundary"],candidateFeiRows()),
+          "Five name/FEI original FDA import-source candidates. None matched the current FDA registration master; historical identity and site remain unverified.")+'</section>'+
       '<section style="margin:14px 0">'+card("Manufacturer–importer declarations",
          table(["Reported importer","Linked manufacturer FEI","Evidence"],getImporterRows(),
            "No FDA importer declaration rows match this manufacturer country/name selection.")+
