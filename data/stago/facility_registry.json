@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-01",
+  "scope": "Stago corporate footprint; one row per named establishment-address, not necessarily unique physical buildings",
+  "source_urls": {
+    "manuf": "https://www.stago.com/stago-group/stago-worldwide/manufacturing-plant/",
+    "rnd": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",
+    "logistics": "https://www.stago.com/stago-group/stago-worldwide/logistics-center/",
+    "affiliates": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+    "headquarters": "https://www.stago.com/stago-group/stago-worldwide/headquarters/",
+    "privacy": "https://www.stago.com/media/280/",
+    "supply": "https://www.stago.com/know-how/global-supply-chain/",
+    "tcoag": "https://www.tcoag.com/"
+  },
+  "count": 40,
+  "seed_fei_count": 9,
+  "critical_notes": [
+    "Missing FEI means unknown, not unregistered.",
+    "Two Tcoag Ireland FEIs are intentionally distinct; shared postal area does not imply duplicated establishment.",
+    "DSRV Mount Olive and Stago distribution Mount Olive may share a logistics complex; do not merge legal entities.",
+    "DSRV Clarkston and DSRV Mount Olive are separately reported locations, not necessarily simultaneously active.",
+    "Presence on affiliate directory is not proof of export to United States or FDA-regulated status.",
+    "Date of first operation, closure, acquisition and relocation require historical independent verification.",
+    "Source listing does not verify import shipments, tariff classification, or customs origin."
+  ],
+  "facilities": [
+    {
+      "id": "STAGO-001",
+      "name": "Diagnostica Stago, Inc.",
+      "address": "5 Century Drive, Parsippany, NJ 07054",
+      "country": "US",
+      "fei": "2245451",
+      "roles": [
+        "regulatory",
+        "US sales"
+      ],
+      "evidence_class": "seed",
+      "source_url": null,
+      "source_status": "user_supplied_not_independently_validated",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "Original user-provided FEI; do not assume current registration without FDA validation"
+    },
+    {
+      "id": "STAGO-002",
+      "name": "HemoSonics, LLC",
+      "address": "4020 Stirrup Creek Drive, Unit 105, Durham, NC 27703",
+      "country": "US",
+      "fei": "3014240198",
+      "roles": [
+        "R&D",
+        "point-of-care diagnostics"
+      ],
+      "evidence_class": "seed",
+      "source_url": null,
+      "source_status": "user_supplied_not_independently_validated",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "Original user-provided FEI; do not assume current registration without FDA validation"
+    },
+    {
+      "id": "STAGO-003",
+      "name": "DSRV, Inc.",
+      "address": "330 Waterloo Valley Road, Suite 200, Mount Olive, NJ 07828",
+      "country": "US",
+      "fei": "3004737529",
+      "roles": [
+        "device registrations",
+        "reagents"
+      ],
+      "evidence_class": "seed",
+      "source_url": null,
+      "source_status": "user_supplied_not_independently_validated",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "Original user-provided FEI; do not assume current registration without FDA validation"
+    },
+    {
+      "id": "STAGO-004",
+      "name": "Diagnostica Stago - Franconville",
+      "address": "2 Rue Pierre Fossati, 95130 Franconville",
+      "country": "FR",
+      "fei": "3002806856",
+      "roles": [
+        "reagent production"
+      ],
+      "evidence_class": "seed",
+      "source_url": null,
+      "source_status": "user_supplied_not_independently_validated",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "Original user-provided FEI; do not assume current registration without FDA validation"
+    },
+    {
+      "id": "STAGO-005",
+      "name": "Diagnostica Stago - Gennevilliers",
+      "address": "125 Avenue Louis Roche, 92230 Gennevilliers",
+      "country": "FR",
+      "fei": "3001573851",
+      "roles": [
+        "instrument production",
+        "disposables",
+        "R&D"
+      ],
+      "evidence_class": "seed",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/manufacturing-plant/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "Original user-provided FEI; do not assume current registration without FDA validation"
+    },
+    {
+      "id": "STAGO-006",
+      "name": "Tcoag Deutschland GmbH",
+      "address": "Lehbrinksweg 59, 32657 Lemgo",
+      "country": "DE",
+      "fei": "3003943960",
+      "roles": [
+        "instrument production",
+        "consumables",
+        "R&D"
+      ],
+      "evidence_class": "seed",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "Original user-provided FEI; do not assume current registration without FDA validation"
+    },
+    {
+      "id": "STAGO-007",
+      "name": "Tcoag Ireland Limited",
+      "address": "Southern Cross Road, Bray, County Wicklow",
+      "country": "IE",
+      "fei": "3009022753",
+      "roles": [
+        "reagent and instrument activity"
+      ],
+      "evidence_class": "seed",
+      "source_url": null,
+      "source_status": "user_supplied_not_independently_validated",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "Original user-provided FEI; do not assume current registration without FDA validation"
+    },
+    {
+      "id": "STAGO-008",
+      "name": "Diagnostica Stago - Taverny",
+      "address": "23-29 Rue Constantin Pecqueur, 95150 Taverny",
+      "country": "FR",
+      "fei": "3003565434",
+      "roles": [
+        "reagent production"
+      ],
+      "evidence_class": "seed",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/manufacturing-plant/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "Original user-provided FEI; do not assume current registration without FDA validation"
+    },
+    {
+      "id": "STAGO-009",
+      "name": "Tcoag Ireland Limited",
+      "address": "IDA Business Park, Southern Cross Road, Irishtown, Bray, County Wicklow",
+      "country": "IE",
+      "fei": "3008386529",
+      "roles": [
+        "reagent manufacture",
+        "R&D"
+      ],
+      "evidence_class": "seed",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "Original user-provided FEI; do not assume current registration without FDA validation"
+    },
+    {
+      "id": "STAGO-010",
+      "name": "DSRV, Inc.",
+      "address": "780 Park North Boulevard, Suite 100, Clarkston, GA 30021",
+      "country": "US",
+      "fei": null,
+      "roles": [
+        "reagents",
+        "raw materials production"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/manufacturing-plant/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-011",
+      "name": "Stago Diagnosis Technology (Tianjin) Co., Ltd.",
+      "address": "No. 208 Jing Si Road, Tianjin Airport Economic Area, 300308 Tianjin",
+      "country": "CN",
+      "fei": null,
+      "roles": [
+        "instruments",
+        "disposables production"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/manufacturing-plant/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-012",
+      "name": "Agro-Bio",
+      "address": "2 Allée de la Chavannerie, 45240 La Ferté-Saint-Aubin",
+      "country": "FR",
+      "fei": null,
+      "roles": [
+        "raw materials",
+        "R&D"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/manufacturing-plant/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-013",
+      "name": "BioCytex",
+      "address": "140 Chemin de l'Armée d'Afrique, 13010 Marseille",
+      "country": "FR",
+      "fei": null,
+      "roles": [
+        "cellular haemostasis",
+        "flow cytometry",
+        "R&D"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-014",
+      "name": "Synapse",
+      "address": "Oxfordlaan 70, 6229 EV Maastricht",
+      "country": "NL",
+      "fei": null,
+      "roles": [
+        "thrombin generation",
+        "R&D"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/research-development-centers/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-015",
+      "name": "Diagnostica Stago - logistics",
+      "address": "14-16 Avenue des Béthunes, 95310 Saint-Ouen-l'Aumône",
+      "country": "FR",
+      "fei": null,
+      "roles": [
+        "warehouse",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/logistics-center/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-016",
+      "name": "Diagnostica Stago Inc. Distribution",
+      "address": "330 Waterloo Valley Road, Mount Olive, NJ 07828",
+      "country": "US",
+      "fei": null,
+      "roles": [
+        "warehouse",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/logistics-center/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-017",
+      "name": "Diagnostica Stago S.A.S.",
+      "address": "3 Allée Thérésa, 92665 Asnières-sur-Seine Cedex",
+      "country": "FR",
+      "fei": null,
+      "roles": [
+        "headquarters",
+        "France sales"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/headquarters/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-018",
+      "name": "Stago BioCare",
+      "address": "3 Allée Thérésa, 92600 Asnières-sur-Seine",
+      "country": "FR",
+      "fei": null,
+      "roles": [
+        "point-of-care distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/media/280/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-019",
+      "name": "Agro-Bio",
+      "address": "Villeny, 41220 La Ferté-Saint-Cyr",
+      "country": "FR",
+      "fei": null,
+      "roles": [
+        "raw materials",
+        "site referenced in alternate Stago directory"
+      ],
+      "evidence_class": "additional_site",
+      "source_url": "https://www.stago.com/media/280/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "Additional site in one Stago-hosted directory; site activity and current status require corroboration"
+    },
+    {
+      "id": "STAGO-020",
+      "name": "Thrombinoscope B.V.",
+      "address": "Oude Maasstraat 47, 6229 BC Maastricht",
+      "country": "NL",
+      "fei": null,
+      "roles": [
+        "thrombin generation",
+        "research"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/media/280/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-021",
+      "name": "Synapse Research Institute",
+      "address": "Pastoor Habetsstraat 50, 6217 KM Maastricht",
+      "country": "NL",
+      "fei": null,
+      "roles": [
+        "thrombin generation",
+        "R&D"
+      ],
+      "evidence_class": "alternate_address",
+      "source_url": "https://www.stago.com/media/280/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "Potentially distinct historical address from other officially listed site; confirm dates and operations"
+    },
+    {
+      "id": "STAGO-022",
+      "name": "Artéion",
+      "address": "15-17 Avenue de Ségur, 75007 Paris",
+      "country": "FR",
+      "fei": null,
+      "roles": [
+        "Stago affiliated company",
+        "function unverified"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/media/280/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-023",
+      "name": "DiagDev",
+      "address": "182 Avenue de la Bandido, Immeuble le Serena, 34160 Castries",
+      "country": "FR",
+      "fei": null,
+      "roles": [
+        "Stago affiliated company",
+        "function unverified"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/media/280/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-024",
+      "name": "Diagnostica Stago Australia Pty Ltd",
+      "address": "351 Burwood Highway, Forest Hill, VIC 3131",
+      "country": "AU",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-025",
+      "name": "Stago Österreich GmbH",
+      "address": "Wienerbergstraße 11, 1100 Vienna",
+      "country": "AT",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-026",
+      "name": "Stago Brasil",
+      "address": "Av. Eng. Luís Carlos Berrini 105, Berrini One, 28th floor, São Paulo 04571-010",
+      "country": "BR",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-027",
+      "name": "Diagnostica Stago Ltd./Ltée",
+      "address": "6790 Century Avenue, Suite 102, Mississauga, Ontario L5N 2V8",
+      "country": "CA",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-028",
+      "name": "Beijing Stago Diagnosis Trading Co. Ltd",
+      "address": "Champ City Building, Floor 11, No.12 Taiyanggong Middle Road, Chaoyang District, Beijing 100028",
+      "country": "CN",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-029",
+      "name": "Diagnostica Stago Hong Kong Ltd",
+      "address": "Suite 1211, 12/F, 1111 King's Road, Taikoo Shing",
+      "country": "HK",
+      "fei": null,
+      "roles": [
+        "regional distribution office"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-030",
+      "name": "Stago Deutschland GmbH",
+      "address": "Cecilienallee 6-7, 40474 Düsseldorf",
+      "country": "DE",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-031",
+      "name": "Stago India Private Ltd.",
+      "address": "Units 1005-1008, 10th Floor, IRIS Tech Park, Sector 48, Sohna Road, Gurugram 122018",
+      "country": "IN",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-032",
+      "name": "Stago Italia S.R.L.",
+      "address": "Via Giovanni Antonio Amadeo 59, 20134 Milano",
+      "country": "IT",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-033",
+      "name": "Stago (Dubai branch)",
+      "address": "Phase 5, Office 5EA-501, Dubai Airport Free Zone, P.O. Box 293859, Dubai",
+      "country": "AE",
+      "fei": null,
+      "roles": [
+        "regional distribution office"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-034",
+      "name": "Stago Portugal - Unipessoal, Lda.",
+      "address": "Avenida do Forte 3, Edifício Suécia III, Piso -1, 2790-073 Carnaxide",
+      "country": "PT",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-035",
+      "name": "Stago K.S.A.",
+      "address": "4146 Al Imam Abdullah Ibn Saud Ibn Abdul Aziz Road, Riyadh",
+      "country": "SA",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-036",
+      "name": "Diagnostica Stago S.L.U.",
+      "address": "Plaza Europa 9-11, Planta 17, 08908 L'Hospitalet de Llobregat, Barcelona",
+      "country": "ES",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-037",
+      "name": "Stago CH S.A.",
+      "address": "Sägereistrasse 20, 8152 Glattbrugg",
+      "country": "CH",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-038",
+      "name": "Stago BNL B.V.",
+      "address": "Kanaalpark 140, 2321 JV Leiden",
+      "country": "NL",
+      "fei": null,
+      "roles": [
+        "Netherlands and Belgium sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-039",
+      "name": "Stago Türkiye",
+      "address": "İçerenköy Mah., Bahçelerarası Sk. No 43, Kat 2, Mete Plaza, Ataşehir, Istanbul 34752",
+      "country": "TR",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    },
+    {
+      "id": "STAGO-040",
+      "name": "Diagnostica Stago UK Ltd",
+      "address": "2 Theale Lakes Business Park, Moulden Way, Theale RG7 4GB",
+      "country": "GB",
+      "fei": null,
+      "roles": [
+        "sales",
+        "distribution"
+      ],
+      "evidence_class": "official_site",
+      "source_url": "https://www.stago.com/stago-group/stago-worldwide/worldwide-stago-affiliates/",
+      "source_status": "official_company_directory",
+      "fda_registration_confirmed": false,
+      "import_activity_confirmed": false,
+      "notes": "No FEI supplied; location evidence does not itself prove FDA registration or imports"
+    }
+  ]
+}
