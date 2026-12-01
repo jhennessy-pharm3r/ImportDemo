@@ -1,10 +1,138 @@
 {
   "as_of": "2026-12-01",
-  "source": "FDA original all-industry shipment ZIP source line member and row, two verified month archives 2016-01 and 2026-10",
-  "scope": "Manufacturer FEIs absent from the 10 currently known Stago group site/historic FEIs; name-only relationship evidence, not confirmed current group sites",
-  "original_unresolved_candidate_name_lines": 9,
-  "additional_distinct_candidate_FEIs": 5,
+  "source_periods": [
+    "2016-01",
+    "2016-02",
+    "2016-03",
+    "2016-04",
+    "2016-05",
+    "2016-06",
+    "2016-07",
+    "2016-08",
+    "2016-09",
+    "2016-10",
+    "2016-11",
+    "2016-12",
+    "2017-01",
+    "2017-02",
+    "2017-03",
+    "2017-04",
+    "2017-05",
+    "2017-06",
+    "2017-07",
+    "2017-08",
+    "2017-09",
+    "2017-10",
+    "2017-11",
+    "2017-12",
+    "2018-01",
+    "2018-02",
+    "2018-03",
+    "2018-04",
+    "2018-05",
+    "2018-06",
+    "2018-07",
+    "2018-08",
+    "2018-09",
+    "2026-10"
+  ],
+  "scope": "Manufacturer-name review rows only; filer-only matches excluded. No promotion into known FEI observations.",
+  "additional_distinct_candidate_FEIs": 19,
+  "original_unresolved_candidate_name_lines": 691,
+  "manufacturer_name_rows_without_valid_fei": 0,
   "records": [
+    {
+      "fei": "1000174108",
+      "reported_names": [
+        "Diagnostica Stago"
+      ],
+      "reported_manufacturer_countries": [
+        "FR"
+      ],
+      "reported_fda_origin_countries": [
+        "FR"
+      ],
+      "observed_archive_months": [
+        "2016-01"
+      ],
+      "reported_fda_product_codes": [
+        "81JBP"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-2316c1c0a544c941"
+      ],
+      "line_rows": 1,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
+    },
+    {
+      "fei": "3002519602",
+      "reported_names": [
+        "Biocytex Biotechnology"
+      ],
+      "reported_manufacturer_countries": [
+        "FR"
+      ],
+      "reported_fda_origin_countries": [
+        "FR"
+      ],
+      "observed_archive_months": [
+        "2016-02",
+        "2016-03",
+        "2016-06",
+        "2026-10"
+      ],
+      "reported_fda_product_codes": [
+        "81OTQ",
+        "83OTT",
+        "83PIQ",
+        "88NJT"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-1c6a23fbcf61a099",
+        "FDA-STAGO-20777bdb84995e8b",
+        "FDA-STAGO-38a226113a5ea6f7",
+        "FDA-STAGO-d50f1ca6f5552f17"
+      ],
+      "line_rows": 4,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
+    },
+    {
+      "fei": "3003221690",
+      "reported_names": [
+        "Agro Bio"
+      ],
+      "reported_manufacturer_countries": [
+        "FR"
+      ],
+      "reported_fda_origin_countries": [
+        "FR"
+      ],
+      "observed_archive_months": [
+        "2016-02",
+        "2016-05",
+        "2017-12",
+        "2018-01"
+      ],
+      "reported_fda_product_codes": [
+        "57VL99",
+        "88NTR",
+        "88OTU"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-293676d8de5002b8",
+        "FDA-STAGO-3e4b53a915082411",
+        "FDA-STAGO-7df9b6efda878730",
+        "FDA-STAGO-859b8d893563a9b9"
+      ],
+      "line_rows": 4,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
+    },
     {
       "fei": "3005646812",
       "reported_names": [
@@ -17,36 +145,207 @@
         "NL"
       ],
       "observed_archive_months": [
-        "2016-01"
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09",
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03",
+        "2018-04",
+        "2018-05",
+        "2018-06",
+        "2018-07",
+        "2018-08",
+        "2018-09"
       ],
       "reported_fda_product_codes": [
-        "81OTQ"
+        "81OTQ",
+        "88PPM"
       ],
       "source_evidence_ids": [
-        "FDA-STAGO-7bb574496dd50c61",
+        "FDA-STAGO-02a5a45e68dcddc2",
+        "FDA-STAGO-030e282252f0757e",
+        "FDA-STAGO-056f95f48755645a",
+        "FDA-STAGO-0612c1fb6d2055cf",
+        "FDA-STAGO-06fabfc2681c55f5",
+        "FDA-STAGO-0799803e4dfc2e11",
+        "FDA-STAGO-07a0007373b09b75",
+        "FDA-STAGO-081eabb547ecea82",
+        "FDA-STAGO-08917b82b3843f87",
+        "FDA-STAGO-09e72ecbf35db9b3",
+        "FDA-STAGO-0aec34232351a2b0",
+        "FDA-STAGO-0b04f247d79fdeb5",
+        "FDA-STAGO-0c3e7a100e761354",
+        "FDA-STAGO-0c755b7d172c8dd8",
+        "FDA-STAGO-0ccea7a540c689bf",
+        "FDA-STAGO-120b33640145876b",
+        "FDA-STAGO-12c52391d1dd6f4e",
+        "FDA-STAGO-1328e7da82da7a69",
+        "FDA-STAGO-138e4608ed2c04d9",
+        "FDA-STAGO-1481010276027f64",
+        "FDA-STAGO-1589542b5d1fe268",
+        "FDA-STAGO-1818f16953b3f1ac",
+        "FDA-STAGO-190d15efd406ba45",
+        "FDA-STAGO-1a02cd8765319ac5",
+        "FDA-STAGO-1b5dfa87ef1656f6",
+        "FDA-STAGO-1c5402005f2a295d",
+        "FDA-STAGO-1ec8c459b07bd5e7",
+        "FDA-STAGO-1f1313b9faa07188",
+        "FDA-STAGO-20853b47e8f28d27",
+        "FDA-STAGO-20add45ac6c5804c",
+        "FDA-STAGO-2346f212d6e0de0d",
+        "FDA-STAGO-2371987351282a20",
+        "FDA-STAGO-237e9002bae02f06",
+        "FDA-STAGO-243705700a4be839",
+        "FDA-STAGO-265604c89acb3b5c",
+        "FDA-STAGO-26856466dc59631b",
+        "FDA-STAGO-293cbae4d6f897d8",
+        "FDA-STAGO-2cbd1eb01d308bb0",
+        "FDA-STAGO-2ec40706722980d0",
+        "FDA-STAGO-2ecad081b4a00128",
+        "FDA-STAGO-30e6152446a6d6a1",
+        "FDA-STAGO-3141b5bdb8d971d8",
+        "FDA-STAGO-3682fda280193f25",
+        "FDA-STAGO-372dff6c2488133e",
+        "FDA-STAGO-3755dcde5b6b2ed8",
+        "FDA-STAGO-37d46623afd79c29",
+        "FDA-STAGO-3c35b904aa5432ec",
+        "FDA-STAGO-3fc8ab9f96517828",
+        "FDA-STAGO-444dcd0c3bfc2014",
+        "FDA-STAGO-44e2f7e23fca4e10",
+        "FDA-STAGO-450d4cae0dcae0ab",
+        "FDA-STAGO-456919eed0b433d6",
+        "FDA-STAGO-462f37e3adabd6c1",
+        "FDA-STAGO-46dbe668b7477dc7",
+        "FDA-STAGO-4796ffe55ce65650",
+        "FDA-STAGO-4a7e4ade2870c6de",
+        "FDA-STAGO-4c28e95c5acada65",
+        "FDA-STAGO-4debea21f2413c49",
+        "FDA-STAGO-4f02ee2e1d2b7645",
+        "FDA-STAGO-4f9d254be9b010db",
+        "FDA-STAGO-503ce18ae6069c60",
+        "FDA-STAGO-50cb428710c0aeef",
+        "FDA-STAGO-52876703c556d5d9",
+        "FDA-STAGO-55cad12134e6c430",
+        "FDA-STAGO-58954aa8d3ae3195",
+        "FDA-STAGO-5b2a6af44c54fb38",
+        "FDA-STAGO-5bf0e253b2b263de",
+        "FDA-STAGO-5c1910ae0fdc204c",
+        "FDA-STAGO-616ad6dab4b32761",
+        "FDA-STAGO-61aee9cc3dd6e2f0",
+        "FDA-STAGO-626e0b6bc6b73623",
+        "FDA-STAGO-648bad3a09d61eae",
+        "FDA-STAGO-650b5b7b798de912",
+        "FDA-STAGO-65e038f072d76e13",
+        "FDA-STAGO-66f14c9390bb6c56",
+        "FDA-STAGO-683eb441ad697fdf",
+        "FDA-STAGO-6b1deb454fe2defc",
+        "FDA-STAGO-6ba0b9c7e8343f19",
+        "FDA-STAGO-6e4e350b6cbf061e",
+        "FDA-STAGO-6e82ceccab8d5c3e",
+        "FDA-STAGO-6f13f8e87126c659",
+        "FDA-STAGO-6f8440a7a8c5220e",
+        "FDA-STAGO-6fb11d9979362c04",
+        "FDA-STAGO-70602f91f7998bc5",
+        "FDA-STAGO-707cec0c2f92abf1",
+        "FDA-STAGO-717f66b1830b0fa5",
+        "FDA-STAGO-73f0e3ac02f02a1e",
+        "FDA-STAGO-75ddc4db8a7d9b23",
         "FDA-STAGO-77b029f66dc3af39",
+        "FDA-STAGO-7bb574496dd50c61",
+        "FDA-STAGO-7d4eab25dc8df6cb",
+        "FDA-STAGO-7f3b82bc460a311d",
+        "FDA-STAGO-7f7090d02a050857",
+        "FDA-STAGO-809183225d89135d",
+        "FDA-STAGO-831db151c3b54e94",
+        "FDA-STAGO-83c0bd492a4e78f5",
+        "FDA-STAGO-86b4f757ca922008",
+        "FDA-STAGO-86d32e215b214410",
+        "FDA-STAGO-8839fd76eb318d90",
+        "FDA-STAGO-8f3701d67b111884",
+        "FDA-STAGO-91d6bb4728b050c5",
+        "FDA-STAGO-92c8de8c372a64bd",
+        "FDA-STAGO-92cc5d3df4041ad5",
+        "FDA-STAGO-9413ce85b752d7bc",
+        "FDA-STAGO-990300bbadbabf4a",
+        "FDA-STAGO-9e553a06f0413b16",
+        "FDA-STAGO-9ec806ae5f1b5728",
+        "FDA-STAGO-9f96bb9a907329b7",
+        "FDA-STAGO-a2756e3b04d4e2fd",
+        "FDA-STAGO-a27edffcabc74717",
+        "FDA-STAGO-a2fbb04538fc5478",
+        "FDA-STAGO-a6706ac9807f5782",
+        "FDA-STAGO-ac10589d8dff8110",
+        "FDA-STAGO-ac489a592abef403",
+        "FDA-STAGO-ac57cbf8d359beb7",
+        "FDA-STAGO-acfb7b3f4175b60f",
+        "FDA-STAGO-ada173705b815e84",
+        "FDA-STAGO-b59709c587b22361",
+        "FDA-STAGO-b5d162db0dca5e48",
+        "FDA-STAGO-b7971062e2283b4e",
+        "FDA-STAGO-b7e38ac94f4f2105",
         "FDA-STAGO-b851778bc0eedba6",
+        "FDA-STAGO-bb30f9175f0ef4d5",
+        "FDA-STAGO-bce0756bf3c9c75b",
+        "FDA-STAGO-c0c10c6050efe9ad",
+        "FDA-STAGO-c3c753d344b15450",
         "FDA-STAGO-c780f8b8773959a8",
-        "FDA-STAGO-648bad3a09d61eae"
+        "FDA-STAGO-c7cf241d628de8b8",
+        "FDA-STAGO-c97817d6c1ef3d96",
+        "FDA-STAGO-ca57200860d267ae",
+        "FDA-STAGO-ca8c06c1dafe4ad7",
+        "FDA-STAGO-cbe8d3755ec1afda",
+        "FDA-STAGO-ce138a21d6de28a9",
+        "FDA-STAGO-cec20badd305c294",
+        "FDA-STAGO-cf67ac387f5c429d",
+        "FDA-STAGO-d70baf3b14b2b630",
+        "FDA-STAGO-dbb8fb04e9c73935",
+        "FDA-STAGO-df8cbd52e0f3c432",
+        "FDA-STAGO-e15fbb20fc6e0798",
+        "FDA-STAGO-e54b4b4e7000a08c",
+        "FDA-STAGO-e6408bce3f32e512",
+        "FDA-STAGO-e76dcca522398055",
+        "FDA-STAGO-e9015a87d9b5b531",
+        "FDA-STAGO-e9120388e7c66ce3",
+        "FDA-STAGO-ea7a1dc7cb4644c2",
+        "FDA-STAGO-eba5255922bc4ab2",
+        "FDA-STAGO-ec880dae9a4e2b0f",
+        "FDA-STAGO-ed3ef05088b46f72",
+        "FDA-STAGO-eddb58030d171a22",
+        "FDA-STAGO-efff8d20fde8c9d0",
+        "FDA-STAGO-f11988a34bab04e1",
+        "FDA-STAGO-f1d05a443947ed71",
+        "FDA-STAGO-f3c1c5b33d743220",
+        "FDA-STAGO-f503d50a23be2748",
+        "FDA-STAGO-f6386948d3f5b759",
+        "FDA-STAGO-f8ba0915a40bb0aa",
+        "FDA-STAGO-fd40f0b2fccc35db",
+        "FDA-STAGO-fe72cec1076abd11",
+        "FDA-STAGO-ffd20fd9b474b31a"
       ],
-      "source_entry_lines": [
-        "234-0146097-9/3/1",
-        "234-0146097-9/3/2",
-        "234-0377823-8/3/2",
-        "234-0377823-8/3/3",
-        "234-0377823-8/3/1"
-      ],
-      "line_rows": 5,
-      "relationship_status": "manufacturer_name_match_pending_group_site_validation",
-      "currently_registered_status": "not_verified",
+      "line_rows": 159,
+      "relationship_status": "manufacturer_name_review_only",
       "physical_address_status": "not_verified",
-      "source_link_type": "original_FDA_import_reported_manufacturer_FEI_and_name",
-      "note": "Raw FDA line includes this manufacturer name and FEI, but present-day ownership, site address and registration require independent verification."
+      "group_ownership_at_record_date_verified": false
     },
     {
-      "fei": "3010833378",
+      "fei": "3007167642",
       "reported_names": [
-        "Diagnostica Stago Sas"
+        "Agro Bio"
       ],
       "reported_manufacturer_countries": [
         "FR"
@@ -55,23 +354,18 @@
         "FR"
       ],
       "observed_archive_months": [
-        "2016-01"
+        "2016-02"
       ],
       "reported_fda_product_codes": [
-        "81JPA"
+        "88LDT"
       ],
       "source_evidence_ids": [
-        "FDA-STAGO-828d85a683241737"
-      ],
-      "source_entry_lines": [
-        "799-4000820-9/1/1"
+        "FDA-STAGO-67a8b3cfde4407e5"
       ],
       "line_rows": 1,
-      "relationship_status": "manufacturer_name_match_pending_group_site_validation",
-      "currently_registered_status": "not_verified",
+      "relationship_status": "manufacturer_name_review_only",
       "physical_address_status": "not_verified",
-      "source_link_type": "original_FDA_import_reported_manufacturer_FEI_and_name",
-      "note": "Raw FDA line includes this manufacturer name and FEI, but present-day ownership, site address and registration require independent verification."
+      "group_ownership_at_record_date_verified": false
     },
     {
       "fei": "3009856291",
@@ -93,18 +387,13 @@
       "source_evidence_ids": [
         "FDA-STAGO-ace19144e67e8934"
       ],
-      "source_entry_lines": [
-        "799-4233534-5/1/1"
-      ],
       "line_rows": 1,
-      "relationship_status": "manufacturer_name_match_pending_group_site_validation",
-      "currently_registered_status": "not_verified",
+      "relationship_status": "manufacturer_name_review_only",
       "physical_address_status": "not_verified",
-      "source_link_type": "original_FDA_import_reported_manufacturer_FEI_and_name",
-      "note": "Raw FDA line includes this manufacturer name and FEI, but present-day ownership, site address and registration require independent verification."
+      "group_ownership_at_record_date_verified": false
     },
     {
-      "fei": "1000174108",
+      "fei": "3010397973",
       "reported_names": [
         "Diagnostica Stago"
       ],
@@ -112,31 +401,82 @@
         "FR"
       ],
       "reported_fda_origin_countries": [
-        "FR"
+        "DE",
+        "FR",
+        "NL"
       ],
       "observed_archive_months": [
-        "2016-01"
+        "2016-02",
+        "2016-03",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-12",
+        "2017-08",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-03",
+        "2018-05",
+        "2018-06",
+        "2018-09"
       ],
       "reported_fda_product_codes": [
-        "81JBP"
+        "75JQP",
+        "75OTV",
+        "81DAP",
+        "81GGW",
+        "81GJT",
+        "81GKP",
+        "81JBQ",
+        "81OTQ",
+        "82OTR",
+        "83OTT",
+        "88IDL",
+        "88IER",
+        "88PPM"
       ],
       "source_evidence_ids": [
-        "FDA-STAGO-2316c1c0a544c941"
+        "FDA-STAGO-03f3d08cb6e499a2",
+        "FDA-STAGO-04ddde8a51f62867",
+        "FDA-STAGO-2524a1f552d975c9",
+        "FDA-STAGO-2af91e2de10486ea",
+        "FDA-STAGO-2c065b8da990df97",
+        "FDA-STAGO-3a1c9493c1776205",
+        "FDA-STAGO-44d8572b58424ea2",
+        "FDA-STAGO-48c8705a9e3cf222",
+        "FDA-STAGO-5078017b5986c7bf",
+        "FDA-STAGO-5347826add2abc36",
+        "FDA-STAGO-5a14a4480e28c404",
+        "FDA-STAGO-63cc1ca7003a0772",
+        "FDA-STAGO-6ea20fc0dfd3090b",
+        "FDA-STAGO-72ccca36b7f6ccef",
+        "FDA-STAGO-7992516cbc8642d9",
+        "FDA-STAGO-87573ef66b4db327",
+        "FDA-STAGO-8ab98b4746d3fff0",
+        "FDA-STAGO-a30c9e63db42f45e",
+        "FDA-STAGO-a342828e99401c83",
+        "FDA-STAGO-aa68d37e4bea0025",
+        "FDA-STAGO-bcce0560efac621c",
+        "FDA-STAGO-c6f52716e62acde1",
+        "FDA-STAGO-c769520929ea2532",
+        "FDA-STAGO-d0dc591035f2098e",
+        "FDA-STAGO-d5f3e05274048dc0",
+        "FDA-STAGO-e0d8955870bc5166",
+        "FDA-STAGO-f756114f8bd87318"
       ],
-      "source_entry_lines": [
-        "UPS-5229574-8/1/1"
-      ],
-      "line_rows": 1,
-      "relationship_status": "manufacturer_name_match_pending_group_site_validation",
-      "currently_registered_status": "not_verified",
+      "line_rows": 27,
+      "relationship_status": "manufacturer_name_review_only",
       "physical_address_status": "not_verified",
-      "source_link_type": "original_FDA_import_reported_manufacturer_FEI_and_name",
-      "note": "Raw FDA line includes this manufacturer name and FEI, but present-day ownership, site address and registration require independent verification."
+      "group_ownership_at_record_date_verified": false
     },
     {
-      "fei": "3002519602",
+      "fei": "3010833378",
       "reported_names": [
-        "Biocytex Biotechnology"
+        "Diagnostica Stago Sas"
       ],
       "reported_manufacturer_countries": [
         "FR"
@@ -145,34 +485,890 @@
         "FR"
       ],
       "observed_archive_months": [
-        "2026-10"
+        "2016-01",
+        "2016-05",
+        "2016-07",
+        "2016-12",
+        "2017-01",
+        "2017-07",
+        "2017-10",
+        "2017-11",
+        "2018-02",
+        "2018-05",
+        "2018-08"
+      ],
+      "reported_fda_product_codes": [
+        "75JKA",
+        "81GGN",
+        "81GGP",
+        "81GKP",
+        "81JPA",
+        "81OTQ",
+        "82DFH",
+        "82PCZ",
+        "88PPM",
+        "95REM"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-0e2cb5fc17c0909a",
+        "FDA-STAGO-301bb59079944bdc",
+        "FDA-STAGO-41bbfcd1511ad0a0",
+        "FDA-STAGO-5bc659577f268296",
+        "FDA-STAGO-791b3478d4f979c3",
+        "FDA-STAGO-828d85a683241737",
+        "FDA-STAGO-9ac15a4d8f5df792",
+        "FDA-STAGO-a13ead2fa1d37490",
+        "FDA-STAGO-aa5b256fed56b081",
+        "FDA-STAGO-ad9f6f5acd83651f",
+        "FDA-STAGO-b73b0f5d6b73b452",
+        "FDA-STAGO-b88f397aec388a1e",
+        "FDA-STAGO-c33117eaa544dd8c",
+        "FDA-STAGO-db1e3386aa5380c4",
+        "FDA-STAGO-dfc2394d9881e9e3",
+        "FDA-STAGO-fc5d99743c1f5c41",
+        "FDA-STAGO-ff4674f33211d330"
+      ],
+      "line_rows": 17,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
+    },
+    {
+      "fei": "3012137356",
+      "reported_names": [
+        "BIOCYTEX"
+      ],
+      "reported_manufacturer_countries": [
+        "FR"
+      ],
+      "reported_fda_origin_countries": [
+        "FR"
+      ],
+      "observed_archive_months": [
+        "2016-02",
+        "2016-08",
+        "2016-10",
+        "2017-01"
+      ],
+      "reported_fda_product_codes": [
+        "57YI99",
+        "75OTV",
+        "83OTT"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-0c92baa4ed82ce7e",
+        "FDA-STAGO-392885c8e42f8323",
+        "FDA-STAGO-4a5dc4d736019d51",
+        "FDA-STAGO-c8bfbc634327e964",
+        "FDA-STAGO-fcb9c16c5a165294"
+      ],
+      "line_rows": 5,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
+    },
+    {
+      "fei": "3012232139",
+      "reported_names": [
+        "Stago Canada Ltd"
+      ],
+      "reported_manufacturer_countries": [
+        "US"
+      ],
+      "reported_fda_origin_countries": [
+        "US"
+      ],
+      "observed_archive_months": [
+        "2016-04"
+      ],
+      "reported_fda_product_codes": [
+        "83OTT"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-103f56078a78d0f3"
+      ],
+      "line_rows": 1,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
+    },
+    {
+      "fei": "3012356636",
+      "reported_names": [
+        "TCOAG IRELAND LTD"
+      ],
+      "reported_manufacturer_countries": [
+        "IE"
+      ],
+      "reported_fda_origin_countries": [
+        "IE"
+      ],
+      "observed_archive_months": [
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-10"
+      ],
+      "reported_fda_product_codes": [
+        "53QY99",
+        "75OHQ",
+        "75OTV",
+        "81DAP",
+        "81GFO",
+        "81GGC",
+        "81GGN",
+        "81GGP",
+        "81GHR",
+        "81GIR",
+        "81GIT",
+        "81GIZ",
+        "81GJS",
+        "81GJT",
+        "81JBQ",
+        "81JPA",
+        "81KQJ",
+        "82DDF",
+        "82OTR",
+        "83LIB",
+        "88KDT",
+        "88LDT",
+        "88NJT",
+        "88PPM"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-00b8d240c716ad7e",
+        "FDA-STAGO-018ad124049d939a",
+        "FDA-STAGO-01b21b9d30e13a74",
+        "FDA-STAGO-02d6c04de9a0902e",
+        "FDA-STAGO-030967faf2bdea92",
+        "FDA-STAGO-0357ae78fca5d87a",
+        "FDA-STAGO-0544e6016a7bc860",
+        "FDA-STAGO-05ba3446e4068731",
+        "FDA-STAGO-05c2e97de6208310",
+        "FDA-STAGO-08ebe108fbc321ec",
+        "FDA-STAGO-0ab60bc27553fa62",
+        "FDA-STAGO-0b26946c56895f3c",
+        "FDA-STAGO-0bda38a0eb2b855f",
+        "FDA-STAGO-0e14766795b25354",
+        "FDA-STAGO-0e20736784a3180a",
+        "FDA-STAGO-0e24c4a1684e2635",
+        "FDA-STAGO-0ed53c3545273208",
+        "FDA-STAGO-0fc491ab778af7e8",
+        "FDA-STAGO-10d4aadadd75a741",
+        "FDA-STAGO-1351f8b43f7f9911",
+        "FDA-STAGO-13ccc289256884cc",
+        "FDA-STAGO-13f885fd941886fb",
+        "FDA-STAGO-141decbb9e202291",
+        "FDA-STAGO-158eaa42e6a13fb5",
+        "FDA-STAGO-15dc19b864e11715",
+        "FDA-STAGO-15eea9e7fad0b370",
+        "FDA-STAGO-1648dbd768110529",
+        "FDA-STAGO-1659ead0c31d0822",
+        "FDA-STAGO-1866644672b798c3",
+        "FDA-STAGO-19b77e6e62d365b1",
+        "FDA-STAGO-19f21fd97ea97660",
+        "FDA-STAGO-1a89862ef4a48aa7",
+        "FDA-STAGO-1a8c8f7f7f7527b3",
+        "FDA-STAGO-1ae055b62c04c5fc",
+        "FDA-STAGO-1af14964081e67d6",
+        "FDA-STAGO-1b0c59775e443aac",
+        "FDA-STAGO-1b2f3217bf642071",
+        "FDA-STAGO-1c4347c9005e455c",
+        "FDA-STAGO-1c4b6c5d55479846",
+        "FDA-STAGO-1c83c6bd876f5ca4",
+        "FDA-STAGO-1c8cfba0f79b0a5a",
+        "FDA-STAGO-1c900d35508dbb77",
+        "FDA-STAGO-1cc65b433cc93eeb",
+        "FDA-STAGO-1cea4b1b4ab675eb",
+        "FDA-STAGO-1d73c97593d1f1c8",
+        "FDA-STAGO-1e72eaa07f80574c",
+        "FDA-STAGO-1eb0b39209e5d5e3",
+        "FDA-STAGO-1f0e5b77e8423e0e",
+        "FDA-STAGO-1f3e1ac682279166",
+        "FDA-STAGO-20e433963d09a98b",
+        "FDA-STAGO-215cf9c0428e1e89",
+        "FDA-STAGO-21817243e55d87cb",
+        "FDA-STAGO-2235339b624c69a8",
+        "FDA-STAGO-226bb702726ea02f",
+        "FDA-STAGO-22cbe8f2dbe8308f",
+        "FDA-STAGO-235fbc31e2b91895",
+        "FDA-STAGO-24a3bd8f861e03ba",
+        "FDA-STAGO-2553265ed55c68aa",
+        "FDA-STAGO-2624fd1fa5d9292b",
+        "FDA-STAGO-262a81ea4bab58c7",
+        "FDA-STAGO-264f838f40b67a83",
+        "FDA-STAGO-268837eed040b8cd",
+        "FDA-STAGO-27d3e5ef411ce9ad",
+        "FDA-STAGO-289a65a0b4d264f1",
+        "FDA-STAGO-28d1191a250d81d6",
+        "FDA-STAGO-295616910568f1cf",
+        "FDA-STAGO-29b1814cea2c0724",
+        "FDA-STAGO-29ecc8b58adf47bd",
+        "FDA-STAGO-2a2b6c99b10e8f9d",
+        "FDA-STAGO-2a9200e9360a0b5b",
+        "FDA-STAGO-2c11618d488426cf",
+        "FDA-STAGO-2c21ee1309cd3305",
+        "FDA-STAGO-2da8d0eee9c8c28e",
+        "FDA-STAGO-2f2fb8c9e008a3ec",
+        "FDA-STAGO-301732a8c8fb102e",
+        "FDA-STAGO-302204ef2435e4e5",
+        "FDA-STAGO-302d4c16739d6813",
+        "FDA-STAGO-312066c79b5bfd69",
+        "FDA-STAGO-31c301dcbaefd060",
+        "FDA-STAGO-324a329d7cb793c6",
+        "FDA-STAGO-33993032a76d5861",
+        "FDA-STAGO-33a2e4116a0c4f52",
+        "FDA-STAGO-341cc16d4c039da9",
+        "FDA-STAGO-3425ea2b0f3f3894",
+        "FDA-STAGO-3525946c047ce1c6",
+        "FDA-STAGO-389ab0b8fc47656c",
+        "FDA-STAGO-395b0d236855cc54",
+        "FDA-STAGO-39d7dd670ffb020e",
+        "FDA-STAGO-3b2620807dd543e8",
+        "FDA-STAGO-3c5d31109d53bd3c",
+        "FDA-STAGO-3d70b9e9c27eaef1",
+        "FDA-STAGO-3e04bf903b68cbd1",
+        "FDA-STAGO-3e160a3344310c41",
+        "FDA-STAGO-3e72f7b8f0bb6107",
+        "FDA-STAGO-3ef79127c5361e14",
+        "FDA-STAGO-3f0670ef19336317",
+        "FDA-STAGO-3f1dfd09019fe8fe",
+        "FDA-STAGO-404c618dac2b28d4",
+        "FDA-STAGO-406d7d543c6f82ef",
+        "FDA-STAGO-414f40fa62e11f4e",
+        "FDA-STAGO-429d2fc8f03f4e8b",
+        "FDA-STAGO-44350726a9581d81",
+        "FDA-STAGO-44ac3549d803c7b9",
+        "FDA-STAGO-450628d3e615d51e",
+        "FDA-STAGO-45fe26d43660b188",
+        "FDA-STAGO-46120adbaec3bbae",
+        "FDA-STAGO-46adf14176dd15f7",
+        "FDA-STAGO-478dd5b4ad54a593",
+        "FDA-STAGO-47a9f746c670f514",
+        "FDA-STAGO-47ff94a813c97696",
+        "FDA-STAGO-481a73cd2d330f10",
+        "FDA-STAGO-488ab4f7e20b4260",
+        "FDA-STAGO-48e0b07f85b9c055",
+        "FDA-STAGO-494d9ad357f6a2ea",
+        "FDA-STAGO-49cefe4ae58e0d1b",
+        "FDA-STAGO-4a33293991fd5757",
+        "FDA-STAGO-4ad561676e0f4875",
+        "FDA-STAGO-4b91197ef1b9ebc0",
+        "FDA-STAGO-4c7d16f9a771bce2",
+        "FDA-STAGO-4ccd10964454af33",
+        "FDA-STAGO-4cd15ba5a2deda6a",
+        "FDA-STAGO-4cd7cc96adac1aaf",
+        "FDA-STAGO-4d2645a821520ed7",
+        "FDA-STAGO-4e5698cdbd488146",
+        "FDA-STAGO-4ec1b677e9c4534a",
+        "FDA-STAGO-4f94fa967f74b792",
+        "FDA-STAGO-506e472292aad2a1",
+        "FDA-STAGO-51e95a1df0aeabcf",
+        "FDA-STAGO-52630384217808da",
+        "FDA-STAGO-528114bb46e3f387",
+        "FDA-STAGO-565988f4ad76fdb9",
+        "FDA-STAGO-5692bdb01f26ef4a",
+        "FDA-STAGO-5740b938748980be",
+        "FDA-STAGO-57cab77e651196a3",
+        "FDA-STAGO-58d4da38eef13dd1",
+        "FDA-STAGO-594e8355479758fd",
+        "FDA-STAGO-5afc776d8558977f",
+        "FDA-STAGO-5b319237329f1e4a",
+        "FDA-STAGO-5c3467286dac8ae9",
+        "FDA-STAGO-5ca8d3a4539af01b",
+        "FDA-STAGO-600d755461c4f60e",
+        "FDA-STAGO-6038e8fa884e28db",
+        "FDA-STAGO-60850f7411aac235",
+        "FDA-STAGO-6135b346be147eec",
+        "FDA-STAGO-6199f61538045c0c",
+        "FDA-STAGO-61ce89fd23120e9d",
+        "FDA-STAGO-6234cd56ad00eced",
+        "FDA-STAGO-62edc7d17ed7f23b",
+        "FDA-STAGO-64708625f3940cad",
+        "FDA-STAGO-655eb7730ebf04c2",
+        "FDA-STAGO-65f3165c029b09d7",
+        "FDA-STAGO-65fb9565ee2bda61",
+        "FDA-STAGO-665c28321b7ea568",
+        "FDA-STAGO-66ca5ced60d044ee",
+        "FDA-STAGO-67e99ff34fef87db",
+        "FDA-STAGO-69130636418ac23b",
+        "FDA-STAGO-694e7a88f8c05938",
+        "FDA-STAGO-69d60bd07732b26d",
+        "FDA-STAGO-69da6e3ff7091a68",
+        "FDA-STAGO-69f5f3d0c836c1c6",
+        "FDA-STAGO-6a50544934a9e4f1",
+        "FDA-STAGO-6c05a9cfa702b99e",
+        "FDA-STAGO-6cad8c4aa4d7dd3a",
+        "FDA-STAGO-6cf0042440e447c2",
+        "FDA-STAGO-6d1114f168d80df8",
+        "FDA-STAGO-6e18574cc26b51b9",
+        "FDA-STAGO-6e3b7ed9c6a121e6",
+        "FDA-STAGO-6ea3ca75b1616875",
+        "FDA-STAGO-6ff8911abecf66af",
+        "FDA-STAGO-7152be4865ed43ca",
+        "FDA-STAGO-71ea3f80df1d58f7",
+        "FDA-STAGO-722b01a72b3e4990",
+        "FDA-STAGO-72c49784798ecd7d",
+        "FDA-STAGO-73234af59a2400c3",
+        "FDA-STAGO-73a89abfaa522763",
+        "FDA-STAGO-73b6ce51f90353f3",
+        "FDA-STAGO-740916d6221c3259",
+        "FDA-STAGO-745afcc08d72ea55",
+        "FDA-STAGO-753dce2e42287a3e",
+        "FDA-STAGO-75446013528f7e67",
+        "FDA-STAGO-765251b0f5f8c964",
+        "FDA-STAGO-771770bd6f0e7872",
+        "FDA-STAGO-772346ee5362ff41",
+        "FDA-STAGO-77a09b5a5fa50f17",
+        "FDA-STAGO-7814ac05741323ea",
+        "FDA-STAGO-793f0b8ace99c1c3",
+        "FDA-STAGO-7acd75b735702ca8",
+        "FDA-STAGO-7bb3bf50485c2b69",
+        "FDA-STAGO-7c7b47c7177fa473",
+        "FDA-STAGO-7ca445e43ef33b73",
+        "FDA-STAGO-7cc3b69f93175cb4",
+        "FDA-STAGO-7e1fcd828e86012c",
+        "FDA-STAGO-80c4696a9d71fec3",
+        "FDA-STAGO-8263644f8432ae50",
+        "FDA-STAGO-826b6eba9c9f5381",
+        "FDA-STAGO-827798b69af60b63",
+        "FDA-STAGO-82e6842c9ccb9014",
+        "FDA-STAGO-83e42846c71bdb5d",
+        "FDA-STAGO-8474bdabf9c69c5a",
+        "FDA-STAGO-8620bf3b76010595",
+        "FDA-STAGO-8640eb499d37184a",
+        "FDA-STAGO-86e21f7a16e95cfc",
+        "FDA-STAGO-872c0923aa2b0e2a",
+        "FDA-STAGO-880c75af1456886b",
+        "FDA-STAGO-8a96f9d07df40691",
+        "FDA-STAGO-8aca59d33aa3a34c",
+        "FDA-STAGO-8ad74c7bfe3cebc6",
+        "FDA-STAGO-8ba8b9a1d0ab5d46",
+        "FDA-STAGO-8baab1df44a07140",
+        "FDA-STAGO-8c21dbdc3074d87f",
+        "FDA-STAGO-8c346a62a121ad6d",
+        "FDA-STAGO-8dcab4942f3999d8",
+        "FDA-STAGO-8e11ada51d55e523",
+        "FDA-STAGO-8f5e70e57b168b9a",
+        "FDA-STAGO-91a47c9955f68ca3",
+        "FDA-STAGO-925153c44d7a291b",
+        "FDA-STAGO-93320e0ed35adfa8",
+        "FDA-STAGO-93c4ee61ae744ae3",
+        "FDA-STAGO-9457c0c6edab1c91",
+        "FDA-STAGO-94dca0d4c66c164d",
+        "FDA-STAGO-94e1be6ea57000f7",
+        "FDA-STAGO-963fd9f4742e7379",
+        "FDA-STAGO-9797c309ca718ba7",
+        "FDA-STAGO-97a31820e202fc77",
+        "FDA-STAGO-97c91562e5a895d6",
+        "FDA-STAGO-98f89e245d7232bf",
+        "FDA-STAGO-9956c485bc2afb65",
+        "FDA-STAGO-999e5fe6447b1f57",
+        "FDA-STAGO-9ab2537d70d9c317",
+        "FDA-STAGO-9b0e5fb972cb145c",
+        "FDA-STAGO-9b35fef470635246",
+        "FDA-STAGO-9bb1e23a4c53f512",
+        "FDA-STAGO-9c37babcc99fc578",
+        "FDA-STAGO-9c7a33b1eecfc390",
+        "FDA-STAGO-9d6487132131755e",
+        "FDA-STAGO-9f05856632ecd7fa",
+        "FDA-STAGO-9f9b62b992631918",
+        "FDA-STAGO-a079ecd1016f804f",
+        "FDA-STAGO-a0876a06fe3657d2",
+        "FDA-STAGO-a139926ab92b4304",
+        "FDA-STAGO-a1518943d010ec4c",
+        "FDA-STAGO-a3201a56489c4ecc",
+        "FDA-STAGO-a4c8aab2a6b5759c",
+        "FDA-STAGO-a57eb4161783b75c",
+        "FDA-STAGO-a592dea35032a056",
+        "FDA-STAGO-a5e3e452796ab2c5",
+        "FDA-STAGO-a64d9fb8cd33833f",
+        "FDA-STAGO-a873b69aafbcf87f",
+        "FDA-STAGO-a8ccd83547b2832d",
+        "FDA-STAGO-a8f1ab80762ed579",
+        "FDA-STAGO-a9acdfba7c17f4c3",
+        "FDA-STAGO-aa995b0fc036565c",
+        "FDA-STAGO-abc9f668da6d56e7",
+        "FDA-STAGO-acd1e4c8fecaca2b",
+        "FDA-STAGO-aee07275af31f270",
+        "FDA-STAGO-afbe26dd4fe643a9",
+        "FDA-STAGO-afdb490a15884a8e",
+        "FDA-STAGO-b08e83e8428abb77",
+        "FDA-STAGO-b0fc70c668de9853",
+        "FDA-STAGO-b4f3ac5d09f3f5e6",
+        "FDA-STAGO-b59c90c4c690d46e",
+        "FDA-STAGO-b64ec3a516663476",
+        "FDA-STAGO-b6756a0156d86db1",
+        "FDA-STAGO-b788e404fc462123",
+        "FDA-STAGO-b8414de6387c212e",
+        "FDA-STAGO-b84353012f95de67",
+        "FDA-STAGO-b8d75c29a61678a7",
+        "FDA-STAGO-b952b6e50978d00e",
+        "FDA-STAGO-bae1962a560b3fff",
+        "FDA-STAGO-bda9902c86523955",
+        "FDA-STAGO-be587dd8b57ebeb8",
+        "FDA-STAGO-bf67582a46834fd3",
+        "FDA-STAGO-c0ac3b5d8f7d6ed0",
+        "FDA-STAGO-c14cf926736ba0bc",
+        "FDA-STAGO-c159240d9fcd58e4",
+        "FDA-STAGO-c28c467df37ee97f",
+        "FDA-STAGO-c59acf12ae246172",
+        "FDA-STAGO-caa36d420b3b2462",
+        "FDA-STAGO-cb43e745c82e2c82",
+        "FDA-STAGO-cc115b2d76997030",
+        "FDA-STAGO-ccc00e10b57d1162",
+        "FDA-STAGO-cd34a7d192a0a58c",
+        "FDA-STAGO-cd4fbacf77ab5787",
+        "FDA-STAGO-cda0396051957b8c",
+        "FDA-STAGO-cf363a674a73d009",
+        "FDA-STAGO-cf853d621bcc706c",
+        "FDA-STAGO-cfce31ba9121142e",
+        "FDA-STAGO-d043f60cde56d960",
+        "FDA-STAGO-d0765d97997ff510",
+        "FDA-STAGO-d0bdf839ae6805a0",
+        "FDA-STAGO-d18b1c390a2388ed",
+        "FDA-STAGO-d1b70e29295c130f",
+        "FDA-STAGO-d1f4e51ec9ca0a91",
+        "FDA-STAGO-d2092cb15c5ae50b",
+        "FDA-STAGO-d2749f953d69ad06",
+        "FDA-STAGO-d2c015baca3d4ca2",
+        "FDA-STAGO-d2f497e5a5a7f71f",
+        "FDA-STAGO-d374667142b72853",
+        "FDA-STAGO-d3dcf937562e62cf",
+        "FDA-STAGO-d3fa0572103bc190",
+        "FDA-STAGO-d4ab823137906577",
+        "FDA-STAGO-d5186b99f3f0c895",
+        "FDA-STAGO-d58b1ab8ca547a2f",
+        "FDA-STAGO-d5a4dd6c96db2f40",
+        "FDA-STAGO-d5bb26d149df2403",
+        "FDA-STAGO-d64fcbeebfcd90b4",
+        "FDA-STAGO-d76bf33edf7c8623",
+        "FDA-STAGO-d788b83b4dcbd861",
+        "FDA-STAGO-d78fd5412c757b2f",
+        "FDA-STAGO-d862b3e47b1b0d4f",
+        "FDA-STAGO-d94c04deabd16d72",
+        "FDA-STAGO-d9b8c9b32474d1f0",
+        "FDA-STAGO-daad77197d5f9223",
+        "FDA-STAGO-dace7ef27650f7a6",
+        "FDA-STAGO-dbb6b6fd03ada275",
+        "FDA-STAGO-dc680d58f2423d7b",
+        "FDA-STAGO-dcc2625ea3d8508f",
+        "FDA-STAGO-dd9d01d8f6038956",
+        "FDA-STAGO-de863cb895036c8f",
+        "FDA-STAGO-e0b665d1001cb445",
+        "FDA-STAGO-e0d643dc0f7c33b4",
+        "FDA-STAGO-e0fbd892f3bad63a",
+        "FDA-STAGO-e12817982a14ac4a",
+        "FDA-STAGO-e261535be66c5f16",
+        "FDA-STAGO-e39c2c629710ef43",
+        "FDA-STAGO-e40318043364a7e2",
+        "FDA-STAGO-e536665ca79d3f38",
+        "FDA-STAGO-e61c623e020f05fd",
+        "FDA-STAGO-e64f99c8d746c4ae",
+        "FDA-STAGO-e67234408bc6637d",
+        "FDA-STAGO-e67fef6a9ae6ee58",
+        "FDA-STAGO-e7335b1584b87bf8",
+        "FDA-STAGO-e8055c2d979290e6",
+        "FDA-STAGO-e8809fee99734c0d",
+        "FDA-STAGO-e95110817e4315d3",
+        "FDA-STAGO-eac1ceaa20f56ede",
+        "FDA-STAGO-eac9bb107cbd6ae1",
+        "FDA-STAGO-eae9c68d0dca8065",
+        "FDA-STAGO-eaf785d70ceada96",
+        "FDA-STAGO-ebef306811eb5035",
+        "FDA-STAGO-ec39314d0d2f89c5",
+        "FDA-STAGO-ed5685bc3f4bf837",
+        "FDA-STAGO-ee8d2f93df3e06a8",
+        "FDA-STAGO-ef4d1d8bb9702b9a",
+        "FDA-STAGO-ef8884c80f6d20b9",
+        "FDA-STAGO-f040e20076df7fb1",
+        "FDA-STAGO-f094c211d7bbcd1f",
+        "FDA-STAGO-f0d91e256834c032",
+        "FDA-STAGO-f1d68904bf333ea9",
+        "FDA-STAGO-f25c671eb21129a3",
+        "FDA-STAGO-f2cba3cd9df738f9",
+        "FDA-STAGO-f2ec11104c688203",
+        "FDA-STAGO-f36ed4256c1c9df3",
+        "FDA-STAGO-f37824f9bb27e870",
+        "FDA-STAGO-f3a7d760a4355ab5",
+        "FDA-STAGO-f517df38f6388e09",
+        "FDA-STAGO-f52dfb51b6e9aba0",
+        "FDA-STAGO-f65a9ff1233fca20",
+        "FDA-STAGO-fa39ac8cac99a7ac",
+        "FDA-STAGO-fa6d82e24dd14d41",
+        "FDA-STAGO-faf4321a0ce3e245",
+        "FDA-STAGO-fbd5815694fc63be",
+        "FDA-STAGO-fcb95183546b436c",
+        "FDA-STAGO-fd7b63e8092ebeb8",
+        "FDA-STAGO-ffeec70bf25e8673"
+      ],
+      "line_rows": 365,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
+    },
+    {
+      "fei": "3012393256",
+      "reported_names": [
+        "THROMBINOSCOPE BV"
+      ],
+      "reported_manufacturer_countries": [
+        "NL"
+      ],
+      "reported_fda_origin_countries": [
+        "NL"
+      ],
+      "observed_archive_months": [
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02"
       ],
       "reported_fda_product_codes": [
         "81OTQ"
       ],
       "source_evidence_ids": [
-        "FDA-STAGO-20777bdb84995e8b"
+        "FDA-STAGO-011ed4cf3c41f133",
+        "FDA-STAGO-01d1ca890dff58a9",
+        "FDA-STAGO-097dead698b1e674",
+        "FDA-STAGO-0cfaa05ce50c036c",
+        "FDA-STAGO-116c20c1ac04bb4a",
+        "FDA-STAGO-13f75048e8bbffd4",
+        "FDA-STAGO-1510a5541702e514",
+        "FDA-STAGO-1a5614943b90e7dc",
+        "FDA-STAGO-23d9d36eebfa3192",
+        "FDA-STAGO-259741ad6d00b38f",
+        "FDA-STAGO-2e7d80292bba3027",
+        "FDA-STAGO-32da3cd5fbeffe30",
+        "FDA-STAGO-338af90651dc04e0",
+        "FDA-STAGO-3d23ddb70e6cd90c",
+        "FDA-STAGO-3fbce43b3c00ba3d",
+        "FDA-STAGO-509b97e4eb6359ef",
+        "FDA-STAGO-53cbb5f021602de4",
+        "FDA-STAGO-561486473ab541ff",
+        "FDA-STAGO-58daf40ae2961586",
+        "FDA-STAGO-5977d4d0fbfa21f1",
+        "FDA-STAGO-69b87ebda65f8f4e",
+        "FDA-STAGO-6af91aabf1213177",
+        "FDA-STAGO-7184ea5108605ad4",
+        "FDA-STAGO-728de6fc28066be7",
+        "FDA-STAGO-7a697c122b78509b",
+        "FDA-STAGO-7ad2666e4185d32a",
+        "FDA-STAGO-85f0a9dddd23aac2",
+        "FDA-STAGO-86ec3e265a7586ca",
+        "FDA-STAGO-914f7dc3b0dc1879",
+        "FDA-STAGO-97465c9357e4a5eb",
+        "FDA-STAGO-ad1c839d559d1073",
+        "FDA-STAGO-b3ee406c6b3bca96",
+        "FDA-STAGO-b642f946d54bc3a1",
+        "FDA-STAGO-b93181b3df222faa",
+        "FDA-STAGO-cf4f0a9f73697e06",
+        "FDA-STAGO-cfe4750729e2132c",
+        "FDA-STAGO-d0e8302997726c92",
+        "FDA-STAGO-d2784b04b8379254",
+        "FDA-STAGO-d76882526e334c8e",
+        "FDA-STAGO-debb59a56ef73008",
+        "FDA-STAGO-e1090691aeef9bd7",
+        "FDA-STAGO-e17e42ada47f9e37",
+        "FDA-STAGO-e7e544892341e06a",
+        "FDA-STAGO-ee2b76d08efdd37a",
+        "FDA-STAGO-efda73156fa36da6",
+        "FDA-STAGO-f40a6ed8326a13bf"
       ],
-      "source_entry_lines": [
-        "234-0427551-5/70002/1"
+      "line_rows": 46,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
+    },
+    {
+      "fei": "3012563690",
+      "reported_names": [
+        "AGRO-BIO"
+      ],
+      "reported_manufacturer_countries": [
+        "FR"
+      ],
+      "reported_fda_origin_countries": [
+        "FR"
+      ],
+      "observed_archive_months": [
+        "2016-07",
+        "2016-08",
+        "2017-05",
+        "2017-07",
+        "2017-08",
+        "2018-04"
+      ],
+      "reported_fda_product_codes": [
+        "57EL99",
+        "57VH99",
+        "57VL01",
+        "57YH99",
+        "57YL99",
+        "88NTR",
+        "88PPM"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-01dc60d0aa91bf1a",
+        "FDA-STAGO-3f7c58f4a90ff6a5",
+        "FDA-STAGO-4cc3c13d47c3591c",
+        "FDA-STAGO-53b9b3af16628cc1",
+        "FDA-STAGO-633db7f1fd9bf50a",
+        "FDA-STAGO-68a30a0a749796f2",
+        "FDA-STAGO-8ddd427f6dde2fdf",
+        "FDA-STAGO-a3cc262b6c8d8446",
+        "FDA-STAGO-a76ca866854a7e1d",
+        "FDA-STAGO-aa1c9948b52f34f2",
+        "FDA-STAGO-b80223e0339f098b"
+      ],
+      "line_rows": 11,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
+    },
+    {
+      "fei": "3012648552",
+      "reported_names": [
+        "HEMOSONICS LLC"
+      ],
+      "reported_manufacturer_countries": [
+        "US"
+      ],
+      "reported_fda_origin_countries": [
+        "US"
+      ],
+      "observed_archive_months": [
+        "2018-02",
+        "2018-03",
+        "2018-05",
+        "2018-07"
+      ],
+      "reported_fda_product_codes": [
+        "81JPA"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-0fbdc7ed6119a0c3",
+        "FDA-STAGO-4b034ae6500fe0bb",
+        "FDA-STAGO-527ab7185c918ed0",
+        "FDA-STAGO-78f1c0050618fa41",
+        "FDA-STAGO-7987962d8c1ebc8c",
+        "FDA-STAGO-899c4789ccd0ba0c",
+        "FDA-STAGO-c46d259df0811927",
+        "FDA-STAGO-e121f6db5aca5173",
+        "FDA-STAGO-eeeebe4023e24015"
+      ],
+      "line_rows": 9,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
+    },
+    {
+      "fei": "3012885987",
+      "reported_names": [
+        "TCOAG IRELAND LTD"
+      ],
+      "reported_manufacturer_countries": [
+        "IE"
+      ],
+      "reported_fda_origin_countries": [
+        "IE"
+      ],
+      "observed_archive_months": [
+        "2016-10",
+        "2017-11"
+      ],
+      "reported_fda_product_codes": [
+        "81DAP",
+        "88KDT"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-9d8774ab61ac5718",
+        "FDA-STAGO-cf3472e4e3a754cf"
+      ],
+      "line_rows": 2,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
+    },
+    {
+      "fei": "3012897464",
+      "reported_names": [
+        "DIAGNOSTICA STAGO TAVERNY"
+      ],
+      "reported_manufacturer_countries": [
+        "FR"
+      ],
+      "reported_fda_origin_countries": [
+        "FR"
+      ],
+      "observed_archive_months": [
+        "2016-10",
+        "2017-01",
+        "2017-06"
+      ],
+      "reported_fda_product_codes": [
+        "81DAP",
+        "81GFO",
+        "81GGW",
+        "81GIZ",
+        "81GJS"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-07bb797c5fdde6e4",
+        "FDA-STAGO-338d74e418fd32bd",
+        "FDA-STAGO-51af451e0f53029c",
+        "FDA-STAGO-63afe02df1de2065",
+        "FDA-STAGO-9f4d5d5003975e9d",
+        "FDA-STAGO-bfdecef231d8ee47",
+        "FDA-STAGO-c0c89b301fccccff",
+        "FDA-STAGO-efd9c88d62e46e78"
+      ],
+      "line_rows": 8,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
+    },
+    {
+      "fei": "3013068604",
+      "reported_names": [
+        "DIAGNOSTICA STAGO"
+      ],
+      "reported_manufacturer_countries": [
+        "FR"
+      ],
+      "reported_fda_origin_countries": [
+        "FR"
+      ],
+      "observed_archive_months": [
+        "2016-12",
+        "2017-01",
+        "2017-02"
+      ],
+      "reported_fda_product_codes": [
+        "75JIT",
+        "81GGN",
+        "81GGW",
+        "81JPA",
+        "81OTQ"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-2abdc55c7d29d220",
+        "FDA-STAGO-4f20413edee49f01",
+        "FDA-STAGO-56f2c77a92a34de1",
+        "FDA-STAGO-9a56a646fa254a15",
+        "FDA-STAGO-cc605ce8d601c79e",
+        "FDA-STAGO-d072af10b8ab403b",
+        "FDA-STAGO-f44600e99cee568f"
+      ],
+      "line_rows": 7,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
+    },
+    {
+      "fei": "3013091098",
+      "reported_names": [
+        "HEMOSONICS, LLC."
+      ],
+      "reported_manufacturer_countries": [
+        "US"
+      ],
+      "reported_fda_origin_countries": [
+        "US"
+      ],
+      "observed_archive_months": [
+        "2016-12"
+      ],
+      "reported_fda_product_codes": [
+        "74MGB"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-2cc30ebe428c536d"
       ],
       "line_rows": 1,
-      "relationship_status": "manufacturer_name_match_pending_group_site_validation",
-      "currently_registered_status": "not_verified",
+      "relationship_status": "manufacturer_name_review_only",
       "physical_address_status": "not_verified",
-      "source_link_type": "original_FDA_import_reported_manufacturer_FEI_and_name",
-      "note": "Raw FDA line includes this manufacturer name and FEI, but present-day ownership, site address and registration require independent verification."
+      "group_ownership_at_record_date_verified": false
+    },
+    {
+      "fei": "3013185398",
+      "reported_names": [
+        "DIAGNOSTICA STAGO - TAVERNY"
+      ],
+      "reported_manufacturer_countries": [
+        "FR"
+      ],
+      "reported_fda_origin_countries": [
+        "FR"
+      ],
+      "observed_archive_months": [
+        "2017-01",
+        "2017-02",
+        "2017-09",
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-04",
+        "2018-07",
+        "2018-08"
+      ],
+      "reported_fda_product_codes": [
+        "75JIT",
+        "75JJX",
+        "81GGN",
+        "81GGP",
+        "81GGW",
+        "81GIR",
+        "81JBN",
+        "81JBX",
+        "81OTQ",
+        "82OTR"
+      ],
+      "source_evidence_ids": [
+        "FDA-STAGO-1b25013f67cde7c5",
+        "FDA-STAGO-2416165661f5c172",
+        "FDA-STAGO-349a803753e3fd64",
+        "FDA-STAGO-38ae783192188338",
+        "FDA-STAGO-3f25bac7ace45d8c",
+        "FDA-STAGO-47907db8073f33b7",
+        "FDA-STAGO-4cf2ee83ef22ab8c",
+        "FDA-STAGO-52c2875cb4e41bf4",
+        "FDA-STAGO-5a941eb0a272c597",
+        "FDA-STAGO-66f396412191863f",
+        "FDA-STAGO-7beac0ec2a067424",
+        "FDA-STAGO-8738754ebff43ade",
+        "FDA-STAGO-92b5deb8ed529ad1",
+        "FDA-STAGO-961982e399c34452",
+        "FDA-STAGO-9c134687e0e4cd87",
+        "FDA-STAGO-aa99503b8a37c230",
+        "FDA-STAGO-b70853b3e2af7ec5",
+        "FDA-STAGO-c14bd1bafa1a3c54",
+        "FDA-STAGO-c454da69a51755d5",
+        "FDA-STAGO-c73000e3feee826d",
+        "FDA-STAGO-d1164f67e1788d88",
+        "FDA-STAGO-e91df12173767e3b"
+      ],
+      "line_rows": 22,
+      "relationship_status": "manufacturer_name_review_only",
+      "physical_address_status": "not_verified",
+      "group_ownership_at_record_date_verified": false
     }
-  ],
-  "limitations": [
-    "FDA-import declared manufacturer FEI/name pair is original official source; business relationship and physical site identity are unverified.",
-    "Thrombinoscope and BioCytex have independently reported Stago historical affiliation, but exact FEI-to-modern site still requires corroboration.",
-    "A claimed manufacturer is not necessarily legal importer of record or owner of all products.",
-    "Observations from 2016 and 2026 snapshots do not establish active FDA establishment status in December 2026.",
-    "No double-counting the nine name-only lines as 188 confirmed FEI-group import lines."
-  ],
-  "source_periods": [
-    "2016-01",
-    "2026-10"
   ]
 }

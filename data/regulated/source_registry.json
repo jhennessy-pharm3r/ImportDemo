@@ -190,10 +190,10 @@
       "authority": "FDA",
       "name": "Other monthly all-category shipment archives",
       "url": "https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm",
-      "source_period": "2016-02 through 2026-09 (128 archive months)",
-      "status": "pending_bulk_reconciliation",
-      "source_rows": null,
-      "matched_rows": null,
+      "source_period": "32 additional verified periods; 96 missing; no missing months counted as zero",
+      "status": "partial_verified",
+      "source_rows": 108161415,
+      "matched_rows": 3842,
       "evidence_role": "not yet fully ingested",
       "limitations": "No counts asserted until archive job completes and integrity checks pass."
     },
@@ -248,14 +248,14 @@
     {
       "id": "stago-historical-candidate-feis",
       "authority": "FDA",
-      "name": "Five historical additional reported manufacturer FEIs — identity review",
+      "name": "Historical additional FDA manufacturer FEIs — identity review",
       "url": "https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm",
-      "source_period": "January 2016 and October 2026 original FDA complete monthly source ZIPs",
+      "source_period": "34 reconciled archive months",
       "status": "partially_verified_identity_review",
-      "source_rows": 9,
-      "matched_rows": 5,
-      "evidence_role": "Nine name-review FDA lines resolve to five reported distinct FEIs absent from ten known Stago FEIs; current FDA registration ZIP matched none",
-      "limitations": "Original FDA manufacturer FEI/name is genuine, but exact site address, group ownership and current registration are not confirmed; no inclusion in 188 exact group-FEI import lines."
+      "source_rows": 691,
+      "matched_rows": 19,
+      "evidence_role": "Manufacturer-name review observations grouped by reported FEI, not confirmed group sites",
+      "limitations": "Current registry check covers only the separately documented checked FEIs. Unchecked IDs remain unknown. Name review is never included in confirmed group-FEI lines."
     },
     {
       "id": "stago-k061805-composition",
