@@ -18,5 +18,10 @@
   "hazardous_kit_SDS_index_rows": 118,
   "historical_verified_510k_reagent_components": 4,
   "FDA_manufacturer_code_overlap_lines": 98,
+  "documented_K260214_2026_reagent_components": 2,
+  "historical_original_FDA_refusal_FEI_line_rows": 2,
+  "refusal_source_archives_verified": 4,
+  "refusal_source_archives_blocked": 2,
+  "original_FDA_510k_PDFs_verified": 28,
   "status": "PASS"
 }
