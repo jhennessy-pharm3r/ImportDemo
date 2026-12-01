@@ -1,5 +1,49 @@
 # Pharm3r | U.S. FDA Import Intelligence Demo
 
+## December 1, 2026 — Three verified source archives and synchronized global dashboards
+
+The source-backed demonstration now covers complete public FDA August, September and October 2026 shipment archive ZIP members, not just October. **All counts below represent FDA entry/document/product-line records, not unique shipments or customs entries.**
+
+| Full FDA archive-period cohort | August 2026 | September 2026 | October 2026 | Three archives |
+|---|---:|---:|---:|---:|
+| Source FDA rows processed | 14,982,299 | 12,173,907 | 12,883,298 | **40,039,504** |
+| Selected pharma-related FDA industry-code lines | 114,718 | 87,729 | 89,155 | **291,602** |
+| Reported origin country codes | 116 | 105 | 107 | **137 distinct** |
+| Reported manufacturer FEIs | 10,288 | 8,748 | 8,868 | **19,029 distinct identities** |
+| Distinct FDA product codes | 8,724 | 7,543 | 7,430 | **13,957 distinct** |
+
+All **13 complete weekly ZIP members** were validated against original FDA ZIP CRC-32 checks and compressed/uncompressed SHA-256; all period counts and exact company × FDA product code × origin × FDA outcome × week intersections reconcile to the published cohort. The source files are `data/history/2026-08.json`, `2026-09.json`, `2026-10.json` and `overview.json`. The `master_companies.json` and `master_products.json` catalogs add all observed manufacturers and FDA commodity codes to the directories, including those absent in October.
+
+### Global filters that update the entire dashboard
+
+The persistent filter bar supports **FDA source archive period, continent, reported country of origin, FDA industry category, FDA disposition, FEI/manufacturer name, FDA code/product description and source-backed text search**. Every choice updates the same verified event cohort for:
+
+- KPI totals, distinct origin countries, distinct FEIs and FDA refusal/detention counts.
+- Country and product-category charts; disposition distribution; source archive/weekly trend.
+- Top manufacturers, FDA product-code rankings and dynamic featured company/product examples.
+- Interactive map polygons, country ranking, selected-country detail and map totals.
+- Country-specific Section 232 **conditional jurisdiction context** (not an assigned tariff rate).
+- Company and product directory membership, profile count, source geography and FDA action views.
+- The **sampled** record explorer, with the sample label retained; record-only search does not modify full-source KPIs.
+- Data & provenance details, period and filter scope, source file checksums and validity.
+
+The URL query parameters preserve the selected global filters for sharing. Clicking a map country applies/removes that country filter everywhere. All archive/source filters use the **full indexed population**, not the 10,000-row October record sample.
+
+### Open-source, no-key mapping
+
+Leaflet 1.9.4 (BSD-2-Clause) is vendored under `vendor/leaflet/` with source provenance and license. Country polygons are self-hosted **Natural Earth 1:110m plus 1:50m** public-domain boundaries, with official source URLs and SHA-256 digests under `data/geo/`. All 107 October reported origins are mapped; the three-month selector covers 137 reported country codes. Country polygons are geographic context, not physical shipping routes or definitive customs legal origin.
+
+### Trade and tariff alignment — evidence boundaries
+
+The tariff source registry contains the **149 amended ten-digit HTSUS Annex I codes** under the September 23, 2026 Commerce pharmaceutical tariff clarification, cross-checked against **USITC 2026 HTS Revision 23, released November 10, 2026**. Conditional geographic rules from the CBP September 28, 2026 implementation bulletin are presented alongside FDA-reported origin activity.
+
+**No FDA code or FDA shipment line is automatically assigned an HTSUS, duty, CAS, patented/generic status or Section 232 exemption.** The report requires independently sourced customs classification and transaction attributes for any defensible legal or financial determination.
+
+This project is a public source demonstration, **not the prospective client's actual 600-material / 49-country inventory**.
+
+---
+
+
 A preliminary, data-backed interactive dashboard for pharmaceutical supply-chain screening. The website reports **FDA import entry/product-line events**, country of origin, manufacturer identities, FDA commodity codes and FDA actions. It does not claim to classify exports or calculate U.S. pharmaceutical tariffs.
 
 [**Live interactive report**](https://jhennessy-pharm3r.github.io/ImportDemo/) | [**Full executive report**](reports/FDA_Import_Executive_Report_2026-10.md) | [Interactive report source](index.html) | [FDA Imports Entry Search](https://datadashboard.fda.gov/oii/cd/impentry-table.htm) | [FDA Monthly Shipment Details](https://datadashboard.fda.gov/oii/cd/imports-shipment-details.htm)
