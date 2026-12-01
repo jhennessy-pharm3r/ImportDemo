@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-01T17:35:45.514216+00:00",
+  "as_of": "2026-12-01T17:37:48.086857+00:00",
   "status": "partial_audit_results",
   "sources": [
     {
@@ -217,28 +217,38 @@
       "id": "us-2019",
       "url": "https://www.stago-us.com/sites/stago_us/files/2022-12/2019_USProduct_Catalog_lowres.pdf",
       "status": "blocked_or_validation_failed",
-      "reason": "IndexError: list index out of range",
+      "reason": "AttributeError: 'NoneType' object has no attribute 'tables'",
       "http_status": null
     },
     {
       "id": "ca-2022",
       "url": "https://webca.stago.com/sites/stago_ca/files/2022-12/Catalogue-Stago-English-2022.pdf",
       "status": "blocked_or_validation_failed",
-      "reason": "IndexError: list index out of range",
+      "reason": "AttributeError: 'NoneType' object has no attribute 'tables'",
       "http_status": null
     },
     {
-      "id": "ca-2025",
-      "url": "https://webca.stago.com/sites/stago_ca/files/2025-04/SCL%20Product%20Catalog_0.pdf",
-      "status": "blocked_or_validation_failed",
-      "reason": "IndexError: list index out of range",
-      "http_status": null
+      "version": 2025,
+      "source_url": "https://webca.stago.com/sites/stago_ca/files/2025-04/SCL%20Product%20Catalog_0.pdf",
+      "source_pdf_sha256": "6770aa7451821724fe112bfdfff9f8e706adcfc826ff89fb82999a8744b36341",
+      "source_pdf_bytes": 14283619,
+      "pages_scanned": 55,
+      "pages_with_detected_product_refs": 35,
+      "raw_product_reference_candidates": 196,
+      "unique_product_reference_name_pairs": 132,
+      "table_parse_candidate_rows": 182,
+      "fallback_text_candidate_rows": 14,
+      "ambiguous_top_rank_product_name_rows": [],
+      "extraction_limitations": "Automatic detection can miss or misread catalog rows; validate against source pages before asserting full product catalogue coverage",
+      "jurisdiction": "CA",
+      "status": "candidate_extraction_complete_not_verified_master",
+      "id": "ca-2025"
     },
     {
       "id": "it-2022",
       "url": "https://webit.stago.com/sites/stago_it/files/2023-01/Catalogue-Stago-EN-2022.pdf",
       "status": "blocked_or_validation_failed",
-      "reason": "IndexError: list index out of range",
+      "reason": "AttributeError: 'NoneType' object has no attribute 'tables'",
       "http_status": null
     },
     {
