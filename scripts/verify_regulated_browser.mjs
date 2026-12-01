@@ -71,6 +71,8 @@ try {
   assert.match(t,/2016-01/);assert.match(t,/2026-10/);
   assert.match(t,/not verified|none verified|unverified/i);
   assert.match(t,/Official USITC statistical classifications/i);
+  assert.match(t,/Dated tariff rate-column comparison/i);
+  assert.match(t,/470/);
   assert.match(t,/Original historical HTS archive documents/i);
   await page.getByText("Inspect historical tariff source pages",{exact:true}).click();
   assert.match(await page.locator("#tab-view").innerText(),/2026/i);
@@ -96,6 +98,8 @@ try {
   findings.push({view:"timeline",pagination:true});
   await page.locator('a[data-tab="sources"]').click();
   assert.match(await page.locator("#tab-view").innerText(),/source coverage/i);
+  assert.match(await page.locator("#tab-view").innerText(),/Completion gates/i);
+  assert.match(await page.locator("#tab-view").innerText(),/0 unresolved extractions/);
   await page.screenshot({path:out+"/source-coverage.png",fullPage:true});
   findings.push({view:"sources",source_quality_table:true});
   const routes=["overview","company","products","materials","dea","animal","imports","timeline","sources","stago"];

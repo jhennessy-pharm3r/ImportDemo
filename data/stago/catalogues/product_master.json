@@ -1452,15 +1452,23 @@
     },
     {
       "reference_number": "59022",
-      "product_name": "STA Compact Max3 faster turnaround time with no impact on throughput",
-      "extraction_method": "pymupdf_text",
+      "product_name": "STA Compact Max3",
+      "extraction_method": "original_pdf_order_block_review",
       "source_year": 2025,
       "source_catalogue_url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
       "source_pdf_sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
       "source_page": 9,
       "jurisdiction": "US",
       "regulatory_ingredient_composition_status": "not_determined",
-      "import_shipment_link_status": "not_verified"
+      "import_shipment_link_status": "not_verified",
+      "original_extracted_product_name": "STA Compact Max3 faster turnaround time with no impact on throughput",
+      "source_order_block": "59022    S TA Compact Max3",
+      "source_order_block_bbox": [
+        57.077003479003906,
+        550.6256103515625,
+        161.90919494628906,
+        560.1700439453125
+      ]
     },
     {
       "reference_number": "86177",
@@ -1540,15 +1548,23 @@
     },
     {
       "reference_number": "86938",
-      "product_name": "ST Genesia - Research Use Only; not for and STG DrugScreen",
-      "extraction_method": "pymupdf_text",
+      "product_name": "ST Genesia - Research Use Only; not for use in diagnostic procedures",
+      "extraction_method": "original_pdf_order_block_review",
       "source_year": 2025,
       "source_catalogue_url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
       "source_pdf_sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
       "source_page": 14,
       "jurisdiction": "US",
       "regulatory_ingredient_composition_status": "not_determined",
-      "import_shipment_link_status": "not_verified"
+      "import_shipment_link_status": "not_verified",
+      "original_extracted_product_name": "ST Genesia - Research Use Only; not for and STG DrugScreen",
+      "source_order_block": "86938\t\u0007ST Genesia - Research Use Only; not for\nuse in diagnostic procedures",
+      "source_order_block_bbox": [
+        52.63669967651367,
+        543.6373901367188,
+        244.17030334472656,
+        567.7557373046875
+      ]
     },
     {
       "reference_number": "87152",

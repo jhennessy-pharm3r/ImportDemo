@@ -3,10 +3,9 @@
   "candidate_count": 564,
   "distinct_reference_strings": 229,
   "by_status": {
-    "source_table_pair_corroborated": 265,
     "name_conflict_review": 218,
-    "source_text_pair_corroborated": 78,
-    "source_page_unresolved": 3
+    "source_table_pair_corroborated": 265,
+    "source_text_pair_corroborated": 81
   },
   "current_us_master_exact_ref_name_matches": 174,
   "editions": [
@@ -45,8 +44,7 @@
       "by_status": {
         "name_conflict_review": 62,
         "source_table_pair_corroborated": 57,
-        "source_page_unresolved": 3,
-        "source_text_pair_corroborated": 10
+        "source_text_pair_corroborated": 13
       }
     },
     {
@@ -5285,40 +5283,58 @@
       "jurisdiction": "CA",
       "source_year": 2025,
       "reference_number": "59004",
-      "product_name": "STA Satellite Max onboard",
+      "product_name": "STA Satellite Max",
       "source_url": "https://webca.stago.com/sites/stago_ca/files/2025-04/SCL%20Product%20Catalog_0.pdf",
       "source_pdf_sha256": "6770aa7451821724fe112bfdfff9f8e706adcfc826ff89fb82999a8744b36341",
       "source_page": 12,
       "source_table_pair_match": false,
       "source_text_pair_match": true,
-      "source_page_markers_present": false,
+      "source_page_markers_present": true,
       "within_edition_name_conflict": false,
       "cross_edition_distinct_normalized_names": 1,
       "current_us_master_exact_ref_name_match": false,
-      "review_status": "source_page_unresolved",
+      "review_status": "source_text_pair_corroborated",
       "manual_visual_review_completed": false,
       "current_product_identity_verified": false,
-      "ingredient_or_shipment_verified": false
+      "ingredient_or_shipment_verified": false,
+      "original_extracted_product_name": "STA Satellite Max onboard",
+      "source_order_block": "59004 \t\u0007     STA Satellite Max",
+      "source_order_block_bbox": [
+        54.23,
+        559.99,
+        165.42,
+        570.73
+      ],
+      "source_block_review_completed": true
     },
     {
       "edition_id": "ca-2025",
       "jurisdiction": "CA",
       "source_year": 2025,
       "reference_number": "59022",
-      "product_name": "STA Compact Max3 faster turnaround time with no impact on throughput",
+      "product_name": "STA Compact Max3",
       "source_url": "https://webca.stago.com/sites/stago_ca/files/2025-04/SCL%20Product%20Catalog_0.pdf",
       "source_pdf_sha256": "6770aa7451821724fe112bfdfff9f8e706adcfc826ff89fb82999a8744b36341",
       "source_page": 9,
       "source_table_pair_match": false,
       "source_text_pair_match": true,
-      "source_page_markers_present": false,
+      "source_page_markers_present": true,
       "within_edition_name_conflict": false,
       "cross_edition_distinct_normalized_names": 1,
       "current_us_master_exact_ref_name_match": true,
-      "review_status": "source_page_unresolved",
+      "review_status": "source_text_pair_corroborated",
       "manual_visual_review_completed": false,
       "current_product_identity_verified": false,
-      "ingredient_or_shipment_verified": false
+      "ingredient_or_shipment_verified": false,
+      "original_extracted_product_name": "STA Compact Max3 faster turnaround time with no impact on throughput",
+      "source_order_block": "59022    S\u0007TA Compact Max3",
+      "source_order_block_bbox": [
+        57.08,
+        550.63,
+        157.93,
+        560.17
+      ],
+      "source_block_review_completed": true
     },
     {
       "edition_id": "ca-2025",
@@ -5365,20 +5381,29 @@
       "jurisdiction": "CA",
       "source_year": 2025,
       "reference_number": "86938",
-      "product_name": "ST Genesia - Research Use Only; not for and STG DrugScreen",
+      "product_name": "ST Genesia - Research Use Only; not for use in diagnostic procedures",
       "source_url": "https://webca.stago.com/sites/stago_ca/files/2025-04/SCL%20Product%20Catalog_0.pdf",
       "source_pdf_sha256": "6770aa7451821724fe112bfdfff9f8e706adcfc826ff89fb82999a8744b36341",
       "source_page": 14,
       "source_table_pair_match": false,
       "source_text_pair_match": true,
-      "source_page_markers_present": false,
+      "source_page_markers_present": true,
       "within_edition_name_conflict": false,
       "cross_edition_distinct_normalized_names": 1,
       "current_us_master_exact_ref_name_match": true,
-      "review_status": "source_page_unresolved",
+      "review_status": "source_text_pair_corroborated",
       "manual_visual_review_completed": false,
       "current_product_identity_verified": false,
-      "ingredient_or_shipment_verified": false
+      "ingredient_or_shipment_verified": false,
+      "original_extracted_product_name": "ST Genesia - Research Use Only; not for and STG DrugScreen",
+      "source_order_block": "86938\t\u0007ST Genesia - Research Use Only; not for\nuse in diagnostic procedures",
+      "source_order_block_bbox": [
+        52.64,
+        543.64,
+        244.17,
+        567.76
+      ],
+      "source_block_review_completed": true
     },
     {
       "edition_id": "ca-2025",
@@ -11377,7 +11402,7 @@
       "ingredient_or_shipment_verified": false
     }
   ],
-  "limitations": "Original hash and source-page checks are machine corroboration, not independent visual verification of every row. Conflicts are quarantined; no overseas or historical REF promoted to the current US master. Eight malformed rows in the Canadian and Italian 2022 editions were corrected using the original PDF and eight omitted reference observations added. Original machine audit is retained unchanged.",
+  "limitations": "Original hash and source-page checks are machine corroboration, not independent visual verification of every row. Conflicts are quarantined; no overseas or historical REF promoted to the current US master. Eight malformed rows in the Canadian and Italian 2022 editions were corrected using the original PDF and eight omitted reference observations added. Original machine audit is retained unchanged. Three additional CA order blocks and two US master names corrected using exact native original PDF text blocks. All unresolved source-page extractions cleared; cross-edition identity ambiguities remain.",
   "original_machine_audit": {
     "candidate_count": 556,
     "by_status": {
@@ -11397,5 +11422,23 @@
     ],
     "source_page": 11,
     "limitations": "Dated catalogue observations only; no current identity or ingredient/transaction link inferred."
+  },
+  "latest_order_block_review": {
+    "as_of": "2026-12-01T18:37:39.085731+00:00",
+    "previous": {
+      "candidate_count": 564,
+      "by_status": {
+        "source_table_pair_corroborated": 265,
+        "name_conflict_review": 218,
+        "source_text_pair_corroborated": 78,
+        "source_page_unresolved": 3
+      }
+    },
+    "ca_corrected": 3,
+    "us_master_corrected": 2,
+    "unresolved": 0,
+    "source_report": "reports/regulated/final-source-gate-audit.json",
+    "us_source_report": "reports/regulated/us-catalogue-order-block-audit.json",
+    "limitations": "Exact original text blocks on hashed source pages, not visual verification of all catalogue rows. Cross-edition names and descriptions remain separate dated observations; same REF is not proof of unchanged formulation."
   }
 }

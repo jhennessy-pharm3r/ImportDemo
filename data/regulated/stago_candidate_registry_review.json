@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-01T18:08:58.593589+00:00",
+  "as_of": "2026-12-01T18:37:39.085731+00:00",
   "status": "verified_current_registry_check",
   "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
   "source_zip_sha256": "6b6f3f62e4cbb101bf6d52a90087dbeb6314138e4de4dd7a58c75dbde5976cfd",
@@ -26,11 +26,11 @@
         "ZIP_CODE",
         "POSTAL_CODE"
       ],
-      "crc32": "d854d109",
-      "sha256": "cb1334acb0d7d87b09d77b695305a10c12c1aa5a049deec784387759b7df30b4"
+      "sha256": "cb1334acb0d7d87b09d77b695305a10c12c1aa5a049deec784387759b7df30b4",
+      "crc32": "d854d109"
     }
   ],
-  "candidate_FEIs": 19,
+  "candidate_FEIs": 22,
   "candidate_current_registry_matches": 0,
   "candidate_source_periods": [
     "2016-01",
@@ -66,6 +66,28 @@
     "2018-07",
     "2018-08",
     "2018-09",
+    "2018-10",
+    "2018-11",
+    "2018-12",
+    "2019-01",
+    "2019-02",
+    "2019-03",
+    "2019-04",
+    "2019-05",
+    "2019-06",
+    "2019-07",
+    "2019-08",
+    "2019-09",
+    "2019-10",
+    "2019-11",
+    "2019-12",
+    "2020-01",
+    "2020-02",
+    "2020-03",
+    "2020-04",
+    "2020-05",
+    "2020-06",
+    "2020-07",
     "2026-10"
   ],
   "records": [
@@ -84,7 +106,7 @@
       "source_reported_names": [
         "Biocytex Biotechnology"
       ],
-      "original_fda_import_line_rows": 4,
+      "original_fda_import_line_rows": 28,
       "current_fda_registration_rows": [],
       "current_fda_registration_match_count": 0,
       "group_ownership_and_current_operation_verified": false
@@ -94,7 +116,7 @@
       "source_reported_names": [
         "Agro Bio"
       ],
-      "original_fda_import_line_rows": 4,
+      "original_fda_import_line_rows": 8,
       "current_fda_registration_rows": [],
       "current_fda_registration_match_count": 0,
       "group_ownership_and_current_operation_verified": false
@@ -104,7 +126,7 @@
       "source_reported_names": [
         "Thrombinoscope Bv"
       ],
-      "original_fda_import_line_rows": 159,
+      "original_fda_import_line_rows": 306,
       "current_fda_registration_rows": [],
       "current_fda_registration_match_count": 0,
       "group_ownership_and_current_operation_verified": false
@@ -113,6 +135,16 @@
       "fei": "3007167642",
       "source_reported_names": [
         "Agro Bio"
+      ],
+      "original_fda_import_line_rows": 5,
+      "current_fda_registration_rows": [],
+      "current_fda_registration_match_count": 0,
+      "group_ownership_and_current_operation_verified": false
+    },
+    {
+      "fei": "3008345427",
+      "source_reported_names": [
+        "Tcoag"
       ],
       "original_fda_import_line_rows": 1,
       "current_fda_registration_rows": [],
@@ -134,7 +166,7 @@
       "source_reported_names": [
         "Diagnostica Stago"
       ],
-      "original_fda_import_line_rows": 27,
+      "original_fda_import_line_rows": 39,
       "current_fda_registration_rows": [],
       "current_fda_registration_match_count": 0,
       "group_ownership_and_current_operation_verified": false
@@ -144,7 +176,7 @@
       "source_reported_names": [
         "Diagnostica Stago Sas"
       ],
-      "original_fda_import_line_rows": 17,
+      "original_fda_import_line_rows": 19,
       "current_fda_registration_rows": [],
       "current_fda_registration_match_count": 0,
       "group_ownership_and_current_operation_verified": false
@@ -174,7 +206,7 @@
       "source_reported_names": [
         "TCOAG IRELAND LTD"
       ],
-      "original_fda_import_line_rows": 365,
+      "original_fda_import_line_rows": 534,
       "current_fda_registration_rows": [],
       "current_fda_registration_match_count": 0,
       "group_ownership_and_current_operation_verified": false
@@ -234,7 +266,7 @@
       "source_reported_names": [
         "DIAGNOSTICA STAGO"
       ],
-      "original_fda_import_line_rows": 7,
+      "original_fda_import_line_rows": 10,
       "current_fda_registration_rows": [],
       "current_fda_registration_match_count": 0,
       "group_ownership_and_current_operation_verified": false
@@ -254,11 +286,31 @@
       "source_reported_names": [
         "DIAGNOSTICA STAGO - TAVERNY"
       ],
-      "original_fda_import_line_rows": 22,
+      "original_fda_import_line_rows": 24,
+      "current_fda_registration_rows": [],
+      "current_fda_registration_match_count": 0,
+      "group_ownership_and_current_operation_verified": false
+    },
+    {
+      "fei": "3014775613",
+      "source_reported_names": [
+        "STAGO CANADA LTD"
+      ],
+      "original_fda_import_line_rows": 1,
+      "current_fda_registration_rows": [],
+      "current_fda_registration_match_count": 0,
+      "group_ownership_and_current_operation_verified": false
+    },
+    {
+      "fei": "3016075972",
+      "source_reported_names": [
+        "SYNAPSE RESEARCH INSTITUTE"
+      ],
+      "original_fda_import_line_rows": 1,
       "current_fda_registration_rows": [],
       "current_fda_registration_match_count": 0,
       "group_ownership_and_current_operation_verified": false
     }
   ],
-  "limitations": "Exact current FDA FEI match, if observed, does not establish group ownership, site history, or that a prior shipment belonged to Stago."
+  "limitations": "Exact current FEI matches are separate from historic legal identity, ownership and operation. Missing current matches are not proof of historical absence."
 }

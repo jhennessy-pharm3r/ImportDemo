@@ -372,18 +372,6 @@
       "limitations": "Current charge definitions are not an archived historical dictionary. FDA charge is not an independent determination about all products or the entire company."
     },
     {
-      "id": "fda-candidate-registry-recheck",
-      "authority": "FDA",
-      "name": "Expanded historical manufacturer FEI registration check",
-      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
-      "source_period": "Current registration file; 19 candidate FEIs checked",
-      "status": "verified_current_registry_check",
-      "source_rows": 45129,
-      "matched_rows": 0,
-      "evidence_role": "Exact FEI_NUMBER lookup",
-      "limitations": "No match means absent in this registration snapshot, not no historical identity or ownership. Later discovered FEIs remain unchecked."
-    },
-    {
       "id": "usitc-ivd-hts-reference",
       "authority": "USITC",
       "name": "Official current HTS headings 3822, 9018 and 9027",
@@ -393,7 +381,7 @@
       "source_rows": 35805,
       "matched_rows": 125,
       "evidence_role": "Tariff nomenclature and published duty columns; reference only",
-      "limitations": "No Stago SKU or FDA import line has a verified HTS classification. Historical direct archive downloads returned 403; current reference does not establish prior duty or additional tariffs."
+      "limitations": "Current source JSON benchmarked with original PDF rows. No SKU, customs entry, legal HTS classification or PGA determination. Selected historical source columns separate."
     },
     {
       "id": "stago-history-us-2019",
@@ -405,7 +393,7 @@
       "source_rows": 144,
       "matched_rows": 72,
       "evidence_role": "Original PDF hash and source-page table/text corroboration",
-      "limitations": "Name variations and unresolved observations remain in separate dated review records. No current master, manufacturing origin, composition or shipment inferred."
+      "limitations": "Original source-page corroboration; cross-edition identity conflicts retained. No current product, formula or import inferred."
     },
     {
       "id": "stago-history-ca-2022",
@@ -414,10 +402,10 @@
       "url": "https://webca.stago.com/sites/stago_ca/files/2022-12/Catalogue-Stago-English-2022.pdf",
       "source_period": "ca-2022",
       "status": "source_page_audit_complete_review_required",
-      "source_rows": 141,
-      "matched_rows": 95,
+      "source_rows": 145,
+      "matched_rows": 103,
       "evidence_role": "Original PDF hash and source-page table/text corroboration",
-      "limitations": "Name variations and unresolved observations remain in separate dated review records. No current master, manufacturing origin, composition or shipment inferred."
+      "limitations": "Original source-page corroboration; cross-edition identity conflicts retained. No current product, formula or import inferred."
     },
     {
       "id": "stago-history-ca-2025",
@@ -427,9 +415,9 @@
       "source_period": "ca-2025",
       "status": "source_page_audit_complete_review_required",
       "source_rows": 132,
-      "matched_rows": 67,
+      "matched_rows": 70,
       "evidence_role": "Original PDF hash and source-page table/text corroboration",
-      "limitations": "Name variations and unresolved observations remain in separate dated review records. No current master, manufacturing origin, composition or shipment inferred."
+      "limitations": "Original source-page corroboration; cross-edition identity conflicts retained. No current product, formula or import inferred."
     },
     {
       "id": "stago-history-it-2022",
@@ -438,10 +426,10 @@
       "url": "https://webit.stago.com/sites/stago_it/files/2023-01/Catalogue-Stago-EN-2022.pdf",
       "source_period": "it-2022",
       "status": "source_page_audit_complete_review_required",
-      "source_rows": 139,
-      "matched_rows": 93,
+      "source_rows": 143,
+      "matched_rows": 101,
       "evidence_role": "Original PDF hash and source-page table/text corroboration",
-      "limitations": "Name variations and unresolved observations remain in separate dated review records. No current master, manufacturing origin, composition or shipment inferred."
+      "limitations": "Original source-page corroboration; cross-edition identity conflicts retained. No current product, formula or import inferred."
     },
     {
       "id": "fda-family-k111822",
@@ -477,7 +465,31 @@
       "source_rows": 10,
       "matched_rows": 10,
       "evidence_role": "Exact dated publication and source-page classification reference",
-      "limitations": "Official historical chapter document and native code/page markers, not normalized historical tariff rate tables. Additional duties, origin conditions and legal effect require original release notes and applicable Chapter 99; no Stago product or shipment classification."
+      "limitations": "Ten original chapter PDFs verified by release header and SHA-256; 470 selected statistical rows extracted, current edition independently benchmarked. Full historical release coverage and Chapter 99 applicability unresolved."
+    },
+    {
+      "id": "fda-candidate-registry-recheck",
+      "authority": "FDA",
+      "name": "Expanded historical manufacturer FEI registration check",
+      "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
+      "source_period": "Current registration file; 22 candidate FEIs checked",
+      "status": "verified_current_registry_check",
+      "source_rows": 45129,
+      "matched_rows": 0,
+      "evidence_role": "Exact current FEI_NUMBER lookup",
+      "limitations": "Exact current FEI matches are separate from historic legal identity, ownership and operation. Missing current matches are not proof of historical absence."
+    },
+    {
+      "id": "usitc-dated-printed-rate-columns",
+      "authority": "USITC",
+      "name": "Dated statistical tariff columns from original chapter PDFs",
+      "url": "https://hts.usitc.gov/download/archive",
+      "source_period": "2025 Rev 32; 2026 Rev 3, 4, 20, 23",
+      "status": "current_benchmark_verified_historical_source_extracted",
+      "source_rows": 470,
+      "matched_rows": 94,
+      "evidence_role": "Dated published rate columns and source-page links; not legal product rates",
+      "limitations": "Published duty column text extracted from pinned dated official PDFs. All current codes and 3 duty columns are independently benchmarked against official JSON; historical editions are source-linked machine extraction, not independently cross-checked against historical structured files. Selected five editions only; no product classification, customs origin, Chapter 99 applicability, duty calculation or legal determination."
     }
   ],
   "published_data_rule": "Do not mark a source healthy solely because its script exists; no implied zeros for inaccessible source files."

@@ -164,8 +164,8 @@
     {
       "id": "usitc-historical-hts",
       "url": "https://hts.usitc.gov/",
-      "status": "current_export_and_selected_original_historical_chapters_verified",
-      "reason": "Current official USITC export verified. All ten requested original historical chapter PDFs recovered from five releases; exact revision header and source SHA-256 verified. Historical normalized rates and Chapter 99 applicability remain unverified."
+      "status": "selected_dated_rate_columns_extracted_and_current_benchmark_passed",
+      "reason": "470 statistical rows across five dated editions and 10 original chapter PDFs. All 94 current statistical codes and all 282 duty-column comparisons independently match the official current JSON export. Archived JSON/CSV downloads still 403. Historical source columns are machine-extracted reference text, not shipment-specific legal rates."
     },
     {
       "id": "fda-refusal-charge-reference",
@@ -177,13 +177,13 @@
       "id": "expanded-candidate-registry",
       "url": "https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip",
       "status": "verified_current_registry_check",
-      "reason": "45,129 registration rows scanned; 19 candidate FEIs checked, 0 exact matches. Group ownership not inferred."
+      "reason": "45,129 original current registration rows scanned; 22 candidate FEIs checked; 0 exact current matches. Historical identity and ownership remain unknown; later discovered FEIs remain unchecked."
     },
     {
       "id": "catalogue-source-page-audit",
       "url": "https://www.stago-us.com/sites/stago_us/files/2022-12/2019_USProduct_Catalog_lowres.pdf",
-      "status": "all_candidates_audited_manual_conflicts_remain",
-      "reason": "Original machine audit: 556 observations (327 pair corroborations, 218 name conflicts, 11 unresolved). Source-page corrections: 8 corrected and 8 omitted observations recovered. Current dated history: 564 observations (343 pair corroborations, 218 name conflicts, 3 unresolved). No current product identity inferred."
+      "status": "source_page_extraction_resolved_identity_review_remains",
+      "reason": "564 dated observations, 346 pair-corroborated, 218 name conflict observations, 0 unresolved source-page extractions. Three CA and two US order-block names corrected against hashed original PDFs."
     },
     {
       "id": "fda-public-refusal-export",

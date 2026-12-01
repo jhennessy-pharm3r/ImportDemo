@@ -7,6 +7,7 @@
     catalogueHistory:"data/regulated/stago_catalogue_history.json",
     chargeReference:"data/regulated/refusal_charge_reference.json",
     htsReference:"data/regulated/hts_reference.json",
+    htsHistory:"data/regulated/hts_normalized_history.json",
     history:"data/stago/corporate_history.json",
     products:"data/stago/regulatory/product_index.json",
     udi:"data/stago/udi/catalogue.json",
@@ -45,8 +46,8 @@
   let leafletMap=null, mapRenderHandle=null, mapInvalidateHandle=null;
   function severity(status) {
     if(!status)return "unknown";
-    if(/verified|documented_presence|confirmed/.test(status) && !/not_|unverified/.test(status))return "";
-    if(/pending|potential|review|blocked|candidate|unresolved|requires/.test(status))return "review";
+    if(/pending|potential|review|blocked|candidate|unresolved|requires|incomplete|failed|partial|not_|unverified|conflict/.test(status))return "review";
+    if(/verified|documented_presence|confirmed|complete/.test(status))return "";
     return "unknown";
   }
   const pill=(label,level)=>'<span class="pill '+esc(level===undefined?severity(label):level)+'">'+esc(String(label).replace(/_/g," "))+'</span>';
@@ -256,7 +257,36 @@
   function archivedHtsCard(){
     const h=all("htsReference").historical_archive_documents||{};
     const rows=(h.records||[]).filter(x=>x.status==="verified_dated_official_chapter_pdf");
-    return card("Original historical HTS archive documents",'<div class="card-pad"><p><strong>'+num(rows.length)+' / '+num(h.requested_chapter_documents)+'</strong> selected chapter PDFs downloaded, hashed and matched to their exact release headers.</p><p class="small muted">Normalized historical duty rates, additional duties and shipment-specific applicability remain unverified.</p><details><summary>Inspect historical tariff source pages</summary>'+table(["Edition / period","Chapter","Original classification pages"],rows.map(x=>'<tr><td><strong>'+esc(x.release_title)+'</strong><small>'+esc(x.release_start_date||"")+" – "+esc(x.release_end_date||"Current")+'</small></td><td>'+esc(x.chapter)+'<small>'+num(x.pages)+' PDF pages</small></td><td>'+sourceLink(x.source_url,"Original official PDF")+'<small>'+num(x.reference_records)+' native code markers</small><small>'+esc((x.records||[]).filter(y=>["3822","9018","9027"].includes(y.digits)).map(y=>y.htsus+": PDF pages "+y.source_pdf_pages.join(", ")).join(" · "))+'</small></td></tr>'))+'</details><p class="small">'+sourceLink(h.source_release_list_url,"Official release inventory")+'</p></div>',"Five dated editions; source-level verification only");
+    return card("Original historical HTS archive documents",'<div class="card-pad"><p><strong>'+num(rows.length)+' / '+num(h.requested_chapter_documents)+'</strong> selected chapter PDFs downloaded, hashed and matched to their exact release headers.</p><p class="small muted">Selected dated duty columns are available in the comparison above. Full history, additional duties and shipment-specific applicability remain unverified.</p><details><summary>Inspect historical tariff source pages</summary>'+table(["Edition / period","Chapter","Original classification pages"],rows.map(x=>'<tr><td><strong>'+esc(x.release_title)+'</strong><small>'+esc(x.release_start_date||"")+" – "+esc(x.release_end_date||"Current")+'</small></td><td>'+esc(x.chapter)+'<small>'+num(x.pages)+' PDF pages</small></td><td>'+sourceLink(x.source_url,"Original official PDF")+'<small>'+num(x.reference_records)+' native code markers</small><small>'+esc((x.records||[]).filter(y=>["3822","9018","9027"].includes(y.digits)).map(y=>y.htsus+": PDF pages "+y.source_pdf_pages.join(", ")).join(" · "))+'</small></td></tr>'))+'</details><p class="small">'+sourceLink(h.source_release_list_url,"Official release inventory")+'</p></div>',"Five dated editions; source-level verification only");
+  }
+  function normalizedHtsHistoryCard(){
+    const h=all("htsHistory"), releases=h.releases||[];
+    const bm=h.benchmark||{};
+    return card("Dated tariff rate-column comparison",'<div class="card-pad"><div class="summary-facts"><div><b>'+num(h.statistical_rows)+'</b><small>Dated ten-digit source observations</small></div><div><b>'+num(h.complete_extracted_chapter_documents)+' / '+num(h.requested_chapter_documents)+'</b><small>Selected original chapter tables extracted</small></div><div><b>'+esc(bm.status||"Not measured")+'</b><small>Current official JSON benchmark</small></div><div><b>'+num(bm.duty_column_comparisons)+'</b><small>Current duty-column comparisons</small></div></div><p class="small muted">Five selected editions, not the full tariff history. Columns reproduce published reference text; not a determination of payable duty, origin, Chapter 99, or a Stago shipment classification.</p>'+releases.map(rel=>{
+      const rows=(rel.records||[]).filter(x=>contains([x.htsus,x.description_excerpt,rel.release_title]));
+      return '<details><summary>'+esc(rel.release_title)+' · '+num(rows.length)+' statistical codes</summary>'+table(["HTSUS / source description excerpt","General / special / column 2","Official source"],rows.map(x=>'<tr><td><strong>'+esc(x.htsus)+'</strong><small>'+esc(x.description_excerpt)+'</small></td><td>'+esc(x.published_duty_columns.general||"Not stated")+'<small>Special: '+esc(x.published_duty_columns.special||"Not stated")+'</small><small>Column 2: '+esc(x.published_duty_columns.other||"Not stated")+'</small></td><td>'+sourceLink(x.source_url+"#page="+x.source_pdf_page,"Original PDF page "+x.source_pdf_page)+'<small>'+pill(x.rate_text_verified?"Current JSON crosschecked":"Historical PDF extraction",x.rate_text_verified?"":"review")+'</small></td></tr>'))+'</details>';
+    }).join("")+'</div>',"Native code/suffix and duty columns, with original release and source-page provenance");
+  }
+  function completionGatesCard(){
+    const c=all("coverage"),d=all("catalogueHistory"),h=all("htsHistory"),r=all("candidateRegistry"),f=all("candidateFeis"),rr=all("refusals");
+    const whole=c.whole_zip_sha256_month_count||0, required=c.required_month_count||0, periods=c.verified_month_count||0;
+    const stateOf=(condition)=>condition?"Complete":"Open";
+    const gates=[
+      ["Historical FDA archive extraction",stateOf(required>0&&whole===required),num(whole)+" / "+num(required)+" original whole-ZIP hashes; "+num(periods)+" reconciled months","https://github.com/jhennessy-pharm3r/ImportDemo/actions/runs/46703825803"],
+      ["Historical FEI identity review","Open",num(r.candidate_FEIs)+" current FDA FEI checks of "+num(f.additional_distinct_candidate_FEIs)+" candidates; "+num(r.candidate_current_registry_matches)+" current matches. Historical identity/ownership remains unresolved.",r.url],
+      ["Refusal charge dictionary",stateOf(list("chargeReference","unmatched_charge_ids").length===0&&list("chargeReference","records").length>0),num(list("chargeReference","records").length)+" exact charge IDs matched; not an archived dictionary.",all("chargeReference").url],
+      ["Historical refusal archives",stateOf((rr.blocked_archive_groups||[]).length===0&&(rr.verified_source_archive_groups||[]).length>=6),num((rr.verified_source_archive_groups||[]).length)+" source groups verified; "+num((rr.blocked_archive_groups||[]).length)+" unavailable. No missing period treated as zero.",rr.source_portal],
+      ["Current tariff reference",stateOf(h.benchmark?.status==="PASS"),num(h.benchmark?.pdf_statistical_codes)+" current statistical codes; "+num(h.benchmark?.duty_column_comparisons)+" independent comparisons.",all("htsReference").export_diagnostic?.url],
+      ["Five selected dated tariff editions",stateOf(h.complete_extracted_chapter_documents===10&&h.benchmark?.status==="PASS"),num(h.statistical_rows)+" original dated published rate-column observations; selected editions only.","https://www.usitc.gov/harmonized_tariff_information/hts/archive/list"],
+      ["Full historical tariff model / Chapter 99","Open","Selected official columns are available. Historical additional-duty rules, customs origin and specific entry facts still required.","https://hts.usitc.gov/"],
+      ["Dated catalogue source-page extraction",stateOf((d.by_status?.source_page_unresolved||0)===0&&d.candidate_count>0),num(d.candidate_count)+" dated observations; "+num(d.by_status?.source_page_unresolved||0)+" unresolved extractions; no current identity inferred.","https://github.com/jhennessy-pharm3r/ImportDemo/blob/main/reports/regulated/final-source-gate-audit.json"],
+      ["Dated product identity / name variations","Open",num(d.by_status?.name_conflict_review||0)+" source-backed name observations require historical identity/formulation reconciliation. Names preserved by edition.","https://github.com/jhennessy-pharm3r/ImportDemo/pull/5"],
+      ["Original product-specific IFU / SDS","Blocked","Public form navigation failed; no individual original product document verified. Hazardous-kit index is not an SDS.","https://ifu.stago.com/detail/"],
+      ["Shipment-to-SKU and regulated-material applicability","Open","No verified commercial SKU/physical shipment join or product-specific permit, exemption, exact species/origin and legal tariff determination.","https://github.com/jhennessy-pharm3r/ImportDemo/pull/5"]
+    ];
+    const complete=gates.filter(x=>x[1]==="Complete").length;
+    const percent=required?100*whole/required:0;
+    return card("Completion gates — measured evidence",'<div class="card-pad"><div class="gate-top"><div><b>'+num(complete)+' of '+num(gates.length)+'</b><small>Explicit evidence gates completed</small></div><div><b>'+num(whole)+' / '+num(required)+'</b><small>Whole-archive checks</small></div></div><div class="gate-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(percent)+'"><div style="width:'+Math.max(0,Math.min(100,percent))+'%"></div></div><p class="small muted">Global source-coverage status; not altered by product or country filters. A blocked source is not a zero count or a finding of noncompliance.</p></div>'+table(["Completion gate","Status","Measured result / source"],gates.map(x=>'<tr><td><strong>'+esc(x[0])+'</strong></td><td>'+pill(x[1],x[1]==="Complete"?"":"review")+'</td><td>'+esc(x[2])+'<small>'+sourceLink(x[3],"Evidence / workstream")+'</small></td></tr>')),"Completion requires measured source evidence, not the existence of an ingestion script");
   }
   function renderProducts(){
     const a=catalogue();
@@ -465,7 +495,7 @@
           ' archive groups successfully scanned (2002 onwards); '+num(blocked.length)+' source archive groups blocked'+
           (blocked.length?' — '+blocked.map(x=>esc(x.period)).join(", "):"")+
           '. Direct FDA refusal records are not a refusal rate: no corresponding same-period denominator has been established.</div>',
-          "Exact manufacturer-FEI final refusal lines, current FDA dictionary mapping, and unresolved historical gaps")+'</section>'+htsReferenceCard()+archivedHtsCard();
+          "Exact manufacturer-FEI final refusal lines, current FDA dictionary mapping, and unresolved historical gaps")+'</section>'+htsReferenceCard()+normalizedHtsHistoryCard()+archivedHtsCard();
   }
   function timelineRows(){
     const base=list("history","events").map(e=>({date:String(e.year),name:e.entity,description:e.event,type:"corporate",source:e.source}));
@@ -499,7 +529,7 @@
       '<td>'+sourceLink(s.url,"Official source")+'<small>'+esc(s.limitations||"")+'</small></td></tr>');
     const missing=all("coverage")?.missing_or_failed_months;
     const blockers=all("refusals").blocked_archive_groups||[];
-    return '<section class="kpis">'+kpi("Registered source definitions",num(list("sources","sources").length),"Explicit implementation stages")+
+    return completionGatesCard()+'<section class="kpis">'+kpi("Registered source definitions",num(list("sources","sources").length),"Explicit implementation stages")+
       kpi("FDA multi-month archive status",all("coverage")?.verified_month_count===undefined?"Incomplete":num(all("coverage").verified_month_count)+" / "+num(all("coverage").required_month_count),"CI outputs, not script existence")+
       kpi("Unverified monthly archives",missing?.length===undefined?"Not measured":num(missing.length),"No inferred zeros for missing periods")+
       kpi("Historical refusal source blockers",all("refusals")?.records?" "+num(blockers.length):"Not measured","Access failures remain distinct from zero refusals")+'</section>'+

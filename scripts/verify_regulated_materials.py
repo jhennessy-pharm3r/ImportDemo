@@ -221,3 +221,28 @@ for row in archive["records"]:
     assert row["status"]=="verified_dated_official_chapter_pdf" and len(row["source_sha256"])==64 and row["release_header_pages"]
     assert all(not x["rate_text_verified"] and not x["product_assignment_verified"] for x in row["records"])
 print("PASS: historical original HTS archive provenance")
+
+# Verified dated PDF source columns; strict independent current-edition crosscheck.
+hist_rates=load("data/regulated/hts_normalized_history.json")
+assert hist_rates["benchmark"]["status"]=="PASS"
+assert not hist_rates["benchmark"]["mismatches"]
+assert hist_rates["benchmark"]["pdf_statistical_codes"]==94
+assert hist_rates["benchmark"]["duty_column_comparisons"]==282
+assert hist_rates["complete_extracted_chapter_documents"]==hist_rates["requested_chapter_documents"]==10
+assert hist_rates["release_count"]==len(hist_rates["releases"])==5
+assert hist_rates["statistical_rows"]==sum(len(x["records"]) for x in hist_rates["releases"])==470
+for release in hist_rates["releases"]:
+    assert len(release["records"])==len({r["digits"] for r in release["records"]})==94
+    for r in release["records"]:
+        assert r["digits"]==re.sub(r"\D","",r["htsus"]) and len(r["digits"])==10
+        assert all(r["published_duty_columns"][k] for k in ("general","other"))
+        assert r["source_pdf_sha256"] in {s["sha256"] for s in release["source_documents"]}
+        assert r["source_pdf_page"]>0 and r["historical_pdf_column_extraction_benchmarked"]
+        assert r["rate_text_verified"]==(release["release"]=="2026HTSRev23")
+        assert not r["product_assignment_verified"] and not r["applicable_duty_verified"]
+assert dated["by_status"].get("source_page_unresolved",0)==0
+assert byref["59022"]["product_name"]=="STA Compact Max3"
+assert byref["86938"]["product_name"]=="ST Genesia - Research Use Only; not for use in diagnostic procedures"
+assert all(r.get("source_block_review_completed") for r in dated["records"] if r["edition_id"]=="ca-2025" and r["reference_number"] in {"59004","59022","86938"})
+assert "Completion gates" in script and "Dated tariff rate-column comparison" in script
+print("PASS: 470 dated tariff source rows, 282 independent benchmark comparisons, and exact catalogue order blocks")
