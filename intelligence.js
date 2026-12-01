@@ -231,6 +231,35 @@ document.addEventListener("click",event=>{
     return;
   }
 });
+async function renderFeatured(){
+ const target=el("featured-intelligence");
+ if(!target)return;
+ try{
+  const response=await fetch(base+"featured.json",{cache:"no-cache"});
+  if(!response.ok)throw Error("No featured source records");
+  const f=await response.json();
+  if(!Array.isArray(f.companyExamples)||!Array.isArray(f.productCodeExamples))return;
+  const cs=f.companyExamples.slice(0,4).map(c=>
+    '<button class="int-featured" data-int-company="'+esc(c.id)+'"><span class="eyebrow">Manufacturer · FEI '+esc(c.fei)+'</span>'+
+    '<h3>'+esc(c.name)+'</h3><div class="metric">'+num(c.count)+'</div>'+
+    '<p>FDA product-line records · '+num(c.productCodeCount)+' observed product codes</p>'+
+    '<p>Top observed code: '+esc(c.topCodes?.[0]?.code||"No code")+'</p></button>').join("");
+  const ps=f.productCodeExamples.slice(0,4).map(p=>
+    '<button class="int-featured" data-int-product="'+esc(p.code)+'"><span class="eyebrow">FDA product code · '+esc(p.code)+'</span>'+
+    '<h3>'+esc(p.description)+'</h3><div class="metric">'+num(p.count)+'</div>'+
+    '<p>FDA product-line records · '+num(p.companyCount)+' reported manufacturer identities</p>'+
+    '<p>FDA commodity category, not a specific NDC product</p></button>').join("");
+  target.innerHTML='<div class="int-featured-title"><div><h2>Company and product intelligence</h2>'+
+    '<p>Real FDA observations from the complete verified archive — select a card for full-source evidence</p></div>'+
+    '<span class="int-tag">Observed source links</span></div>'+
+    '<div class="int-featured-grid">'+cs+'</div>'+
+    '<div class="int-featured-title" style="margin-top:20px"><div><h2>FDA product-code spotlights</h2>'+
+    '<p>Source classifications, not specific branded drugs or HTS codes</p></div></div>'+
+    '<div class="int-featured-grid">'+ps+'</div>';
+ }catch(e){target.innerHTML="";}
+}
+renderFeatured();
+
 window.addEventListener("hashchange",route);
 if(location.hash.startsWith("#/company")||location.hash.startsWith("#/product"))route();
 })();
