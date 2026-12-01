@@ -58,6 +58,7 @@ jobs:
         run: |
           node scripts/test_dashboard_filters.cjs
           node scripts/test_feature_ui.cjs
+          node scripts/test_tariff_layout.cjs
       - name: Archive desktop, atlas, company, product and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
