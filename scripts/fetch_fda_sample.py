@@ -115,7 +115,7 @@ def main():
        "sampling":"Source-order first 2,000 qualifying unique product rows from initial compressed range. NOT representative.",
        "limitations":"Do not interpret shares/counts as U.S. monthly totals or as Section 232 tariff/dual-use exposure. FDA MPro status is not equivalent to legal admission."
     }
-    output=pathlib.Path("data/fda_imports.json")
+    output=pathlib.Path("data/fda_partial_sample.json")
     output.parent.mkdir(exist_ok=True)
     output.write_text(json.dumps({"metadata":metadata,"rows":rows},ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     print(json.dumps(metadata,indent=2),flush=True)
