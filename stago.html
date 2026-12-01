@@ -74,7 +74,7 @@ function baseGeo(data){
     const selected=!!filterCountry&&filterCountry===f.properties?.code;
     return {color:selected?"#a95e44":"#b9c9c6",weight:selected?2.5:.7,
       fillColor:selected?"#b7765b":c?"#528985":"#edf2f0",
-      fillOpacity:selected?.82:c?.72:.42};
+      fillOpacity:selected ? 0.82 : c ? 0.72 : 0.42};
   },onEachFeature:(f,l)=>{
     const key=f.properties?.code;
     l.bindTooltip(esc(f.properties?.name||key)+": "+(counts[key]||0)+" source-linked address(es)");
@@ -84,7 +84,7 @@ function baseGeo(data){
 }
 function rowFilter(f){
  return (!filterCountry||f.country===filterCountry)
-   && (!$("type").value||($("type").value==="seed"?!(!f.fei):!f.fei))
+   && (!$("type").value||($("type").value==="seed" ? Boolean(f.fei) : !f.fei))
    && (!($("search").value.trim())||[f.name,f.address,f.fei,f.roles?.join(" "),f.country].join(" ").toLowerCase().includes($("search").value.trim().toLowerCase()));
 }
 function redraw(){
