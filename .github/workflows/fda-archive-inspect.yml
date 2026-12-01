@@ -1,0 +1,16 @@
+name: Inspect FDA official monthly ZIP archive
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/fda_zip_range.py
+      - .github/workflows/fda-archive-inspect.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/fda_zip_range.py --year 2026 --month 10
