@@ -14,7 +14,7 @@ html=(root/"index.html").read_text(encoding="utf-8")
 for required in ("ILLUSTRATIVE DATA","No FDA records loaded","Shipment explorer","FDA final disposition mix","No legal, tariff","fileInput"):
     assert required in html, required
 assert html.count("<script>")==1
-assert html.count("</script>")==3  # original inline script and two external profile/tariff modules
+assert html.count("</script>")==5  # inline app + Leaflet + intelligence + synchronized dashboard + tariff modules
 assert 'src="intelligence.js"' in html and 'src="tariff.js"' in html
 if shutil.which("node"):
     with tempfile.NamedTemporaryFile(mode="w",suffix=".js",encoding="utf-8",delete=False) as js_file:
