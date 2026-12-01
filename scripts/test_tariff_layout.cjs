@@ -33,7 +33,7 @@ async function main(){
     verify:rect(".tariff-confirm"),
     action:rect("#tariff-check"),
     statCount:document.querySelectorAll(".tariff-stat-grid>.tariff-stat").length,
-    sourceCards:[...document.querySelectorAll(".tariff-sourcegrid>.sourcecard")].map(x=>({x:x.getBoundingClientRect().x,y:x.getBoundingClientRect().y,width:x.getBoundingClientRect().width,height:x.getBoundingClientRect().height})),
+    sourceCards:[...document.querySelectorAll(".tariff-sourcegrid>.sourcecard")].map(x=>({x:x.getBoundingClientRect().x,y:x.getBoundingClientRect().y,width:x.getBoundingClientRect().width,height:x.getBoundingClientRect().height,bottom:x.getBoundingClientRect().bottom})),
     gridColumns:getComputedStyle(document.querySelector(".tariff-field-grid")).gridTemplateColumns.split(" ").filter(Boolean).length,
     sourceGridColumns:getComputedStyle(document.querySelector(".tariff-sourcegrid")).gridTemplateColumns.split(" ").filter(Boolean).length,
     fieldInputSizes:[...document.querySelectorAll(".tariff-field-grid input,.tariff-field-grid select")].map(x=>({width:x.getBoundingClientRect().width,parent:x.parentElement.getBoundingClientRect().width})),
