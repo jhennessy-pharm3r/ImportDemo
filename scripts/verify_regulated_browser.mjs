@@ -18,7 +18,7 @@ try {
   assert.match(heading,/Regulated materials overview/i);
   const counts = await page.locator(".stat b").allInnerTexts();
   assert.ok(counts.some(x=>/[0-9]/.test(x)),"No verified counts in overview");
-  const map = page.locator("#countryMap .leaflet-pane");
+  const map = page.locator("#countryMap .leaflet-map-pane").first();
   await map.waitFor({timeout:20000});
   await page.screenshot({path:out+"/overview-desktop.png",fullPage:true});
   findings.push({view:"overview",kpis:counts,has_map:true});
