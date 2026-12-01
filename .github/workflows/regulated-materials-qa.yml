@@ -1,0 +1,70 @@
+name: Staged production browser QA
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'regulated-materials.*'
+      - 'regulated-relationships.js'
+      - 'site-assets.json'
+      - 'data/regulated/**'
+      - 'scripts/verify_regulated_browser.mjs'
+      - '.github/workflows/regulated-materials-qa.yml'
+  push:
+    branches: [feature/importdemo-production-readiness]
+    paths:
+      - '.github/workflows/regulated-materials-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source records and stage reviewed public assets
+        run: |
+          python scripts/verify_regulated_materials.py
+          node scripts/test_regulated_relationships.cjs
+          python scripts/stage_site.py --output "$RUNNER_TEMP/importdemo-site"
+          node --check regulated-materials.js
+          node --check scripts/verify_regulated_browser.mjs
+      - name: Install browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve only staged production assets
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/importdemo-site" >/tmp/importdemo-server.log 2>&1 &
+          for n in $(seq 1 25); do
+            if curl -fsS http://127.0.0.1:8765/regulated-materials.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Regulated materials ten-view QA, exports, cross-filters and responsive screenshots
+        env:
+          DEMO_BASE_URL: http://127.0.0.1:8765/
+        run: node scripts/verify_regulated_browser.mjs
+      - name: Existing company, product, import and tariff browser regressions
+        if: always()
+        run: |
+          node scripts/test_registry_tariff.cjs
+          node scripts/test_feature_ui.cjs
+          node scripts/test_dashboard_filters.cjs
+          node scripts/test_tariff_layout.cjs
+      - name: Upload measured screenshots and verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: staged-production-browser-qa
+          path: |
+            qa-regulated-materials/
+            screenshots/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Server diagnostics
+        if: failure()
+        run: tail -n 80 /tmp/importdemo-server.log || true

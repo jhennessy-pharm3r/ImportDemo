@@ -495,7 +495,7 @@
     const entry=views[state.tab];heading(entry[0],entry[1]);
     for(const el of document.querySelectorAll("[data-tab]"))el.classList.toggle("active",el.dataset.tab===state.tab);
     state.page=state.page||0;
-    $("tab-view").innerHTML=entry[2]();
+    $("tab-view").innerHTML=entry[2]()+regulatoryCards(state.tab);
     if($("countryMap")) mapRenderHandle=setTimeout(()=>{mapRenderHandle=null;renderMap();},40);
   }
   function renderMap(){

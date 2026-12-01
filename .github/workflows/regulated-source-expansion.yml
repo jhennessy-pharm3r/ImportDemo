@@ -1,0 +1,44 @@
+name: Original-source expansion audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/importdemo-production-readiness]
+    paths:
+      - '.github/workflows/regulated-source-expansion.yml'
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf==1.26.6
+      - name: Download, hash and audit source documents
+        run: python scripts/audit_regulated_source_expansion.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-source-expansion-audit
+          path: reports/regulated/source-expansion/
+          retention-days: 30
+      - name: Commit measured source audit and candidate records (not published)
+        run: |
+          test -f reports/regulated/source-expansion/manifest.json
+          git config user.name 'Pharm3r evidence audit'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/regulated/source-expansion
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: measured official source expansion results and candidate catalogues'
+          for attempt in $(seq 1 10); do
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
