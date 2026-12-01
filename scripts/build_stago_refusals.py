@@ -46,8 +46,8 @@ def columns(headers):
         wanted=set(keys)
         return next((h for h in headers if normalkey(h) in wanted),None)
     return {
-      "manufacturer_fei":one("MANUFACTURERFEI","MANUFACTURERFEINUMBER","MFRFEI","MFRFEINUMBER","FEINUMBER"),
-      "manufacturer_name":one("MANUFACTURERNAME","MFRNAME","MANUFACTURERLEGALNAME","FIRMNAME"),
+      "manufacturer_fei":one("MANUFACTURERFEI","MANUFACTURERFEINUMBER","MFRFEI","MFRFEINUMBER","FEINUMBER","MFGFIRMFEINUM","MFGFIRMFEINUMBER"),
+      "manufacturer_name":one("MANUFACTURERNAME","MFRNAME","MANUFACTURERLEGALNAME","FIRMNAME","LGLNAME"),
       "shipper_name":one("SHIPPERNAME","SHIPPERLEGALNAME"),
       "importer_name":one("IMPORTERNAME","IMPORTERLEGALNAME"),
       "entry_number":one("ENTRYNUM","ENTRYNUMBER","ENTRYNUMBR"),
@@ -56,6 +56,8 @@ def columns(headers):
       "line_suffix":one("LINESFXID","LINESUFFIXID"),
       "refusal_date":one("REFUSALDATE","DATEOFREFUSAL","REFUSALDT","REFDATE"),
       "product_code":one("PRODUCTCODE"),
+      "product_description":one("PRDCTCODEDESCTEXT","PRODUCTCODEDESCRIPTION","PRODUCTDESCRIPTION"),
+      "refusal_charges":one("REFUSALCHARGES","CHARGES"),
       "reported_country":one("ISOCNTRYCODE","MANUFACTURERCOUNTRY","COUNTRYCODE")}
 def download(url,file):
     request=urllib.request.Request(url,headers={"User-Agent":"Pharm3r Stago FDA refusal source research/1.0","Accept":"application/zip,*/*"})
@@ -87,8 +89,11 @@ def process(key,output,identities):
                     if entry.file_size<1:continue
                     r={"filename":entry.filename,"source_rows":0,"matched_lines":0,"zip_member_crc32":f"{entry.CRC:08x}"}
                     with archive.open(entry) as binary:
+                        csv.field_size_limit(16*1024*1024)
                         reader=csv.DictReader(io.TextIOWrapper(binary,encoding="utf-8-sig",errors="replace",newline=""))
                         cols=columns(reader.fieldnames or [])
+                        r["fieldnames"]=reader.fieldnames
+                        r["column_mapping"]=cols
                         if not cols["manufacturer_fei"] and not cols["manufacturer_name"]:
                             raise ValueError("Missing manufacturer identity columns in "+entry.filename+": "+str(reader.fieldnames))
                         r["fieldnames"]=reader.fieldnames
@@ -112,7 +117,7 @@ def process(key,output,identities):
                                    "reported_manufacturer_fei":fei or None,
                                    "source_record":row},ensure_ascii=False,separators=(",",":"))+"\n")
                     result["members"].append(r)
-        except (urllib.error.URLError,zipfile.BadZipFile,ValueError,OSError) as e:
+        except (urllib.error.URLError,zipfile.BadZipFile,ValueError,OSError,csv.Error) as e:
             # Blockers are recorded; don't call a failed source "zero refusals".
             result["source_status"]="blocked"
             result["error"]=type(e).__name__+": "+str(e)[:320]
