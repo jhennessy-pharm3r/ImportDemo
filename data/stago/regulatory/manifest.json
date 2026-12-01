@@ -1,0 +1,154 @@
+{
+  "generated_at": "2026-12-01T15:44:17.827960+00:00",
+  "source_manifest": "https://api.fda.gov/download.json",
+  "source_manifest_last_updated": "2026-12-01",
+  "sources": {
+    "registrationlisting": {
+      "source_export_date": "2026-11-30",
+      "total_records_scanned": 339587,
+      "matched_rows": 288,
+      "parts": [
+        {
+          "file": "https://download.open.fda.gov/device/registrationlisting/device-registrationlisting-0001-of-0002.json.zip",
+          "zip_sha256": "91de2bac779b32121b6e01abf990efc600a26686402b6b1809df259775ca56d4",
+          "zip_bytes": 64211491,
+          "source_records": 250000,
+          "matched": 220,
+          "expected_records": 250000
+        },
+        {
+          "file": "https://download.open.fda.gov/device/registrationlisting/device-registrationlisting-0002-of-0002.json.zip",
+          "zip_sha256": "906cd375cc834dd5fdfff135f053d4091401c0979c90b18fd0f2a318596f2754",
+          "zip_bytes": 23002977,
+          "source_records": 89587,
+          "matched": 68,
+          "expected_records": 89587
+        }
+      ]
+    },
+    "510k": {
+      "source_export_date": "2026-11-30",
+      "total_records_scanned": 176830,
+      "matched_rows": 35,
+      "parts": [
+        {
+          "file": "https://download.open.fda.gov/device/510k/device-510k-0001-of-0001.json.zip",
+          "zip_sha256": "7ec5bccfe428ccd15aa6ae25b6381127955d6a1a52a152472152a6eb30cbda7b",
+          "zip_bytes": 249905245,
+          "source_records": 176830,
+          "matched": 35,
+          "expected_records": 176830
+        }
+      ]
+    },
+    "pma": {
+      "source_export_date": "2026-11-30",
+      "total_records_scanned": 57592,
+      "matched_rows": 0,
+      "parts": [
+        {
+          "file": "https://download.open.fda.gov/device/pma/device-pma-0001-of-0001.json.zip",
+          "zip_sha256": "7db923f11c05927eb2ce5317a6d2b2fa2c456bf50a32c7029059ecc03a004e43",
+          "zip_bytes": 22312538,
+          "source_records": 57592,
+          "matched": 0,
+          "expected_records": 57592
+        }
+      ]
+    },
+    "recall": {
+      "source_export_date": "2026-11-30",
+      "total_records_scanned": 59908,
+      "matched_rows": 43,
+      "parts": [
+        {
+          "file": "https://download.open.fda.gov/device/recall/device-recall-0001-of-0001.json.zip",
+          "zip_sha256": "e11e19a0246928fcd870eab61a3f34264010bdaa8dc104cb753ce7fd647d7c0f",
+          "zip_bytes": 290674611,
+          "source_records": 59908,
+          "matched": 43,
+          "expected_records": 59908
+        }
+      ]
+    },
+    "enforcement": {
+      "source_export_date": "2026-11-30",
+      "total_records_scanned": 40665,
+      "matched_rows": 27,
+      "parts": [
+        {
+          "file": "https://download.open.fda.gov/device/enforcement/device-enforcement-0001-of-0001.json.zip",
+          "zip_sha256": "6ae2e6ea03641dac9e3ca08c3d8113c81bbb5ae804326b95109e7b52524f7f82",
+          "zip_bytes": 96228839,
+          "source_records": 40665,
+          "matched": 27,
+          "expected_records": 40665
+        }
+      ]
+    },
+    "classification": {
+      "source_export_date": "2026-11-30",
+      "total_records_scanned": 7106,
+      "matched_rows": 38,
+      "parts": [
+        {
+          "file": "https://download.open.fda.gov/device/classification/device-classification-0001-of-0001.json.zip",
+          "zip_sha256": "12c85523006f05a424bc54a1af9905b6a521cf498df3a81007c0232ebf34d7a5",
+          "zip_bytes": 3281836,
+          "source_records": 7106,
+          "matched": 38,
+          "expected_records": 7106
+        }
+      ]
+    }
+  },
+  "possible_new_feis": [],
+  "limitations": [
+    "FEI and establishment names are direct source data, not verified ownership",
+    "A current FDA registration snapshot does not preserve every historical registration state",
+    "510k/PMA are matched only by direct applicant, never by harmonized openfda FEI arrays",
+    "FDA product codes in matched listings may have other unrelated manufacturers",
+    "A recall by a firm is not automatically attributable to every factory under that firm",
+    "Device listings and clearances do not establish imports or customs tariff classifications"
+  ],
+  "matched_device_codes": [
+    "DAP",
+    "DBL",
+    "DBT",
+    "DDX",
+    "GFO",
+    "GGC",
+    "GGN",
+    "GGP",
+    "GGW",
+    "GHH",
+    "GHR",
+    "GIR",
+    "GIT",
+    "GIZ",
+    "GJA",
+    "GJS",
+    "GJT",
+    "GKP",
+    "JBN",
+    "JBQ",
+    "JBX",
+    "JCG",
+    "JCO",
+    "JIS",
+    "JIT",
+    "JIX",
+    "JJX",
+    "JLA",
+    "JOX",
+    "JPA",
+    "JQP",
+    "KFF",
+    "KQJ",
+    "LCO",
+    "OHQ",
+    "OTR",
+    "PPM",
+    "QFR"
+  ]
+}

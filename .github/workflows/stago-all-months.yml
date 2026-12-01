@@ -1,0 +1,127 @@
+name: Stago complete historical FDA shipment extraction - all 130 monthly archives
+on:
+  push:
+    branches: [feature/stago-all-products-fei-scope]
+    paths:
+      - .github/workflows/stago-all-months.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      months: ${{ steps.matrix.outputs.months }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate 130 official FDA archive periods
+        id: matrix
+        run: |
+          python - <<'PY'
+          import json,os
+          d=json.load(open('data/stago/archive_availability.json'))
+          p=d['periods']
+          assert len(p)==d['count']==130
+          assert p[0]=='2016-01' and p[-1]=='2026-10'
+          m=[{'year':int(x[:4]),'month':int(x[5:7])} for x in p]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('months='+json.dumps(m,separators=(',',':'))+'\n')
+          print('All verified official FDA monthly archive periods:',len(p))
+          PY
+  extract:
+    needs: discover
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include: ${{ fromJSON(needs.discover.outputs.months) }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stream all FDA industry codes and verify official source ZIP members
+        run: |
+          python -u scripts/build_stago_historical.py --year ${{ matrix.year } --month ${{ matrix.month } --out month-evidence
+      - name: Require full row, CRC-32 and original source hash reconciliation
+        run: |
+          python - <<'PY'
+          import json,pathlib,hashlib
+          files=list(pathlib.Path('month-evidence').glob('*.json'))
+          assert len(files)==1
+          d=json.loads(files[0].read_text())
+          p=d['source_members']
+          assert p and all(x['crcValidated'] for x in p)
+          assert d['counts']['source_rows_scanned']==sum(x['rows_scanned'] for x in p)
+          assert d['counts'].get('confirmed_manufacturer_fei',0)==sum(x['confirmed_fei'] for x in p)
+          f=pathlib.Path('month-evidence')/d['raw_record_file']
+          assert f.is_file()
+          assert hashlib.sha256(f.read_bytes()).hexdigest()==d['raw_record_sha256']
+          print('VERIFIED',d['month'],d['counts'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stago-month-${{ matrix.year }-${{ matrix.month }
+          path: month-evidence/
+          retention-days: 14
+          if-no-files-found: error
+  publish:
+    needs: [discover,extract]
+    if: always() && needs.discover.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: stago-month-*
+          path: received
+          merge-multiple: true
+      - name: Validate downloaded month evidence and record missing periods
+        run: |
+          python - <<'PY'
+          import gzip,hashlib,json,pathlib,shutil
+          periods=json.load(open('data/stago/archive_availability.json'))['periods']
+          folder=pathlib.Path('received')
+          destination=pathlib.Path('data/stago/historical')
+          destination.mkdir(parents=True,exist_ok=True)
+          covered={}
+          totals={'source_rows_scanned':0,'confirmed_manufacturer_fei':0,'manufacturer_name_review':0,'filer_name_review':0}
+          for month in periods:
+              source=folder/(month+'.json')
+              if not source.is_file():continue
+              data=json.loads(source.read_text(encoding='utf-8'))
+              assert data['month']==month
+              raw=folder/data['raw_record_file']
+              assert raw.is_file()
+              assert hashlib.sha256(raw.read_bytes()).hexdigest()==data['raw_record_sha256']
+              packed=destination/(month+'.jsonl.gz')
+              with raw.open('rb') as input,packed.open('wb') as output:
+                  with gzip.GzipFile(filename='',mode='wb',fileobj=output,mtime=0,compresslevel=6) as compressed:
+                      shutil.copyfileobj(input,compressed)
+              data['compressed_rows_file']=packed.name
+              data['compressed_rows_sha256']=hashlib.sha256(packed.read_bytes()).hexdigest()
+              data['publication_status']='verified original FDA source; name-only matches not asserted as corporate identities'
+              (destination/(month+'.json')).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+              covered[month]=data['counts']
+              for k in totals:totals[k]+=data['counts'].get(k,0)
+          summary={'required_periods':periods,'required_month_count':len(periods),
+                   'verified_month_count':len(covered),'verified_months':sorted(covered),
+                   'missing_or_failed_months':[p for p in periods if p not in covered],
+                   'partial':len(covered)!=len(periods),
+                   'aggregate_source_rows':totals,
+                   'limitations':'FDA entry/DOC/product lines are not unique customs shipments, customs origin, or 10-digit HTSUS codes'}
+          (destination/'coverage.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
+          print('RECONCILED',len(covered),'/',len(periods),'months','MISSING',len(summary['missing_or_failed_months']))
+          print('SOURCE COUNTS',totals)
+          PY
+      - name: Push source-verified Stago historical data to feature branch
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/stago/historical/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: verified full-history FDA Stago all-industry import evidence'
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

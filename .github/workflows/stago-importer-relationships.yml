@@ -1,0 +1,48 @@
+name: Ingest official FDA Stago manufacturer-importer relationships
+on:
+  push:
+    branches: [feature/stago-all-products-fei-scope]
+    paths:
+      - scripts/build_stago_importer_relationships.py
+      - .github/workflows/stago-importer-relationships.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  importer-declarations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check all relationship ingestion code
+        run: python -m py_compile scripts/build_stago_importer_relationships.py
+      - name: Download exact official FDA registration and importer ZIPs
+        run: python -u scripts/build_stago_importer_relationships.py
+      - name: Source audit and type-specific relationship checks
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open('data/stago/importer_relationships/relationships.json'))
+          assert d['matched_registration_keys']>=1
+          assert len(d['source_manifest'])==4
+          assert d['relationship_rows']==sum(len(x) for x in d['relationships'].values())
+          assert all(len(s['sha256'])==64 and s['rows_processed']>0 for s in d['source_manifest'].values())
+          assert all(r.get('manufacturer_fei') for rows in d['relationships'].values() for r in rows)
+          assert all('import_shipment_confirmed' not in r for rows in d['relationships'].values() for r in rows)
+          print('VALIDATED source files:',len(d['source_manifest']),'declared importer relationships:',d['relationship_rows'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stago-fda-manufacturer-importer-source-relationships
+          path: data/stago/importer_relationships/
+          retention-days: 30
+      - name: Commit only verified FDA public relations into Stago feature branch
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/stago/importer_relationships
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: FDA source-verified Stago manufacturer-to-importer declarations'
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

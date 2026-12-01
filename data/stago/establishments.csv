@@ -1,0 +1,10 @@
+establishment_name,fei,address,device_registrations,inspections,inspections_483,recalls,import_refusal_percentage,regulatory_risk,relationship
+"Diagnostica Stago, Inc.",2245451,"5 Century Dr, Parsippany, NJ 07054, USA",117,2,1,13,,3,seed
+"Hemosonics, Llc (Sc)",3014240198,"4020 Stirrup Creek Dr UNIT 105, Durham, NC 27703, USA",3,1,1,,,0,seed
+"Dsrv, Inc.",3004737529,"330 Waterloo Valley Rd #200, Budd Lake, NJ 07828, USA",9,1,,,,0,seed
+"Diagnostica Stago - Franconville",3002806856,"2 Rue Pierre Fossati, 95130 Franconville, France",,1,,,,0,seed
+"Diagnostica Stago - Gennevilliers",3001573851,"125 Av. Louis Roche, 92230 Gennevilliers, France",11,1,,,,0,seed
+"Tcoag Deutschland Gmbh",3003943960,"Lehbrinksweg 59, 32657 Lemgo, Germany",4,1,,,,0,seed
+"Tcoag Ireland Limited",3009022753,"Southern Cross Rd, Bray, Co. Wicklow, Ireland",,,,,0.1%,0,seed
+"Diagnostica Stago - Taverny",3003565434,"23-29 Rue Constantin Pecqueur, 95150 Taverny, France",114,,,,,,seed
+"Tcoag Ireland Limited",3008386529,"Industrial Development Agency Business Park, Southern Cross Rd, Irishtown, Bray, Co. Wicklow, Ireland",28,,,,,,seed

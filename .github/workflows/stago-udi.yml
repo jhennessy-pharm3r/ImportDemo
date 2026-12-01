@@ -1,0 +1,47 @@
+name: Enrich Stago products from official FDA UDI labeler records
+on:
+  push:
+    branches: [feature/stago-all-products-fei-scope]
+    paths:
+      - scripts/build_stago_udi.py
+      - .github/workflows/stago-udi.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  udi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm extraction syntax
+        run: python -m py_compile scripts/build_stago_udi.py
+      - name: Query FDA source and retain response SHA-256 provenance
+        run: python -u scripts/build_stago_udi.py --out data/stago/udi
+      - name: Validate unique UDI identity, sources, and classification safeguards
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open('data/stago/udi/catalogue.json'))
+          assert d['matched_distinct_record_keys']==len(d['records'])
+          assert len(d['sources'])==8
+          assert all(r['import_shipment_confirmed'] is False for r in d['records'])
+          assert all(r['record_source']=='FDA openFDA UDI labeler registration' for r in d['records'])
+          assert d['source_rows_returned_including_query_overlap']>=len(d['records'])
+          print('UDI verified candidate devices:',len(d['records']))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stago-verified-FDA-UDI-product-catalogue
+          path: data/stago/udi/
+          retention-days: 30
+      - name: Commit FDA product catalogue on Stago development branch only
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/stago/udi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: verified Stago-labeler FDA UDI product catalogue'
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

@@ -1,0 +1,122 @@
+{
+  "month": "2026-10",
+  "official_archive_url": "https://datadashboard.fda.gov/content/sdata/Shipment-Details-2026-10.zip",
+  "manifest_title": "Shipment-Details-2026-10.zip",
+  "archive_bytes": 649341353,
+  "processed_at_utc": "2026-12-01T15:53:57.807201+00:00",
+  "source_members": [
+    {
+      "member": "WEEK-43.csv",
+      "archiveMember": "WEEK-43.csv",
+      "sourceMemberCompressedSha256": "db68a434ab7544fec7a6eee2e9eb27fca50631d37e4e08411098060ea948e671",
+      "sourceMemberUncompressedSha256": "baa76f923eb611ce1d81876472e7324c9062250bc1dc15f4021fd92c40643917",
+      "compressedBytes": 162484561,
+      "decompressedBytes": 1344837805,
+      "sourceMemberCrc32": "30d033b2",
+      "crcValidated": true,
+      "httpContentRange": "bytes 73-162484633/649341353",
+      "rows_scanned": 3245513,
+      "confirmed_fei": 5,
+      "name_or_filer_review": 0
+    },
+    {
+      "member": "WEEK-40.csv",
+      "archiveMember": "WEEK-40.csv",
+      "sourceMemberCompressedSha256": "9fb4fc1c8fd2742205d376b69ec1de188238099b8edb909a893b033a261865b9",
+      "sourceMemberUncompressedSha256": "7cfefa775063f80df5928d880dd1967600e66dee655f00b2ca25d55a9e59283d",
+      "compressedBytes": 154304435,
+      "decompressedBytes": 1287627294,
+      "sourceMemberCrc32": "8c303cd3",
+      "crcValidated": true,
+      "httpContentRange": "bytes 162484723-316789157/649341353",
+      "rows_scanned": 3109538,
+      "confirmed_fei": 7,
+      "name_or_filer_review": 0
+    },
+    {
+      "member": "WEEK-41.csv",
+      "archiveMember": "WEEK-41.csv",
+      "sourceMemberCompressedSha256": "9a9805525747e94b50aef36142ecfece80fc4ddc37ece6e801abfec519a6a714",
+      "sourceMemberUncompressedSha256": "dec0aadbe6744ebd1d649c0d83a6e6b940f6072516d8ff3f519cf7b7dcfd49b1",
+      "compressedBytes": 164746266,
+      "decompressedBytes": 1326300186,
+      "sourceMemberCrc32": "04ec302e",
+      "crcValidated": true,
+      "httpContentRange": "bytes 316789247-481535512/649341353",
+      "rows_scanned": 3205535,
+      "confirmed_fei": 6,
+      "name_or_filer_review": 0
+    },
+    {
+      "member": "WEEK-42.csv",
+      "archiveMember": "WEEK-42.csv",
+      "sourceMemberCompressedSha256": "4fe4f90fd1a57f385a1af1bbfa00f476da58f7821c7ccafd31af4cfeb31514aa",
+      "sourceMemberUncompressedSha256": "abfef53cf524ad29691a29b40f8ea2c056be18191e357a8d04670826cfe91ba2",
+      "compressedBytes": 167805389,
+      "decompressedBytes": 1383116994,
+      "sourceMemberCrc32": "f811bac5",
+      "crcValidated": true,
+      "httpContentRange": "bytes 481535602-649340990/649341353",
+      "rows_scanned": 3322712,
+      "confirmed_fei": 23,
+      "name_or_filer_review": 1
+    }
+  ],
+  "counts": {
+    "source_rows_scanned": 12883298,
+    "confirmed_manufacturer_fei": 41,
+    "total_matched_and_review_rows": 42,
+    "manufacturer_name_review": 1
+  },
+  "by_manufacturer_fei": {
+    "3003565434": 26,
+    "3009022753": 10,
+    "3002519602": 1,
+    "3001573851": 4,
+    "3014240198": 1
+  },
+  "by_manufacturer_name": {
+    "Diagnostica Stago - Taverny Site": 26,
+    "Tcoag Ireland Limited": 10,
+    "Biocytex Biotechnology": 1,
+    "Diagnostica Stago": 4,
+    "HEMOSONICS LLC": 1
+  },
+  "by_fda_product_code": {
+    "81OTQ": 9,
+    "81DAP": 2,
+    "81GJS": 5,
+    "88PPM": 6,
+    "75JLA": 2,
+    "81GGP": 2,
+    "81GIR": 1,
+    "82DBL": 1,
+    "81KFF": 3,
+    "81KQJ": 1,
+    "81GGW": 1,
+    "81GGN": 4,
+    "81JPA": 4,
+    "81QFR": 1
+  },
+  "by_reported_origin": {
+    "FR": 31,
+    "IE": 10,
+    "US": 1
+  },
+  "by_fda_disposition": {
+    "OASIS MPro Issued": 21,
+    "MPro Issued": 20,
+    "Released": 1
+  },
+  "raw_record_file": "2026-10.jsonl",
+  "raw_record_sha256": "12a8f5a8c71e5997d7195cf5efbb00fc95b617377cc908b17f1775e3c757b9ff",
+  "limitations": [
+    "FDA manufacturer FEI is a declared manufacturer, not the importer of record",
+    "Filer is a document filer, not necessarily importer",
+    "Name-only results require human review",
+    "FDA codes and country of origin are not legal customs classification or duty"
+  ],
+  "compressed_rows_file": "2026-10.jsonl.gz",
+  "compressed_rows_sha256": "10c125b751fa423bfb571e339681c2dab8c2ee290fb8cd3c86fe763b4b3ec005",
+  "publication_status": "verified source data; candidate matches are unconfirmed"
+}

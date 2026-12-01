@@ -1,0 +1,55 @@
+name: Stago 2002-present FDA official import refusal historical evidence
+on:
+  push:
+    branches: [feature/stago-all-products-fei-scope]
+    paths:
+      - scripts/build_stago_refusals.py
+      - data/stago/facility_registry.json
+      - .github/workflows/stago-refusals.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refusals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and FEI lookup integrity
+        run: |
+          python -m py_compile scripts/build_stago_refusals.py
+          python scripts/verify_stago_registry.py
+      - name: Download all official FDA import refusal ZIPs back to 2002
+        run: python -u scripts/build_stago_refusals.py --out stage-refusals
+      - name: Reconcile source lines and matched evidence by archive
+        run: |
+          python - <<'PY'
+          import json,pathlib,hashlib
+          folder=pathlib.Path("stage-refusals")
+          manifest=json.loads((folder/"manifest.json").read_text(encoding="utf-8"))
+          assert manifest["verified_groups"]>0,"No source archive validated"
+          for item in manifest["records"]:
+              if item["source_status"]!="verified":
+                  print("SOURCE BLOCKED",item["archive_group"],item.get("error",""))
+                  continue
+              assert item["source_rows"]==sum(x["source_rows"] for x in item["members"])
+              assert item["matched_lines"]==sum(x["matched_lines"] for x in item["members"])
+              assert len(item["source_zip_sha256"])==64
+              stream=folder/(item["archive_group"]+".jsonl")
+              assert stream.exists()
+              assert hashlib.sha256(stream.read_bytes()).hexdigest()==item["matched_rows_sha256"]
+              print("VERIFIED",item["archive_group"],item["source_rows"],"source lines,",
+                    item["matched_lines"],"Stago candidates")
+          PY
+      - name: Publish validated records and blockers to source branch
+        run: |
+          mkdir -p data/stago/refusals
+          cp -a stage-refusals/. data/stago/refusals/
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/stago/refusals/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: independently verified Stago FDA refusal archives since 2002'
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
