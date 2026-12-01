@@ -34,7 +34,7 @@ Never collapse FEI identities sharing an address. Legal ownership is time-bounde
 | `data/stago/udi/catalogue.json` | `public_device_record_key`/primary DI | 162 FDA labeler UDI identifiers, may overlap catalogue refs |
 | `data/stago/catalogues/product_master.json` | US catalogue reference (current latest edition) | 129 extracted unique REF codes from 2024/25 PDFs; PDF pages and source SHA, not full worldwide product set |
 | `data/stago/sds/index.json` | `source list id + reference + kit name` | 118 dated entries; 73 unique REF codes in two original Stago-hosted lists; full SDS files not yet ingested |
-| `data/regulated/materials_reference.json` | `material.id` | 12 research reference materials/candidate species; **not** 12 ingredients in Stago products |
+| `data/regulated/materials_reference.json` | `material.id` | 17 research reference materials and historical FDA kit-component references; **not** 17 ingredients in current Stago products |
 | `data/regulated/stago_product_material_evidence.json` | `evidence_id` | 8 curated product/material mentions, with role and evidence status; never generalize measured analyte as kit ingredient |
 | `data/regulated/stago_import_lines.json` | source archive + ZIP member + source row number | 188 direct manufacturer-FEI lines for 2016-01 and 2026-10; 9 separate name-only review rows |
 | `data/regulated/stago_fda_code_crosswalk.json` | original import-line evidence id + FEI + 3-char FDA device code | 98 FEI+device-code contextual overlaps; never confirmed SKU imports |
@@ -81,13 +81,14 @@ Every source runs through: official URL -> date/vintage -> download bytes -> ori
 ### Current limitations
 
 - No complete, validated manufacturer-specific import history for the intervening 128 months.
-- Historical FDA refusal import source and FDA importer-declaration source may need source-specific extraction fixes, run audit and backfills.
-- No original Stago individual IFU or SDS PDFs yet parsed into verified ingredient concentrations/CAS species.
+- Four of six FDA import refusal ZIP groups verified (2002–2006, 2007–2010, 2011–2013 and 2024–present), with 2 exact-FEI Stago-group refusal lines (2012 and 2026). The 2014–2018 and 2019–2023 official ZIP paths returned HTTP 404; they are missing coverage, never zero-refusal periods. No valid refusal percentage without same-period denominator.
+- Current FDA manufacturer-to-importer declarations are verified: 303 original relation rows deduplicated to four FEI→one importer business (Diagnostica Stago Inc.) pairs. These are not customs entry records.
+- Two dated manufacturer SDS index PDFs were downloaded and SHA-verified (118 source-list entries, 73 unique product references), but **zero individual SDS PDFs** have been validated for ingredient identity/concentration; absence of a kit in these lists does not prove its chemical safety.
 - No specific Stago product-to-shipment verified grade A or ingredient-to-shipment grade B links.
 - No company-specific 10-digit customs HTSUS classification, tariff amounts or product-specific DEA/APHIS/wildlife exemption/permit decisions.
-- No exhaustive international Stago product catalogue (129 current reference codes are only a parse of two US catalogue editions).
+- No exhaustive international Stago product catalogue (129 distinct reference codes are a cleaned parse of two US catalogue editions, with known 00594/00600 conflicts reconciled).
 - No full CITES trade/ESA/LEMIS wildlife records/USITC aggregate import value ingestion into the case study.
-- No completed independent visual browser QA screenshots or verified GitHub Pages deployment observed at this documentation revision.
+- Real desktop/mobile Playwright screenshots and interactive source QA are part of the feature-branch workflow, with source-invariant tests passing. Browser map lifecycle defects are under correction and a complete browser PASS/deployed Pages response has not yet been independently verified.
 
 ## Local and GitHub workflow rebuild
 
@@ -106,3 +107,19 @@ python -m http.server 8000
 ```
 
 Feature-branch workflows separately run source ingestion, use official source checksums and record evidence. The regulated materials QA workflow runs data validation, JS syntax and Playwright desktop/mobile checks. The `main` Pages workflow gates production deployment on source integrity and JavaScript syntax. Full 130-month ingestion uses a costly multi-run build and should be monitored for runner cost/quotas; do not quietly assume all months completed.
+
+
+## Additional official-source outcomes and current release gates
+
+The following independently source-traceable conclusions supplement the baseline graph. They do not justify a legal or customs compliance conclusion.
+
+- **Five additional historical source manufacturer FEI candidates**: 3005646812 (Thrombinoscope BV, NL), 3010833378 (Stago SAS, FR), 3009856291 (Stago Canada, CA), 1000174108 (Diagnostica Stago, FR) and 3002519602 (BioCytex Biotechnology, FR). These appear in nine name-review FDA import lines from 2016/2026. None matched the current FDA Registration.zip master FEI lookup. They are **not** counted in the ten individually identified baseline FEIs or 188 confirmed manufacturer-source lines. See `data/stago/facility_candidate_feis.json` and `data/stago/importer_relationships/candidate_fei_reconciliation.json`.
+- **Verified source import month completeness**: `data/stago/historical/coverage.json` explicitly reports January 2016 and October 2026 verified (16,197,749 FDA source product/document lines scanned; 188 FEI-confirmed, nine review) and the remaining **128 of 130** monthly archives unverified. The first file includes week 52 of 2015. Do not infer total 2016–2026 import activity from two months.
+- **Original FDA refusal source record evidence**: `data/stago/refusals/public_evidence.json` retains direct FDA July 2012 Taverny (FEI 3003565434, plasma coagulation control) and April 2026 Tcoag Ireland (FEI 3009022753, activated partial thromboplastin) refused lines with original archive URL, ZIP SHA256, entry/DOC/line and verbatim charge identifiers; no charge statutory interpretation or reported refusal percentages until independently verified.
+- **Official FDA premarket PDF original document audit**: `data/stago/fda_documents/manifest.json` records 28 of 34 original FDA 510(k) PDFs with independent K-number identity check and full original PDF SHA-256; six URLs/doc identities unresolved; seven contain candidate text keywords requiring analyst PDF inspection. These are not automatically formulas.
+- **2006 composition**: `data/regulated/stago_historical_fda_composition.json` documents original FDA K061805 Staclot dRVV subject-device reagent components Russell's viper venom, phospholipids, calcium, heparin inhibitor. This is historical family evidence, not proof for every 2025 commercial REF.
+- **2026 composition**: `data/regulated/stago_recent_fda_composition.json` documents original FDA K260214 STA Liquid Anti-Xa kit components synthetic chromogenic substrate (reagent 1) and bovine Factor Xa (reagent 2); heparin is the **measured patient-plasma analyte**, not an established kit ingredient. Original FDA PDF SHA is recorded; bovine processing/tissue and country are unknown and no APHIS permit conclusion is made.
+- **Relevant public source URLs and hashes** are in the individual `data/stago/` and `data/regulated/` outputs. `data/regulated/source_registry.json` is the central dated source coverage and blocker index.
+- **No verified SKU-specific U.S. import quantity, 10-digit HTSUS, customs value, or recognized DEA/APHIS/CITES violation** is asserted from these sources.
+
+The hosted preview source files are on main at `regulated-materials.html`, `stago.html` and ImportDemo `index.html`; screenshot/live Pages QA must pass before labeling release fully production/client-ready.
