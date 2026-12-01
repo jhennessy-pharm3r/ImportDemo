@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-12-01T16:33:57.290152+00:00",
+  "public_site": "https://jhennessy-pharm3r.github.io/ImportDemo/",
+  "check_type": "HTTP 200 and exact content SHA-256 comparison against checked-out main branch",
+  "expected_asset_count": 12,
+  "matching_asset_count": 12,
+  "attempts": [
+    {
+      "attempt": 1,
+      "checked_at_utc": "2026-12-01T16:33:56.871890+00:00",
+      "matched": 12,
+      "total": 12
+    }
+  ],
+  "assets": [
+    {
+      "path": "index.html",
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/index.html",
+      "local_sha256": "0c66d8689030f198517395eb9fbfdb40b0fe66d352804ce69836fc9e48a7a814",
+      "local_bytes": 55303,
+      "remote_sha256": "0c66d8689030f198517395eb9fbfdb40b0fe66d352804ce69836fc9e48a7a814",
+      "remote_bytes": 55303,
+      "http_status": 200,
+      "match": true
+    },
+    {
+      "path": "stago.html",
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/stago.html",
+      "local_sha256": "6e9707e8b6a4623ab2da4468879daa740a0ce8610eff6f1fb1ed18d1567c447d",
+      "local_bytes": 22547,
+      "remote_sha256": "6e9707e8b6a4623ab2da4468879daa740a0ce8610eff6f1fb1ed18d1567c447d",
+      "remote_bytes": 22547,
+      "http_status": 200,
+      "match": true
+    },
+    {
+      "path": "regulated-materials.html",
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.html",
+      "local_sha256": "f58a6b40e7defec00ad2c8df49f119eff90f5640c4d1dee53bc94da91f9b3712",
+      "local_bytes": 3969,
+      "remote_sha256": "f58a6b40e7defec00ad2c8df49f119eff90f5640c4d1dee53bc94da91f9b3712",
+      "remote_bytes": 3969,
+      "http_status": 200,
+      "match": true
+    },
+    {
+      "path": "regulated-materials.js",
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.js",
+      "local_sha256": "b9197f12d07f91f70a3d16de5bbbc4a1dafddc26aecf5bb5971f2f70bdc9c008",
+      "local_bytes": 51628,
+      "remote_sha256": "b9197f12d07f91f70a3d16de5bbbc4a1dafddc26aecf5bb5971f2f70bdc9c008",
+      "remote_bytes": 51628,
+      "http_status": 200,
+      "match": true
+    },
+    {
+      "path": "regulated-materials.css",
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.css",
+      "local_sha256": "019135d86e644625a4924f976094abfb7863f3409057abf49f71b3275df08bb6",
+      "local_bytes": 7422,
+      "remote_sha256": "019135d86e644625a4924f976094abfb7863f3409057abf49f71b3275df08bb6",
+      "remote_bytes": 7422,
+      "http_status": 200,
+      "match": true
+    },
+    {
+      "path": "data/stago/udi/catalogue.json",
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/stago/udi/catalogue.json",
+      "local_sha256": "b5452db01fd99db00983a2c53ffe9ac27e5d04d9ccfa1229e72232a523e69b0c",
+      "local_bytes": 182456,
+      "remote_sha256": "b5452db01fd99db00983a2c53ffe9ac27e5d04d9ccfa1229e72232a523e69b0c",
+      "remote_bytes": 182456,
+      "http_status": 200,
+      "match": true
+    },
+    {
+      "path": "data/stago/catalogues/product_master.json",
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/stago/catalogues/product_master.json",
+      "local_sha256": "05ea426dc1b8b35cef7375828a1a8d82e467470dab0e295a73ba7ca96b1a6d8d",
+      "local_bytes": 87287,
+      "remote_sha256": "05ea426dc1b8b35cef7375828a1a8d82e467470dab0e295a73ba7ca96b1a6d8d",
+      "remote_bytes": 87287,
+      "http_status": 200,
+      "match": true
+    },
+    {
+      "path": "data/stago/historical/coverage.json",
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/stago/historical/coverage.json",
+      "local_sha256": "fd8c6f63d309dcb48919bdd95d3247f23a9431efdefbe0fb5cd6ed380505becc",
+      "local_bytes": 7384,
+      "remote_sha256": "fd8c6f63d309dcb48919bdd95d3247f23a9431efdefbe0fb5cd6ed380505becc",
+      "remote_bytes": 7384,
+      "http_status": 200,
+      "match": true
+    },
+    {
+      "path": "data/stago/refusals/public_evidence.json",
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/stago/refusals/public_evidence.json",
+      "local_sha256": "9629577aa47bffba43f2005402cbf597564dc62adcb55e0486ea3f198e51c6e0",
+      "local_bytes": 3894,
+      "remote_sha256": "9629577aa47bffba43f2005402cbf597564dc62adcb55e0486ea3f198e51c6e0",
+      "remote_bytes": 3894,
+      "http_status": 200,
+      "match": true
+    },
+    {
+      "path": "data/regulated/source_registry.json",
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/source_registry.json",
+      "local_sha256": "899624e86da1a6b0825dcab546aa9ae590a36ca45ac6956290f1d2f37fd7ea5d",
+      "local_bytes": 12690,
+      "remote_sha256": "899624e86da1a6b0825dcab546aa9ae590a36ca45ac6956290f1d2f37fd7ea5d",
+      "remote_bytes": 12690,
+      "http_status": 200,
+      "match": true
+    },
+    {
+      "path": "data/regulated/materials_reference.json",
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/materials_reference.json",
+      "local_sha256": "05bc145b4ddd1a00a4e239a1b883d7117dab72295142f2ff7e7d9c29b05c29f5",
+      "local_bytes": 10799,
+      "remote_sha256": "05bc145b4ddd1a00a4e239a1b883d7117dab72295142f2ff7e7d9c29b05c29f5",
+      "remote_bytes": 10799,
+      "http_status": 200,
+      "match": true
+    },
+    {
+      "path": "data/regulated/stago_recent_fda_composition.json",
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/stago_recent_fda_composition.json",
+      "local_sha256": "0afa6a6812493efe4ab62cecad9282c0319ca2aa1512f977217d7dec9ec187cc",
+      "local_bytes": 2701,
+      "remote_sha256": "0afa6a6812493efe4ab62cecad9282c0319ca2aa1512f977217d7dec9ec187cc",
+      "remote_bytes": 2701,
+      "http_status": 200,
+      "match": true
+    }
+  ],
+  "limits": [
+    "A byte-identical production asset does not prove browser rendering or that historical imports are complete.",
+    "No assumed zero response for inaccessible URLs.",
+    "Automated source QA and real Playwright visual checks are separate release gates."
+  ]
+}
