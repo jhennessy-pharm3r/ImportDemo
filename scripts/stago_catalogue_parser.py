@@ -65,7 +65,9 @@ def from_tables(page):
             product_cell=str(row[1] or "")
             # The first PDF cell line is the commercial name; subsequent
             # lines in the SAME cell are descriptions/analytes, NOT part of SKU.
-            name=clean(product_cell.splitlines()[0]).split("\u2022")[0]
+            cell_lines=[x for x in product_cell.splitlines() if x.strip()]
+            if not cell_lines:continue
+            name=clean(cell_lines[0]).split("\u2022")[0]
             if valid_ref_and_name(ref,name):
                 result.append({"reference_number":ref,
                                "product_name":name[:180],

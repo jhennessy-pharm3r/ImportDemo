@@ -14,13 +14,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 5,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00745",
@@ -34,13 +35,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 6,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00743",
@@ -54,13 +56,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "Separate registration form/fee required",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 6,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00655",
@@ -74,13 +77,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 7,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00654",
@@ -94,13 +98,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "Additional cluster registration fee required",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 7,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00728",
@@ -114,13 +119,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 7,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00734",
@@ -134,13 +140,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 7,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00759",
@@ -154,13 +161,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 7,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00315",
@@ -174,13 +182,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 7,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00649",
@@ -194,13 +203,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 8,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00339",
@@ -214,13 +224,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 8,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00333",
@@ -234,13 +245,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "Separate application and fee before registration letter",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 8,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00334",
@@ -254,13 +266,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "Separate application and fee before registration letter",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 8,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00747",
@@ -274,13 +287,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "Separate fee conditions noted",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 9,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00746",
@@ -294,13 +308,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "Separate fee conditions noted",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 9,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00611",
@@ -314,13 +329,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 9,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00600",
@@ -334,13 +350,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 10,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00744",
@@ -354,13 +371,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 10,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00738",
@@ -374,13 +392,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 10,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00527",
@@ -394,13 +413,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 11,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00721",
@@ -414,13 +434,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 12,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     },
     {
       "id": "drap-20250630-00520",
@@ -434,13 +455,14 @@
       "facility_country": "FR",
       "legal_manufacturer": "Diagnostica Stago S.A.S.",
       "declared_site_address": "23-29 Rue Constantin Pecqueur, 95150 Taverny, France",
-      "evidence_status": "official_published_decision_text_reviewed",
+      "evidence_status": "official_published_decision_text_reviewed_original_sha256_verified",
       "decision_status": "Board decision; conditions and current registration status require separate verification",
       "decision_condition": "See original decision item; no current authorization inferred",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 12,
-      "source_sha256": null,
-      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established."
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738",
+      "limitations": "Exact REF and declared address in a dated Pakistan decision. Address matched to the existing facility record; FDA FEI was not stated by DRAP. No US origin, transaction, lot, or shipment established.",
+      "source_validation": "Original 227-page PDF downloaded; exact REF and declared-address markers corroborated near the recorded page."
     }
   ],
   "conflicts": [
@@ -452,7 +474,8 @@
       ],
       "source_pdf_page": 5,
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
-      "status": "quarantined_duplicate_ref"
+      "status": "quarantined_duplicate_ref",
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738"
     },
     {
       "reference_number": "00518",
@@ -462,7 +485,8 @@
       ],
       "source_pdf_page": 11,
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
-      "status": "quarantined_duplicate_ref"
+      "status": "quarantined_duplicate_ref",
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738"
     }
   ],
   "udi_model_evidence": [
@@ -490,7 +514,8 @@
       "jurisdiction": "Pakistan",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 5,
-      "note": "Human plasma pool described in dated product decision. Do not transfer composition automatically to a different market REF."
+      "note": "Human plasma pool described in dated product decision. Do not transfer composition automatically to a different market REF.",
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738"
     },
     {
       "reference_number": "00655",
@@ -498,7 +523,8 @@
       "jurisdiction": "Pakistan",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 6,
-      "note": "Human plasma reagents described in the decision; reference on following page. Not evidence for other kit references."
+      "note": "Human plasma reagents described in the decision; reference on following page. Not evidence for other kit references.",
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738"
     },
     {
       "reference_number": "00600",
@@ -506,7 +532,8 @@
       "jurisdiction": "Pakistan",
       "source_url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_pdf_page": 10,
-      "note": "Decision describes buffer, phospholipids, normal plasma, PTT-LS and solvent. Species, exact substances, concentration and current formulation not established."
+      "note": "Decision describes buffer, phospholipids, normal plasma, PTT-LS and solvent. Species, exact substances, concentration and current formulation not established.",
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738"
     },
     {
       "reference_number": null,
@@ -514,8 +541,10 @@
       "jurisdiction": "United States",
       "source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf14/K142132.pdf",
       "source_pdf_page": 6,
-      "note": "FDA 510(k) K142132 describes pooled citrated normal donor plasma. Product-family evidence only; no exact REF inferred."
+      "note": "FDA 510(k) K142132 describes pooled citrated normal donor plasma. Product-family evidence only; no exact REF inferred.",
+      "source_sha256": "0a37d5d83f0970835e0b89ff0ab134c23967c335844d014514ecc37d3be42eea"
     }
   ],
-  "limitations": "Published source text reviewed. Original file byte hash is pending a separate download/validation job; no original government PDF or personal details republished."
+  "limitations": "Original PDF SHA-256 and bounded text markers verified; no original PDF or personal details republished. Dated foreign regulatory decision does not verify current authorization, FDA FEI, customs origin, importer or specific shipment.",
+  "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738"
 }

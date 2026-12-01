@@ -9,9 +9,21 @@
       "title": "Exempt Chemical Preparations list",
       "source_url": "https://www.deadiversion.usdoj.gov/schedules/exempt/exempt_chemlist.pdf",
       "source_period": "2026-04-02 publication; applications through 2025-12-31",
-      "status": "official_list_reviewed; exact product match unresolved",
+      "status": "downloaded and hashed; exact product applicability unresolved",
       "required_facts": "Exact preparation, manufacturer, formulation, approval scope and applicable date",
-      "limitations": "No exemption or non-exemption asserted for a Stago product; absence of a name match is not a legal decision."
+      "limitations": "No exemption or non-exemption asserted for a Stago product; absence of a name match is not a legal decision.",
+      "source_sha256": "16ba94846d8cf634bd129e007c93fc1d032f78008ed43c5075b2f214acfa26b8",
+      "name_screen": {
+        "pages": 253,
+        "text_pages": 253,
+        "aliases": {
+          "stago": [],
+          "tcoag": [],
+          "biocytex": [],
+          "diagnostica stago": []
+        },
+        "scope": "Name-screen only; scanned text, other legal names, formulations and exemptions after list cutoff may be missed. No product-specific exemption determination."
+      }
     },
     {
       "id": "aphis-1121",

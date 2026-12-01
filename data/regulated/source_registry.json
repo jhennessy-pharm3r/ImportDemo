@@ -311,11 +311,13 @@
       "name": "Pakistan medical device board decision: exact-reference manufacturing site",
       "url": "https://www.dra.gov.pk/wp-content/uploads/2025/08/document.pdf",
       "source_period": "2025-06-30",
-      "status": "source_text_reviewed",
-      "source_rows": null,
+      "status": "verified_document_and_record_markers",
+      "source_rows": 227,
       "matched_rows": 22,
       "evidence_role": "declared site per exact REF; two conflicts quarantined",
-      "limitations": "Original source text reviewed; original byte hash pending. Address match, not FDA FEI assertion. No current registration or shipment confirmed."
+      "limitations": "Original PDF SHA-256 and bounded text markers verified; no original PDF or personal details republished. Dated foreign regulatory decision does not verify current authorization, FDA FEI, customs origin, importer or specific shipment.",
+      "source_rows_unit": "PDF pages; not decision count",
+      "source_sha256": "d82099caf4dc51e3256d131f6b25afa0b2fb0c17383104ddc700582a30b85738"
     },
     {
       "id": "nlm-accessgudid-model",
@@ -335,11 +337,27 @@
       "name": "Exempt chemical preparations list",
       "url": "https://www.deadiversion.usdoj.gov/schedules/exempt/exempt_chemlist.pdf",
       "source_period": "2026-04-02",
-      "status": "source_text_reviewed",
-      "source_rows": null,
-      "matched_rows": null,
+      "status": "verified_document_name_screen",
+      "source_rows": 253,
+      "matched_rows": 0,
       "evidence_role": "conditional product-specific exemption reference",
-      "limitations": "Exact Stago preparation applicability unresolved."
+      "limitations": "Zero reviewed Stago/Tcoag/BioCytex alias text matches across 253 text pages; no product-specific exemption determination.",
+      "source_rows_unit": "PDF pages",
+      "source_sha256": "16ba94846d8cf634bd129e007c93fc1d032f78008ed43c5075b2f214acfa26b8"
+    },
+    {
+      "id": "fda-pool-norm-510k",
+      "name": "Pool Norm original FDA K142132 submission",
+      "authority": "FDA",
+      "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf14/K142132.pdf",
+      "source_period": "K142132; original filing",
+      "status": "verified_document_and_family_composition",
+      "source_rows": 7,
+      "source_rows_unit": "PDF pages",
+      "matched_rows": 1,
+      "source_sha256": "0a37d5d83f0970835e0b89ff0ab134c23967c335844d014514ecc37d3be42eea",
+      "evidence_role": "historical product-family plasma source description",
+      "limitations": "Not exact current REF or shipment."
     }
   ],
   "published_data_rule": "Do not mark a source healthy solely because its script exists; no implied zeros for inaccessible source files."
