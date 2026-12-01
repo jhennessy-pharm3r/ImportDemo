@@ -16,7 +16,7 @@ h1{font-size:clamp(27px,3vw,37px);letter-spacing:-.8px;margin:4px 0 8px}h2{font-
 p{margin:7px 0;color:#586e6f}
 .eyebrow{font-size:11px;letter-spacing:2px;font-weight:750;text-transform:uppercase;color:var(--teal)}
 .banner{border:1px solid #d9c7b7;border-radius:10px;padding:12px 16px;background:#fcf7f2;color:#684f40;margin:17px 0}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:18px 0}
 .kpi{background:white;border:1px solid var(--line);padding:18px;border-radius:12px}.kpi b{display:block;font-size:28px;margin:2px 0}.kpi small{color:var(--muted);font-weight:650}
 .layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(350px,1fr);gap:16px;margin:17px 0}
 .panel{border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden}
@@ -40,7 +40,7 @@ td .company{font-weight:650;display:block}tr:hover td{background:#fafcfa}
 <h1>Diagnostica Stago — Global Footprint</h1>
 <p>FDA establishment seeds, group-wide facilities, historical company lineage and selected verified device-clearance references.</p>
 <div class="banner"><strong>Evidence boundary:</strong> A Stago-affiliated address is not automatically an FDA-registered establishment or a verified U.S. importer. FDA manufacturer FEI, regulatory application and shipment identities must be reconciled separately. Shipment counts are not yet certified in this workspace.</div>
-<section class="kpis" aria-label="Coverage metrics"><div class="kpi"><small>Source-linked addresses</small><b id="nSites">—</b><small>Includes alternate/historical sites</small></div><div class="kpi"><small>Reported seed FEIs</small><b id="nFeis">—</b><small>Not yet independently revalidated</small></div><div class="kpi"><small>Countries / territories</small><b id="nCountries">—</b><small>Production, R&D and offices</small></div><div class="kpi"><small>FDA 510(k) examples</small><b id="n510k">—</b><small>Curated, not complete count</small></div></section>
+<section class="kpis" aria-label="Coverage metrics"><div class="kpi"><small>Source-linked addresses</small><b id="nSites">—</b><small>Includes alternate/historical sites</small></div><div class="kpi"><small>Known FEIs</small><b id="nFeis">—</b><small>Includes historical recalling firm</small></div><div class="kpi"><small>Countries / territories</small><b id="nCountries">—</b><small>Production, R&D and offices</small></div><div class="kpi"><small>FDA listing rows</small><b id="nReg">—</b><small>Source records, not unique devices</small></div><div class="kpi"><small>FDA 510(k) matches</small><b id="n510k">—</b><small>Direct applicant name</small></div><div class="kpi"><small>FDA recall records</small><b id="nRecall">—</b><small>Individual product-level records</small></div></section>
 <section class="layout">
 <div class="panel"><div class="pad"><h2>Global footprint by country</h2><p class="caption">Countries are shaded for registered source-linked addresses. Click a country to filter the directory. Polygons are not facility coordinates.</p></div><div id="map" aria-label="Map of countries containing Stago group site records"></div><div class="maphelp" id="mapCount">Select a country or use the directory filters.</div></div>
 <div class="panel"><div class="pad"><h2>What is represented</h2><p>Confirmed manufacturer FEI seeds are separate from unverified physical address and corporate affiliation records. This view does not project counts of actual imported goods from a company directory.</p><div style="display:grid;gap:12px;margin:18px 0"><div><span class="chip">FEI supplied</span><p>A known FDA establishment identifier included by the analyst. Source evidence is retained.</p></div><div><span class="chip alt">Additional site / affiliate</span><p>A location from Stago public sources; FDA registration and importer/shipper role require independent matching.</p></div></div><h2>Data feeds</h2><p>Historical FDA shipment archive matching and FDA device registration, 510(k), PMA, recall, enforcement and classification reconciliation are prepared for source-side processing.</p><p class="smallnote">Import data collected by prior ImportDemo phases were pharmaceutical-filtered. The new Stago workflow removes that product-industry restriction before matching.</p><div style="margin-top:20px"><a href="https://github.com/jhennessy-pharm3r/ImportDemo/pull/4">View verification and extraction workstream</a></div></div></div>
@@ -49,16 +49,18 @@ td .company{font-weight:650;display:block}tr:hover td{background:#fafcfa}
 <div class="filters"><input type="search" id="search" placeholder="Search company, FEI, address or role…" aria-label="Search facilities"><select id="country" aria-label="Country"><option value="">All countries</option></select><select id="type" aria-label="Evidence"><option value="">All evidence</option><option value="seed">User-supplied FEI</option><option value="additional">Additional / historical address</option></select><button id="clear">Clear filters</button><button id="csv">Export filtered CSV</button></div>
 <div class="table-wrap"><table><thead><tr><th>Establishment</th><th>Reported role & address</th><th>FEI / source evidence</th></tr></thead><tbody id="sites"><tr><td colspan="3" class="empty">Loading source registry…</td></tr></tbody></table></div><div class="pad caption" id="shown"></div>
 </section>
+<section class="panel" style="margin:16px 0"><div class="pad"><h2>All matched FDA device registration/listing rows</h2><p class="caption">Exact FEI matches from current FDA registration/listing bulk sources. Proprietary names and FDA product codes do not prove a specific shipment.</p></div><div class="filters"><input type="search" id="productSearch" placeholder="Find proprietary product, FEI, FDA product code or 510(k)…" aria-label="Search FDA product listing records"><button id="productClear">Clear product search</button></div><div class="table-wrap"><table><thead><tr><th>Product / listing</th><th>FDA code and linked clearance</th><th>Registered manufacturer FEI</th></tr></thead><tbody id="registeredProducts"><tr><td colspan="3" class="empty">Loading FDA registration source records…</td></tr></tbody></table></div><div class="pad caption" id="registeredCount"></div></section>
 <section class="two">
 <div class="panel"><div class="pad"><h2>Acquisition-aware historical timeline</h2><p class="caption">Corporate events do not establish that pre-acquisition imports were attributable to Stago.</p><div class="timeline" id="timeline"></div></div></div>
-<div class="panel"><div class="pad"><h2>FDA-cleared product examples</h2><p class="caption">Direct applicant-name 510(k) records; products may not be imported through the listed address. Examples only, not the full product portfolio.</p></div><div class="table-wrap"><table><thead><tr><th>Decision</th><th>Device</th><th>FDA</th></tr></thead><tbody id="devices"></tbody></table></div></div>
+<div class="panel"><div class="pad"><h2>FDA-cleared product examples</h2><p class="caption">Direct applicant-name FDA 510(k) records from official bulk source, with curated fallbacks if the bulk export is unavailable. Applicant does not identify actual manufacturing/import site.</p></div><div class="table-wrap"><table><thead><tr><th>Decision</th><th>Device</th><th>FDA</th></tr></thead><tbody id="devices"></tbody></table></div></div>
 </section>
+<section class="panel" style="margin:16px 0"><div class="pad"><h2>FDA device recalls and enforcement reports</h2><p class="caption">Product-level device recall records and independently reported enforcement records. Counts may refer to overlapping events; do not add them together as unique recalls.</p></div><div class="table-wrap"><table><thead><tr><th>Initiated / reported</th><th>Product and concern</th><th>FDA reference and firm</th></tr></thead><tbody id="recalls"><tr><td colspan="3" class="empty">Loading recalls…</td></tr></tbody></table></div><div class="pad caption" id="recallCount"></div></section>
 <p class="smallnote" style="margin-top:22px">Sources: Stago official site directories, FDA 510(k) individual application records, and the nine FEI records provided for reconciliation. Company addresses, historic filings, import entry lines and applicable U.S. tariff classifications represent different evidence systems. No device classification is assigned a legal customs duty rate by this page.</p>
 </main>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>
 "use strict";
-let facilities=[],products=[],events=[],geo=null,filterCountry="",layers=null;
+let facilities=[],products=[],events=[],registered=[],recalls=[],enforcement=[],geo=null,filterCountry="",layers=null;
 const $=id=>document.getElementById(id);
 const safe=x=>String(x??"");
 const esc=x=>safe(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -107,23 +109,64 @@ function exportCsv(){
  const anchor=document.createElement("a");anchor.href=url;anchor.download="stago-facilities-filtered.csv";anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 $("search").addEventListener("input",redraw);
+$("productSearch").addEventListener("input",redrawRegistered);
+$("productClear").addEventListener("click",()=>{$("productSearch").value="";redrawRegistered();});
 $("type").addEventListener("change",redraw);
 $("country").addEventListener("change",()=>{filterCountry=$("country").value;redraw();});
 $("clear").addEventListener("click",()=>{$("search").value="";$("country").value="";$("type").value="";filterCountry="";redraw();});
 $("csv").addEventListener("click",exportCsv);
+function redrawRegistered(){
+ const q=$("productSearch").value.trim().toLowerCase();
+ const selected=registered.filter(x=>{
+   const p=x.record||{},n=(p.proprietary_name||[]).join("; ");
+   return !q||[x.fei,n,p.k_number,(p.products||[]).map(k=>k.product_code).join(" "),p.registration?.name].join(" ").toLowerCase().includes(q);
+ });
+ $("registeredProducts").innerHTML=selected.map(x=>{
+   const p=x.record||{},code=(p.products||[]).map(y=>y.product_code).filter(Boolean).join(", ");
+   return '<tr><td><span class="company">'+esc((p.proprietary_name||[]).join("; ")||"No reported proprietary name")+'</span>'
+     +'<small>'+esc((p.establishment_type||[]).join(", "))+'</small></td><td>'+esc(code)
+     +'<small>'+esc(p.k_number||p.pma_number||"No clearance linked")+'</small></td><td>'
+     +'<span class="chip">FEI '+esc(x.fei||p.registration?.fei_number)+'</span>'
+     +'<small>'+esc(p.registration?.name||"")+'</small></td></tr>';
+ }).join("")||'<tr><td colspan="3" class="empty">No matching FDA listing rows</td></tr>';
+ $("registeredCount").textContent=selected.length+" / "+registered.length+" official FDA registration/listing rows shown";
+}
+function showRecall(){
+ const combined=recalls.map(x=>({type:"Device recall",r:x.record}))
+   .concat(enforcement.map(x=>({type:"Enforcement",r:x.record})));
+ combined.sort((a,b)=>String(b.r.event_date_initiated||b.r.recall_initiation_date||b.r.report_date||"").localeCompare(String(a.r.event_date_initiated||a.r.recall_initiation_date||a.r.report_date||"")));
+ $("recalls").innerHTML=combined.map(x=>{
+   const r=x.r,date=r.event_date_initiated||r.recall_initiation_date||r.report_date||"",formatted=/^[0-9]{8}$/.test(date)?date.slice(0,4)+"-"+date.slice(4,6)+"-"+date.slice(6):date;
+   return '<tr><td>'+esc(formatted)+'<small>'+esc(x.type)+'</small></td><td>'
+     +'<span class="company">'+esc((r.product_description||"").slice(0,175))+'</span>'
+     +'<small>'+esc((r.reason_for_recall||"").slice(0,190))+'</small></td><td>'
+     +esc(r.recall_number||r.product_res_number||r.res_event_number||r.event_id||"")
+     +'<small>'+esc(r.recalling_firm||"")+'</small>'
+     +'<small>'+esc(r.firm_fei_number?"FEI "+r.firm_fei_number:"")+'</small></td></tr>';
+ }).join("")||'<tr><td colspan="3" class="empty">No FDA device recall or enforcement matches available</td></tr>';
+ $("recallCount").textContent=recalls.length+" medical-device recall records; "+enforcement.length+" enforcement reports. These are distinct source datasets and may overlap.";
+}
 async function load(){
 try{
  const values=await Promise.all(["data/stago/facility_registry.json","data/stago/corporate_history.json","data/stago/verified_510k_examples.json","data/geo/countries_110m.geojson"].map(async u=>{const r=await fetch(u);if(!r.ok)throw Error("Could not load "+u);return r.json();}));
  facilities=values[0].facilities;events=values[1].events;products=values[2].records;geo=values[3];
+ const getOptional=async name=>{try{const res=await fetch("data/stago/regulatory/"+name+".json");return res.ok?(await res.json()).records||[]:[];}catch{return [];}};
+ const more=await Promise.all(["registrationlisting","510k","recall","enforcement"].map(getOptional));
+ registered=more[0];recalls=more[2];enforcement=more[3];
+ if(more[1].length) products=more[1].map(x=>({...x.record,
+   fda_product_code:x.record.product_code,
+   fda_source_url:"https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID="+encodeURIComponent(x.record.k_number)}));
  $("nSites").textContent=facilities.length;
  $("nFeis").textContent=new Set(facilities.filter(f=>f.fei).map(f=>f.fei)).size;
  $("nCountries").textContent=new Set(facilities.map(f=>f.country)).size;
  $("n510k").textContent=products.length;
+ $("nReg").textContent=registered.length||"—";
+ $("nRecall").textContent=recalls.length||"—";
  const countries=[...new Set(facilities.map(f=>f.country))].sort();
  countries.forEach(c=>{$("country").add(new Option(c,c));});
  $("timeline").innerHTML=events.slice().sort((a,b)=>a.year-b.year).map(e=>'<div class="time"><b>'+esc(e.year)+'</b><strong>'+esc(e.entity)+'</strong><div>'+esc(e.event)+'</div></div>').join("");
  $("devices").innerHTML=products.slice().sort((a,b)=>a.decision_date.localeCompare(b.decision_date)).map(r=>'<tr><td>'+esc(r.decision_date)+'<small><a href="'+encodeURI(r.fda_source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.k_number)+'</a></small></td><td><span class="company">'+esc(r.device_name)+'</span><small>'+esc(r.applicant)+'</small></td><td>'+esc(r.fda_product_code)+'</td></tr>').join("");
- redraw();setTimeout(()=>map.invalidateSize(),150);
+ redraw();redrawRegistered();showRecall();setTimeout(()=>map.invalidateSize(),150);
 }catch(error){$("sites").innerHTML='<tr><td colspan="3" class="empty">'+esc(error.message)+'</td></tr>';$("mapCount").textContent="Map source unavailable";console.error(error);}
 }
 load();
