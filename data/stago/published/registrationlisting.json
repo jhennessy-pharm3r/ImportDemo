@@ -1,0 +1,7859 @@
+{
+ "source_kind": "registrationlisting",
+ "source": "https://api.fda.gov/download.json",
+ "source_record_file": "data/stago/regulatory/registrationlisting.json",
+ "source_export_date": "2026-11-30",
+ "records": [
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Stachrom Protein C"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K931906",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCAL Reference Plasma"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K930849",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Calcium Chloride (025M)"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K895255",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GFO",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "D-Dimer Control Level 3",
+     "TriniCHECK D-Dimer 3"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K013545",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor XI"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K893536",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom D-Di"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K862156",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient XII"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K933438",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3004737529",
+   "record": {
+    "proprietary_name": [
+     "TriniLIZE PAI-1 Antigen"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device for Another Party (Contract Manufacturer)"
+    ],
+    "registration": {
+     "name": "DSRV, INC.",
+     "fei_number": "3004737529",
+     "registration_number": "3004737529",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2017-10-30"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "Ristocetin"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K900792",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GHR",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCHROM Factor VIII: C"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K934584",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT aPTT HS 10 x 10ml",
+     "TriniCLOT aPTT HS 10 x 3ml"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K881999",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIT",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "ST art"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K904297",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GKP",
+      "created_date": "2021-01-27"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - HBPM/LMWH Control"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K943519",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom b-TG"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K862775",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBX",
+      "created_date": "2021-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA Satellite Max",
+     "STA R Max 3 + cap piercing",
+     "STA R Max 3"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198",
+     "Repack or Relabel Medical Device"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2018-10-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCAL Fibrinogen",
+     "TriniCLOT Fibrinogen Kit",
+     "TriniCLOT Imidazole Buffer",
+     "TriniCLOT Fibrinogen"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K971858",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KQJ",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Quality HBPM/LMWH"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K010324",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient V"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K934605",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-28"
+     },
+     {
+      "product_code": "GJS",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor VIII"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K893525",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Staclot Heparin 1"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K943517",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2021-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - VWF:Ag Calibrator"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K962671",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3004737529",
+   "record": {
+    "proprietary_name": [
+     "STA Cleaner Solution (00973)"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device for Another Party (Contract Manufacturer)"
+    ],
+    "registration": {
+     "name": "DSRV, INC.",
+     "fei_number": "3004737529",
+     "registration_number": "3004737529",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "PPM",
+      "created_date": "2017-10-30"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3001573851",
+   "record": {
+    "proprietary_name": [
+     "Data manager"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Gennevilliers",
+     "fei_number": "3001573851",
+     "registration_number": "8043723",
+     "iso_country_code": "FR"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JQP",
+      "created_date": "2013-07-08"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003943960",
+   "record": {
+    "proprietary_name": [
+     "Destiny MAX Analyzer"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device for Another Party (Contract Manufacturer)"
+    ],
+    "registration": {
+     "name": "TCOAG DEUTSCHLAND GMBH",
+     "fei_number": "3003943960",
+     "registration_number": "3003943960",
+     "iso_country_code": "DE"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2010-06-09"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Stachrom Plasminogen"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K832591",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DDX",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Neoplastine CI Plus 10",
+     "STA - Neoplastine CI Plus 5"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K922040",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJS",
+      "created_date": "2021-01-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Staclot dRVV Screen",
+     "STA - Staclot dRVV Confirm"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K061805",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIR",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Staclot Protein C"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K861079",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Stachrom AT III"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K832592",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBQ",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Neoplastine CI"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K922565",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJS",
+      "created_date": "2008-11-18"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Neoplastine CI Plus"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K922040",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJS",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom VWF:Ag"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K860371",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom D-Di",
+     "FDP Plasma",
+     "FDP Plasma Latex",
+     "STA - Liatest D-Di",
+     "FDP Plasma Buffer"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K141144",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2014-11-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient VII"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K933440",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Stachrom Protein C"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K931906",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - C.K. Prest",
+     "C.K. Prest"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K792048",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGW",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT PT Excel S 20 ml",
+     "TriniCLOT PT Excel S 6 ml"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K882214",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJS",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniLIA D-Dimer"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K003267",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA Satellite Max"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K253658",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGW",
+      "created_date": "2026-05-28"
+     },
+     {
+      "product_code": "KQJ",
+      "created_date": "2026-05-28"
+     },
+     {
+      "product_code": "KFF",
+      "created_date": "2026-05-28"
+     },
+     {
+      "product_code": "JPA",
+      "created_date": "2026-05-28"
+     },
+     {
+      "product_code": "GJS",
+      "created_date": "2026-05-28"
+     },
+     {
+      "product_code": "DAP",
+      "created_date": "2026-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Lupus Confirm"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K000528",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIR",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Control LA 1 + 2"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K061803",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2020-12-21"
+     },
+     {
+      "product_code": "GGC",
+      "created_date": "2020-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom Washing Solution"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "PPM",
+      "created_date": "2011-04-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCHROM Antithrombin IIa"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K935308",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBQ",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA Owren Koller",
+     "STA Wash",
+     "PEG 25%",
+     "Asserachrom Washing Solution",
+     "DT Fluid",
+     "Purified Prothrombin"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "PPM",
+      "created_date": "2020-12-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Hepanorm HBPM/LMWH"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K943514",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest Free Protein S 2",
+     "STA - Liatest Free Protein S 6"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K010963",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest VWF:Ag"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K962675",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "FDP Plasma"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K162227",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2017-01-03"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Reptilase"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K840210",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JCO",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Control LA 1 + 2"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K061803",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2007-12-21"
+     },
+     {
+      "product_code": "GGC",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Stachrom AT III 6",
+     "STA - Stachrom AT III 3"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K832592",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBQ",
+      "created_date": "2020-12-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor II"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K900133",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom Protein C"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K854016",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JLA",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest Control N + P"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K964716",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Liatest Protein S"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K912468",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "C.K. Prest",
+     "STA - C.K. Prest"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K792048",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGW",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - VWF:Ag Calibrator"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K962671",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Heparin Control"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K943520",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient VIII"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K892859",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3014240198",
+   "record": {
+    "proprietary_name": [
+     "Quantra Desktop Remote Viewer"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "HemoSonics, LLC (SC)",
+     "fei_number": "3014240198",
+     "registration_number": "3014240198",
+     "iso_country_code": "US"
+    },
+    "k_number": "K201513",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "QFR",
+      "created_date": "2020-10-07"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Multi Hep Calibrator",
+     "STA - Quality HNF/UFH",
+     "STA - Liquid Anti-Xa 4",
+     "STA - Quality HBPM/LMWH"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K111822",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2011-12-02"
+     },
+     {
+      "product_code": "GGN",
+      "created_date": "2011-12-02"
+     },
+     {
+      "product_code": "JIS",
+      "created_date": "2011-12-02"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3004737529",
+   "record": {
+    "proprietary_name": [
+     "GradiPlasma LA High",
+     "GradiPlasma LA Low"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "DSRV, INC.",
+     "fei_number": "3004737529",
+     "registration_number": "3004737529",
+     "iso_country_code": "US"
+    },
+    "k_number": "K993332",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGC",
+      "created_date": "2006-06-02"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Lupus Screen"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K000527",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIR",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom VWF:CB",
+     "Asserachrom VWF:FVIIIB",
+     "Stachrom PAI",
+     "STA - VWF:Rco"
+    ],
+    "establishment_type": [
+     "Repack or Relabel Medical Device"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2017-01-04"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Hepanorm HBPM/LMWH"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K943514",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3004737529",
+   "record": {
+    "proprietary_name": [
+     "LA Screen"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "DSRV, INC.",
+     "fei_number": "3004737529",
+     "registration_number": "3004737529",
+     "iso_country_code": "US"
+    },
+    "k_number": "K922326",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIR",
+      "created_date": "2007-12-06"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT PT Excel S 5 x 20ml",
+     "TriniCLOT PT Excel S 10 x 6ml"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K882214",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJS",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Staclot Protein S"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K913424",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Coag Control (N + ABN) PLUS"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K120014",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2013-04-15"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom Free Protein S"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K954017",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom Free Protein S"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K954017",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "D-Di Test",
+     "Test cards for D-Di Test kit"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K890399",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GHH",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom Protein C"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K854016",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JLA",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Staclot Protein S"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K913424",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "KC4"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K955735",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest D-Di"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K162227",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient VII"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K933440",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Neoplastine CI Plus"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K922040",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJS",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Staclot dRVV Confirm",
+     "STA - Staclot dRVV Screen"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K061805",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIR",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor II"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K900133",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - VWF:Ag Calibrator"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K962671",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-27"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom Total Protein S"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K954040",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - NeoPTimal 20",
+     "STA - NeoPTimal 10",
+     "STA - NeoPTimal 5"
+    ],
+    "establishment_type": [
+     "Manufacture Device in the United States for Export Only"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJS",
+      "created_date": "2019-05-02"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Etaloquick",
+     "STA - Fondaparinux Calibrator",
+     "TriniCAL INR & Quick",
+     "STA - FM Calibrator"
+    ],
+    "establishment_type": [
+     "Manufacture Device in the United States for Export Only"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JIT",
+      "created_date": "2017-01-04"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - HBPM/LMWH Control"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K943519",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest VWF:Ag"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K962675",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-27"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom VWF:Ag"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K860371",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCHROM Factor VIII:C"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K934584",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT aPTT S 5 x 3ml",
+     "TriniCLOT aPTT S 5 x 10ml"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K921396",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GFO",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCHECK Level 2",
+     "TriniCHECK Level 1",
+     "TriniCHECK Level 3"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "OHQ",
+      "created_date": "2012-02-29"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCHECK Lupus Positive Control"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K961370",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGC",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Stachrom Heparin"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K925433",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2021-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "K-ASSAY FACTOR XIII CALIBRATOR",
+     "K-ASSAY FACTOR XIII CONTROL",
+     "K-ASSAY FACTOR XIII"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DBT",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Staclot LA",
+     "Staclot LA 20"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K923731",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GFO",
+      "created_date": "2020-12-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom Total Protein S"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K954040",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Test cards for D-Di Test kit",
+     "D-Di Test"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K890399",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GHH",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest D-Di"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K964728",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient II"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K934606",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJS",
+      "created_date": "2007-12-28"
+     },
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "FDP Plasma",
+     "FDP Plasma Latex",
+     "FDP Plasma Buffer"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K920943",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Thrombin 10 x 4ml",
+     "TriniCLOT Thrombin 10 x 1ml"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K896052",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KQJ",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniLIZE PAI-1 Antigen"
+    ],
+    "establishment_type": [
+     "Develop Specifications But Do Not Manufacture At This Facility"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K960438",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Stachrom Protein C"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K931906",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - NeoPTimal 10",
+     "STA - NeoPTimal 5"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K211485",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJS",
+      "created_date": "2024-03-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCAL Reference Plasma"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K881348",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCHECK D-Dimer 3"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K013545",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Destiny Plus"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K021162",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Test cards for F.S. Test and FDP Plasma kits",
+     "F.S. Test Unit",
+     "F.S. Test"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K854015",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBN",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Staclot Protein S"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K913424",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "System Control N + P",
+     "STA - System Control N + P"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K943518",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2007-12-21"
+     },
+     {
+      "product_code": "GGC",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom Total Protein S"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K954040",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCHECK Abnormal control"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K904073",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGC",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest D-Di"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K964728",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCHROM Antithrombin IIa"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K972144",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBQ",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT aPTT S 10 ml",
+     "TriniCLOT aPTT S 3 ml"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K921396",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GFO",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom IX:Ag"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K854312",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Liatest AT III"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K905110",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBQ",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest Free Protein S"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K010963",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor V"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K893533",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003943960",
+   "record": {
+    "proprietary_name": [
+     "Destiny Plus"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device for Another Party (Contract Manufacturer)"
+    ],
+    "registration": {
+     "name": "TCOAG DEUTSCHLAND GMBH",
+     "fei_number": "3003943960",
+     "registration_number": "3003943960",
+     "iso_country_code": "DE"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2010-06-09"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "C.K. Prest 5",
+     "C.K. Prest 2",
+     "STA - C.K. Prest 5"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K792048",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGW",
+      "created_date": "2021-01-27"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom IX:Ag"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K854312",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Staclot Protein C"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K861079",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3004737529",
+   "record": {
+    "proprietary_name": [
+     "LA Confirm"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "DSRV, INC.",
+     "fei_number": "3004737529",
+     "registration_number": "3004737529",
+     "iso_country_code": "US"
+    },
+    "k_number": "K922156",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIR",
+      "created_date": "2006-06-02"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3001573851",
+   "record": {
+    "proprietary_name": [
+     "STA-R Evolution",
+     "STA R Max + cap piercing"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Gennevilliers",
+     "fei_number": "3001573851",
+     "registration_number": "8043723",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K983460",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2007-12-20"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor VIII",
+     "TriniCLOT Factor VII"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K893535",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest FM"
+    ],
+    "establishment_type": [
+     "Manufacture Device in the United States for Export Only"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBN",
+      "created_date": "2017-01-04"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom PF4"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K862774",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "LCO",
+      "created_date": "2021-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Test cards for D-Di Test kit",
+     "D-Di Test"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K890399",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GHH",
+      "created_date": "2020-12-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCHECK D-Dimer 2"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K013544",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "PTT-LA"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K921684",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGW",
+      "created_date": "2021-01-27"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Pool Norm"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K142132",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2015-03-04"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3001573851",
+   "record": {
+    "proprietary_name": [
+     "ST art"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Gennevilliers",
+     "fei_number": "3001573851",
+     "registration_number": "8043723",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K904297",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GKP",
+      "created_date": "2007-12-20"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor XII"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K893534",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - HBPM/LMWH Control"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K943519",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Liatest AT III"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K905110",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBQ",
+      "created_date": "2020-12-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Stachrom Plasminogen"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K832591",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DDX",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Control LA 1 + 2"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K061803",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2007-12-28"
+     },
+     {
+      "product_code": "GGC",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Coag Control N + P"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K922174",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3001573851",
+   "record": {
+    "proprietary_name": [
+     "STA Satellite"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Gennevilliers",
+     "fei_number": "3001573851",
+     "registration_number": "8043723",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K082248",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2009-12-17"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Pool Norm"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K142132",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2021-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Dabigatran Calibrator",
+     "STA - Dabigatran Control"
+    ],
+    "establishment_type": [
+     "Manufacture Device in the United States for Export Only"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2018-09-17"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom HPIA"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K003767",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "LCO",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Fibri-Prest Automate",
+     "STA - Fibrinogen"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K840211",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KQJ",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom tPA"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K971519",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "KC1"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K955724",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3004737529",
+   "record": {
+    "proprietary_name": [
+     "Frozen Format LA Confirm"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "DSRV, INC.",
+     "fei_number": "3004737529",
+     "registration_number": "3004737529",
+     "iso_country_code": "US"
+    },
+    "k_number": "K132076",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIR",
+      "created_date": "2014-04-24"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCHROM Antithrombin IIa"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K935308",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBQ",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniLIZE PAI-1 Activity"
+    ],
+    "establishment_type": [
+     "Develop Specifications But Do Not Manufacture At This Facility"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K963106",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Hepanorm H"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K854762",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient IX"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K933432",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3001573851",
+   "record": {
+    "proprietary_name": [
+     "STA R Max + cap piercing",
+     "STA-R Evolution"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Gennevilliers",
+     "fei_number": "3001573851",
+     "registration_number": "8043723",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K093001",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2010-04-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor X"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K893523",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom Free Protein S"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K954017",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "FDP Plasma Latex",
+     "FDP Plasma",
+     "FDP Plasma Buffer"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K920943",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Liquid Anti-Xa 4",
+     "STA - Quality HBPM/LMWH",
+     "STA - Quality HNF/UFH",
+     "STA - Liquid Anti-Xa 8",
+     "STA - Multi Hep Calibrator"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K111822",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JIS",
+      "created_date": "2020-12-23"
+     },
+     {
+      "product_code": "GGN",
+      "created_date": "2020-12-23"
+     },
+     {
+      "product_code": "KFF",
+      "created_date": "2020-12-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient IX"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K933432",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-27"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor V"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K893533",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniLIA Auto Dimer Saline"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K920668",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GHH",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Reptilase"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K840210",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JCO",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCHROM Antithrombin IIa"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K972144",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBQ",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - ImmunoDef XI",
+     "STA - ImmunoDef IX",
+     "STA - ImmunoDef VIII",
+     "STA - ImmunoDef XII",
+     "STA - ImmunoDef II"
+    ],
+    "establishment_type": [
+     "Manufacture Device in the United States for Export Only"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2018-09-17"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient XI"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K933444",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-27"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Fibri-Prest Automate",
+     "STA - Fibrinogen"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K840211",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KQJ",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient II"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K934606",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJS",
+      "created_date": "2007-12-21"
+     },
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient VIII"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K892859",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Thrombin Time"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K896052",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KQJ",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA-R Evolution/Expert Series(XP)/E5",
+     "STA R Max + cap piercing"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K983460",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom APA Screen",
+     "Asserachrom APA IgG,M"
+    ],
+    "establishment_type": [
+     "Manufacture Device in the United States for Export Only"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "OTR",
+      "created_date": "2017-01-04"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Heparin Control"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K943520",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom D-Di"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K862156",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2021-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Staclot Heparin"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K943517",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient XII"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K933438",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3014240198",
+   "record": {
+    "proprietary_name": [
+     "QStat Cartridge"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "HemoSonics, LLC (SC)",
+     "fei_number": "3014240198",
+     "registration_number": "3014240198",
+     "iso_country_code": "US"
+    },
+    "k_number": "K213917",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "QFR",
+      "created_date": "2023-11-06"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Staclot Protein C 3",
+     "STA - Staclot Protein C 1"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K861079",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "PTT Automate 5",
+     "STA - PTT A 5"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K861190",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGW",
+      "created_date": "2021-01-27"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCAL Reference Plasma"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K930849",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Destiny Max"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K083896",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Ristocetin"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K900792",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GHR",
+      "created_date": "2021-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Thrombin 2",
+     "STA - Thrombin 10"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K884384",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJA",
+      "created_date": "2020-12-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Coag Control N + P"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K930923",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGC",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Liatest AT III"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K905110",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBQ",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest Free Protein S"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K010963",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3004737529",
+   "record": {
+    "proprietary_name": [
+     "ExpertCor Routine"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "DSRV, INC.",
+     "fei_number": "3004737529",
+     "registration_number": "3004737529",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "OHQ",
+      "created_date": "2024-05-02"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor IX"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K893524",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA R Max 3",
+     "STA Compact MAX 3"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K212183",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2023-07-10"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Coag Control (N + ABN) PLUS"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K120014",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "PTT-LA"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K921684",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGW",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - ImmunoDef IX",
+     "STA - ImmunoDef VIII",
+     "STA - ImmunoDef XI",
+     "STA - ImmunoDef II"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2018-09-07"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Hepanorm HBPM/LMWH"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K943514",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Automated aPTT 3ml",
+     "TriniCLOT Automated aPTT 6ml"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GFO",
+      "created_date": "2010-11-15"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA-R Evolution/Expert Series(XP)/E5",
+     "STA R Max + cap piercing",
+     "STA R Max",
+     "STA-R Evolution/Expert Series(XP)/E5 + cap piercing"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K093001",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom D-Di"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K862156",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "PTT-LA"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K921684",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGW",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Staclot Heparin"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K943517",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient IX"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K933432",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Quality HBPM/LMWH"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K010324",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom HPIA"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K003767",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "LCO",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor XII"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K893534",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Test cards for F.S. Test and FDP Plasma kits",
+     "F.S. Test",
+     "F.S. Test Unit"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K854015",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBN",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom tPA"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K971519",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient VIII"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K892859",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3004737529",
+   "record": {
+    "proprietary_name": [
+     "TriniLIZE PAI-1 Activity"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device for Another Party (Contract Manufacturer)"
+    ],
+    "registration": {
+     "name": "DSRV, INC.",
+     "fei_number": "3004737529",
+     "registration_number": "3004737529",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2017-10-30"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3001573851",
+   "record": {
+    "proprietary_name": [
+     "STA Compact Max + cap piercing",
+     "STA Compact Max"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Gennevilliers",
+     "fei_number": "3001573851",
+     "registration_number": "8043723",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K961579",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GKP",
+      "created_date": "2007-12-20"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniLIZE PAI-1 Activity"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K963106",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003943960",
+   "record": {
+    "proprietary_name": [
+     "KC4 Delta"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device for Another Party (Contract Manufacturer)"
+    ],
+    "registration": {
+     "name": "TCOAG DEUTSCHLAND GMBH",
+     "fei_number": "3003943960",
+     "registration_number": "3003943960",
+     "iso_country_code": "DE"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2010-06-09"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Quality HBPM/LMWH"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K010324",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest Control N + P"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K964716",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2020-12-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor IX"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K893524",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient X"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K933441",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-27"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA R Max"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K151867",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniLIZE PAI-1 Antigen"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K960438",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom b-TG"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K862775",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBX",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Hepanorm H"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K854762",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest Control N + P"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K964716",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Stachrom AT III"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K832592",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBQ",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Heparin Control"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K943520",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Stachrom Plasminogen"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K832591",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DDX",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Unicalibrator"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K922021",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIZ",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Unicalibrator",
+     "STA - Unicalibrator"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K922021",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIZ",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest VWF:Ag"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K962675",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom HPIA - IgG"
+    ],
+    "establishment_type": [
+     "Manufacture Device in the United States for Export Only"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DBL",
+      "created_date": "2017-01-04"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "F.S. Test Unit",
+     "Test cards for F.S. Test and FDP Plasma kits",
+     "F.S. Test"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K854015",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBN",
+      "created_date": "2021-01-27"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Staclot APC-R"
+    ],
+    "establishment_type": [
+     "Manufacture Device in the United States for Export Only"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGW",
+      "created_date": "2017-01-04"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest D-Di"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K964728",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient VII"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K933440",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-27"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom Protein C"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K854016",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JLA",
+      "created_date": "2021-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient II"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K934606",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-28"
+     },
+     {
+      "product_code": "GJS",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Calcium Chloride 025 M"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K895255",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GFO",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Stachrom Heparin"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K925433",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom HPIA"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K003767",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "LCO",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - C.K. Prest",
+     "C.K. Prest"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K792048",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGW",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT aPTT HS 10 ml",
+     "TriniCLOT aPTT HS 3 ml"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K881999",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIT",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Thrombin"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K884384",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJA",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3001573851",
+   "record": {
+    "proprietary_name": [
+     "STA R Max",
+     "STA R Max + cap piercing"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Gennevilliers",
+     "fei_number": "3001573851",
+     "registration_number": "8043723",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K151867",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2015-08-17"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Fibrinogen Kit",
+     "TriniCLOT Imidazole Buffer",
+     "TriniCAL Fibrinogen"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K971858",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KQJ",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - OWREN-KOLLER"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JCG",
+      "created_date": "2026-09-07"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Coag Control N + P"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K930923",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGC",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3001573851",
+   "record": {
+    "proprietary_name": [
+     "STA Compact Max",
+     "STA Compact Max + cap piercing"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Gennevilliers",
+     "fei_number": "3001573851",
+     "registration_number": "8043723",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K130090",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2013-03-05"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient XI"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K933444",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom PF4"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K862774",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "LCO",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "D-Dimer Control Level 2",
+     "TriniCHECK D-Dimer 2"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K013544",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient V"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K934605",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJS",
+      "created_date": "2007-12-21"
+     },
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Reptilase"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K840210",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JCO",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3001573851",
+   "record": {
+    "proprietary_name": [
+     "STA Compact Max + cap piercing",
+     "STA Compact Max"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Gennevilliers",
+     "fei_number": "3001573851",
+     "registration_number": "8043723",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K093167",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2010-04-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003943960",
+   "record": {
+    "proprietary_name": [
+     "KC1 Delta"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device for Another Party (Contract Manufacturer)"
+    ],
+    "registration": {
+     "name": "TCOAG DEUTSCHLAND GMBH",
+     "fei_number": "3003943960",
+     "registration_number": "3003943960",
+     "iso_country_code": "DE"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2010-06-09"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA Satellite"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K082248",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2021-01-27"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Liatest Protein S"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K912468",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "vWF Ag"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K220728",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2023-06-05"
+     },
+     {
+      "product_code": "GGP",
+      "created_date": "2023-06-05"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Staclot LA",
+     "Staclot LA 20"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K923731",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GFO",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient X"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K933441",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "PTT Automate",
+     "STA - PTT A"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K861190",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGW",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "STA® - Wash",
+     "STA® - Owren Koller",
+     "DT Wash (DTW)",
+     "DT Fluid (DTF)",
+     "STA - Desorb U (00975)",
+     "STA - Cleaner Solution (00973)"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device for Another Party (Contract Manufacturer)",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "PPM",
+      "created_date": "2012-02-29"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA Compact Max",
+     "STA Compact Max + cap piercing"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K130090",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Liatest D-Di"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K141144",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Stachrom Heparin"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K925433",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom b-TG"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K862775",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBX",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor VIII"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K893525",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2010-10-26"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3014240198",
+   "record": {
+    "proprietary_name": [
+     "Quantra Hemostasis Analyzer"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "HemoSonics, LLC (SC)",
+     "fei_number": "3014240198",
+     "registration_number": "3014240198",
+     "iso_country_code": "US"
+    },
+    "k_number": "DEN180017",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "QFR",
+      "created_date": "2019-04-15"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCHROM Antithrombin Xa"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K960871",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JBQ",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCHECK D-Dimer 1"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K003328",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIZ",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Staclot LA 20",
+     "Staclot LA"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K923731",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GFO",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "D-Di Test",
+     "Test cards for D-Di Test kit"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K890399",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GHH",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - System Control N + P",
+     "System Control N + P"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K943518",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2020-12-31"
+     },
+     {
+      "product_code": "GGC",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - System Control N + P",
+     "System Control N + P"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K943518",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGC",
+      "created_date": "2007-12-28"
+     },
+     {
+      "product_code": "GGN",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom IX:Ag"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K854312",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2021-01-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "PTT Automate",
+     "STA - PTT A"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K861190",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGW",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom PF4"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K862774",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "LCO",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA-R Evolution/Expert Series(XP)/E5",
+     "STA R Max + cap piercing",
+     "STA R Max",
+     "STA-R Evolution/Expert Series(XP)/E5 + cap piercing"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K082675",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Unicalibrator",
+     "Unicalibrator"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K922021",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIZ",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Staclot dRVV Screen 2",
+     "STA - Staclot dRVV Confirm",
+     "STA - Staclot dRVV Screen 5"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K061805",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIR",
+      "created_date": "2020-12-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient V"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K934605",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJS",
+      "created_date": "2007-12-28"
+     },
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom tPA"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device",
+     "Export Device to the United States But Perform No Other Operation on Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K971519",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCHECK Abnormal Control"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K904073",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGC",
+      "created_date": "2021-01-22"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "FDP Plasma",
+     "FDP Plasma Latex",
+     "FDP Plasma Buffer"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K920943",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "DAP",
+      "created_date": "2020-12-23"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA Coag Connexion",
+     "Coag.One server license",
+     "SCE upgrade to Coag.One server license",
+     "STA Coag Expert"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JQP",
+      "created_date": "2021-01-15"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Thrombin"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K884384",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJA",
+      "created_date": "2007-12-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3004737529",
+   "record": {
+    "proprietary_name": [
+     "Frozen Format LA Screen"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "DSRV, INC.",
+     "fei_number": "3004737529",
+     "registration_number": "3004737529",
+     "iso_country_code": "US"
+    },
+    "k_number": "K132130",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GIR",
+      "created_date": "2014-04-24"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor X"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K893523",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3001573851",
+   "record": {
+    "proprietary_name": [
+     "STA-R Evolution",
+     "STA R Max + cap piercing"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Gennevilliers",
+     "fei_number": "3001573851",
+     "registration_number": "8043723",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K082675",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JPA",
+      "created_date": "2008-11-18"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3001573851",
+   "record": {
+    "proprietary_name": [
+     "STA - Satellite Max"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Gennevilliers",
+     "fei_number": "3001573851",
+     "registration_number": "8043723",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K253658",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2026-10-16"
+     },
+     {
+      "product_code": "JPA",
+      "created_date": "2026-10-16"
+     },
+     {
+      "product_code": "DAP",
+      "created_date": "2026-10-16"
+     },
+     {
+      "product_code": "GGW",
+      "created_date": "2026-10-16"
+     },
+     {
+      "product_code": "GJS",
+      "created_date": "2026-10-16"
+     },
+     {
+      "product_code": "KQJ",
+      "created_date": "2026-10-16"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3008386529",
+   "record": {
+    "proprietary_name": [
+     "TriniCAL Reference Plasma"
+    ],
+    "establishment_type": [
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "TCOAG IRELAND LIMITED",
+     "fei_number": "3008386529",
+     "registration_number": "3008386529",
+     "iso_country_code": "IE"
+    },
+    "k_number": "K881348",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGN",
+      "created_date": "2010-05-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient XII"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K933438",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-27"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - Hepanorm H"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K854762",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "KFF",
+      "created_date": "2020-12-31"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor VII"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K893535",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "STA - FM Control",
+     "STA - Fondaparinux Control"
+    ],
+    "establishment_type": [
+     "Manufacture Device in the United States for Export Only"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "JJX",
+      "created_date": "2017-01-04"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "2245451",
+   "record": {
+    "proprietary_name": [
+     "TriniCLOT Factor XI"
+    ],
+    "establishment_type": [
+     "Complaint File Establishment per 21 CFR 820.198"
+    ],
+    "registration": {
+     "name": "DIAGNOSTICA STAGO, INC.",
+     "fei_number": "2245451",
+     "registration_number": "2245451",
+     "iso_country_code": "US"
+    },
+    "k_number": "K893536",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2021-01-28"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "Asserachrom VWF:Ag"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K860371",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GGP",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  },
+  {
+   "type": "confirmed_registration_fei",
+   "fei": "3003565434",
+   "record": {
+    "proprietary_name": [
+     "STA - Deficient XI"
+    ],
+    "establishment_type": [
+     "Export Device to the United States But Perform No Other Operation on Device",
+     "Manufacture Medical Device"
+    ],
+    "registration": {
+     "name": "Diagnostica Stago - Taverny",
+     "fei_number": "3003565434",
+     "registration_number": "9710666",
+     "iso_country_code": "FR"
+    },
+    "k_number": "K933444",
+    "pma_number": "",
+    "products": [
+     {
+      "product_code": "GJT",
+      "created_date": "2007-12-21"
+     }
+    ]
+   }
+  }
+ ],
+ "match_type_note": "Exact supplied manufacturer FEI source rows",
+ "safety": "Public subset omits individual FDA regulatory correspondent/contact details and source openFDA harmonized arrays.",
+ "publication_date": "2026-12-01"
+}
