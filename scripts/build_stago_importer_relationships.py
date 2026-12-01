@@ -43,6 +43,7 @@ def download(url,target):
             f.write(piece);h.update(piece)
     return h.hexdigest(),target.stat().st_size
 def iter_rows(file):
+    csv.field_size_limit(16 * 1024 * 1024)
     with zipfile.ZipFile(file) as z:
         members=[x for x in z.infolist() if not x.is_dir() and
                  x.filename.lower().endswith((".txt",".csv",".psv"))]
@@ -50,7 +51,8 @@ def iter_rows(file):
         for m in members:
             with z.open(m) as inp:
                 header=inp.readline().decode("utf-8-sig","replace")
-                delimiter="|" if "|" in header else "\t" if "\t" in header else ","
+                delimiter="|" if "|" in header else "\t" if "\t" in header else "," if "," in header else None
+                if delimiter is None:raise ValueError("No supported delimiter in FDA "+m.filename+": "+header[:250])
                 # Need rewind for DictReader to own the header.
                 inp.seek(0)
                 reader=csv.DictReader(io.TextIOWrapper(inp,encoding="utf-8-sig",errors="replace",newline=""),delimiter=delimiter)
@@ -74,6 +76,7 @@ def main():
     matches={};reg_keys=set();registration_by_key={};fda_rows={}
     def fetch_source(kind):
         file_name=SOURCES[kind];url=HOST+file_name
+        print("FDA_IMPORTER_SOURCE",kind,url,flush=True)
         with tempfile.TemporaryDirectory() as tmp:
             file=pathlib.Path(tmp)/file_name
             sha,nbytes=download(url,file)
