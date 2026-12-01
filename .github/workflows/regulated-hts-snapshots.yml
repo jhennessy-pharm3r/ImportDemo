@@ -1,4 +1,4 @@
-name: Official IVD and instrument HTS snapshots
+name: Official IVD and instrument HTS snapshots (documented export API recheck)
 on:
   workflow_dispatch:
   push:
@@ -22,7 +22,9 @@ jobs:
           name: official-hts-reference-snapshots
           path: reports/regulated/hts-snapshots.json
       - name: Commit measured reference data
+        if: always()
         run: |
+          test -f reports/regulated/hts-snapshots.json
           git config user.name 'Pharm3r evidence audit'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add reports/regulated/hts-snapshots.json

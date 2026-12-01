@@ -35,10 +35,43 @@ def snapshot(release):
         if not all(any(x["heading"]==h and len(x["digits"])==10 for x in out) for h in HEADINGS):raise ValueError("Missing heading statistical lines")
         return {**source,"status":"verified_official_snapshot","http_status":status,"source_sha256":hashlib.sha256(raw).hexdigest(),"source_bytes":len(raw),"source_rows":len(data),"reference_rows":len(out),"statistical_10_digit_rows":sum(len(x["digits"])==10 for x in out),"records":out}
     except Exception as e:return {**source,"status":"blocked_or_validation_failed","error":type(e).__name__+": "+str(e)[:300],"http_status":getattr(e,"code",None),"records":[]}
+def public_api():
+    base="https://hts.usitc.gov/reststop"
+    def get(url):
+        with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Pharm3r official HTS reference audit","Accept":"application/json"}),timeout=60) as r:
+            raw=r.read(8*1024*1024+1)
+            if len(raw)>8*1024*1024:raise ValueError("Response too large")
+            return raw,r.status
+    out={"status":"blocked_or_validation_failed","sources":[]}
+    try:
+        raw,status=get(base+"/currentRelease")
+        version=json.loads(raw.decode("utf-8-sig"))
+        out["release_metadata"]=version
+        out["release_metadata_sha256"]=hashlib.sha256(raw).hexdigest()
+        if "23" not in json.dumps(version) or "2026" not in json.dumps(version):raise ValueError("Current release not identified as 2026 revision 23")
+        for h in sorted(HEADINGS):
+            url=base+f"/exportList?format=JSON&from={h}&to={h}&styles=false"
+            raw,status=get(url);rows=json.loads(raw.decode("utf-8-sig"))
+            if not isinstance(rows,list):raise ValueError("Expected JSON row array")
+            selected=[]
+            for i,row in enumerate(rows):
+                digits=re.sub(r"\\D","",str(row.get("htsno") or ""))
+                if digits.startswith(h) and len(digits) in {4,6,8,10}:
+                    selected.append({"htsus":row.get("htsno"),"digits":digits,"description":row.get("description"),"general":row.get("general"),"special":row.get("special"),"other":row.get("other"),"source_row_index":i,"product_assignment_verified":False,"pga_flag_verified":False})
+            if not any(len(x["digits"])==10 for x in selected):raise ValueError("No 10-digit records in "+h)
+            out["sources"].append({"heading":h,"url":url,"http_status":status,"source_sha256":hashlib.sha256(raw).hexdigest(),"source_bytes":len(raw),"records":selected})
+        out["status"]="verified_current_export"
+    except Exception as e:
+        out["error"]=type(e).__name__+": "+str(e)[:300]
+        out["http_status"]=getattr(e,"code",None)
+    return out
+
 def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:versions=list(pool.map(snapshot,RELEASES))
-    result={"as_of":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"reference_snapshots_only","headings":sorted(HEADINGS),"versions":versions,"limitations":["Selected publication snapshots, not exhaustive effective-date legal tariff history.","Column 1 and 2 text does not establish Chapter 99 duties, special origin eligibility or payable duty.","No Stago SKU, FDA product code, shipment or ACE PGA flag is assigned an HTSUS code."]}
+    api=public_api()
+    print("USITC PUBLIC EXPORT",api["status"],api.get("error",""),flush=True)
+    result={"current_public_api":api,"as_of":datetime.datetime.now(datetime.timezone.utc).isoformat(),"status":"reference_snapshots_only","headings":sorted(HEADINGS),"versions":versions,"limitations":["Selected publication snapshots, not exhaustive effective-date legal tariff history.","Column 1 and 2 text does not establish Chapter 99 duties, special origin eligibility or payable duty.","No Stago SKU, FDA product code, shipment or ACE PGA flag is assigned an HTSUS code."]}
     OUT.parent.mkdir(parents=True,exist_ok=True);OUT.write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n")
     for x in versions:print(x["release"],x["status"],x.get("reference_rows"),x.get("statistical_10_digit_rows"),x.get("error",""),flush=True)
-    if not any(x["status"]=="verified_official_snapshot" for x in versions):raise SystemExit("No verified USITC snapshot")
+    if not any(x["status"]=="verified_official_snapshot" for x in versions) and api.get("status")!="verified_current_export":raise SystemExit("No verified USITC snapshot or public API export")
 if __name__=="__main__":main()
