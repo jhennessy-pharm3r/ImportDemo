@@ -8,11 +8,13 @@ main=json.loads((root/"data/fda_imports.json").read_text())
 companies=json.loads((root/"data/intelligence/companies.json").read_text())
 products=json.loads((root/"data/intelligence/products.json").read_text())
 origin_code=collections.Counter();origin_company=collections.Counter();company_code=collections.Counter()
+intersections=collections.Counter()
 for shard in "0123456789abcdef":
     for cid,code,origin,status,week,count in json.loads((root/f"data/intelligence/company-links/{shard}.json").read_text()):
         origin_code[(origin,code)]+=count
         origin_company[(origin,cid)]+=count
         company_code[(cid,code)]+=count
+        intersections[(cid,code,origin,status,week)]+=count
 expected=main["aggregate"]["fullCohortRows"]
 assert sum(company_code.values())==expected
 assert sum(origin_code.values())==expected==sum(origin_company.values())
@@ -50,6 +52,8 @@ doc={
  "companyCodeCounts":[[cid,code,n] for (cid,code),n in sorted(company_code.items())],
  "originCodeCounts":[[co,code,n] for (co,code),n in sorted(origin_code.items())],
  "originCompanyCounts":[[co,cid,n] for (co,cid),n in sorted(origin_company.items())],
+ "linkCounts":[[cid,code,co,action,week,n] for (cid,code,co,action,week),n in sorted(intersections.items())],
+ "sampleRows":[{**row,"sourcePeriod":"2026-10"} for row in main["rows"]],
 }
 path=root/"data/history/2026-10.json";path.parent.mkdir(exist_ok=True,parents=True)
 path.write_text(json.dumps(doc,separators=(",",":"),ensure_ascii=False),encoding="utf-8")
