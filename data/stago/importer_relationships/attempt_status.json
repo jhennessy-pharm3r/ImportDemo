@@ -2,6 +2,6 @@
   "source": "FDA official registration and device importer declaration ZIPs",
   "status": "success",
   "exit_code": 0,
-  "diagnostics_tail": "FDA_IMPORTER_SOURCE registration https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip\nFDA_IMPORTER_SOURCE non_registered_importers https://www.accessdata.fda.gov/premarket/ftparea/Non_Reg_Imp_ID_by_Manu.zip\nFDA_IMPORTER_SOURCE registered_importers_identified_by_manufacturers https://www.accessdata.fda.gov/premarket/ftparea/Reg_Imp_ID_by_Manu.zip\nFDA_IMPORTER_SOURCE manufacturers_identified_by_importers https://www.accessdata.fda.gov/premarket/ftparea/Manu_ID_by_Imp.zip\nFDA registered Stago FEIs: 7 FDA declared importer link rows: 303\n",
+  "diagnostics_tail": "FDA_IMPORTER_SOURCE registration https://www.accessdata.fda.gov/premarket/ftparea/Registration.zip\nFDA candidate FEI current registration matches: 0 / 5\nFDA_IMPORTER_SOURCE non_registered_importers https://www.accessdata.fda.gov/premarket/ftparea/Non_Reg_Imp_ID_by_Manu.zip\nFDA_IMPORTER_SOURCE registered_importers_identified_by_manufacturers https://www.accessdata.fda.gov/premarket/ftparea/Reg_Imp_ID_by_Manu.zip\nFDA_IMPORTER_SOURCE manufacturers_identified_by_importers https://www.accessdata.fda.gov/premarket/ftparea/Manu_ID_by_Imp.zip\nFDA registered Stago FEIs: 7 FDA declared importer link rows: 303\n",
   "note": "A failed download means unavailable or processing blocked, not zero declared importer relationships."
 }
