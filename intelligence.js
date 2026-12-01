@@ -167,6 +167,7 @@ async function productProfile(code){
     stat("Reported manufacturer identities",num(p.companyCount))+
     stat("Manufacturers with FEI",num(p.feiCount))+
     stat("Reported source countries",num(origins.filter(x=>x[0]!=="Unknown").length))+'</div>'+
+    (code==="65NCY64"?'<div class="int-alert"><strong>Potential specialty-pharmaceutical review:</strong> Commerce\&#39;s September 23, 2026 notice identifies nuclear medicines among possible specialty treatment categories. This FDA radioactive-agent code does not itself prove product qualification or any tariff exemption. See the <a href="https://www.govinfo.gov/content/pkg/FR-2026-09-23/html/2026-19498.htm" target="_blank" rel="noopener">official Commerce definition</a>.</div>':'')+
     '<div class="int-actions"><button class="int-action" data-tariff-product="'+esc(code)+'">Review U.S. tariff rules →</button>'+
     '<a class="int-action" href="'+productBuilder+'" target="_blank" rel="noopener">FDA code definitions ↗</a></div>'+
     '<div class="int-grid"><div class="int-panel"><h3>Companies reporting this FDA classification</h3>'+
