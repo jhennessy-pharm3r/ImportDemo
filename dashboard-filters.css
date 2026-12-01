@@ -29,3 +29,5 @@
 @media(max-width:1020px){.dashboard-filterbar{padding:13px}.source-world-map-large{height:475px}}
 @media(max-width:630px){.source-world-map{height:285px}.source-world-map-large{height:430px}.dashboard-filterbar input,.dashboard-filterbar select{min-width:calc(50% - 8px);flex-basis:calc(50% - 8px)}.dashboard-filterbar #search{min-width:100%}.dashboard-filterlabel{display:block}.dashboard-filterlabel span{display:block;margin-top:5px}.dashboard-filterbar .btn{width:100%}.source-world-map .leaflet-control-zoom{display:none}}
 @media print{.dashboard-filterbar,#overviewMapPanel,#atlasMap,#overviewMap,.source-world-map,.atlas-country{display:none!important}}
+
+@media(max-width:630px){.dashboard-filterbar #countryFilter,.dashboard-filterbar #manufacturerFilter,.dashboard-filterbar #productFilter,.dashboard-filterbar #search{min-width:100%;flex-basis:100%}}
