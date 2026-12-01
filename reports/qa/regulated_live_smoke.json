@@ -1,16 +1,28 @@
 {
   "status": "PASS",
-  "checked_at_utc": "2026-12-01T18:40:21.436082+00:00",
+  "checked_at_utc": "2026-12-01T18:41:59.581528+00:00",
   "public_site": "https://jhennessy-pharm3r.github.io/ImportDemo/",
   "check_type": "HTTP 200 and exact content SHA-256 comparison against checked-out main branch",
-  "expected_asset_count": 25,
-  "matching_asset_count": 25,
+  "expected_asset_count": 26,
+  "matching_asset_count": 26,
   "attempts": [
     {
       "attempt": 1,
-      "checked_at_utc": "2026-12-01T18:40:18.222000+00:00",
-      "matched": 25,
-      "total": 25
+      "checked_at_utc": "2026-12-01T18:41:15.679685+00:00",
+      "matched": 18,
+      "total": 26
+    },
+    {
+      "attempt": 2,
+      "checked_at_utc": "2026-12-01T18:41:36.294554+00:00",
+      "matched": 18,
+      "total": 26
+    },
+    {
+      "attempt": 3,
+      "checked_at_utc": "2026-12-01T18:41:56.250855+00:00",
+      "matched": 26,
+      "total": 26
     }
   ],
   "assets": [
@@ -47,10 +59,10 @@
     {
       "path": "regulated-materials.js",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.js",
-      "local_sha256": "e7fafa98ec282319ba79956f6b61be1cea3c00120eb50350add0a7741803fd4c",
-      "local_bytes": 66948,
-      "remote_sha256": "e7fafa98ec282319ba79956f6b61be1cea3c00120eb50350add0a7741803fd4c",
-      "remote_bytes": 66948,
+      "local_sha256": "acad8c80e3e629679fd380dba30bb10737ec7abd2a8f204d42564c0eb55e044e",
+      "local_bytes": 73658,
+      "remote_sha256": "acad8c80e3e629679fd380dba30bb10737ec7abd2a8f204d42564c0eb55e044e",
+      "remote_bytes": 73658,
       "http_status": 200,
       "match": true
     },
@@ -67,10 +79,10 @@
     {
       "path": "regulated-materials.css",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/regulated-materials.css",
-      "local_sha256": "2e748954f5ac2ed69e7beb80e6321b0cc014e011211122a53da07e93ce158bfb",
-      "local_bytes": 7971,
-      "remote_sha256": "2e748954f5ac2ed69e7beb80e6321b0cc014e011211122a53da07e93ce158bfb",
-      "remote_bytes": 7971,
+      "local_sha256": "32e26827b7aedf45ae61a2665a48184d7cd757bcf9bb2555eafd9e9acf6d0ec4",
+      "local_bytes": 8442,
+      "remote_sha256": "32e26827b7aedf45ae61a2665a48184d7cd757bcf9bb2555eafd9e9acf6d0ec4",
+      "remote_bytes": 8442,
       "http_status": 200,
       "match": true
     },
@@ -87,10 +99,10 @@
     {
       "path": "data/stago/catalogues/product_master.json",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/stago/catalogues/product_master.json",
-      "local_sha256": "05ea426dc1b8b35cef7375828a1a8d82e467470dab0e295a73ba7ca96b1a6d8d",
-      "local_bytes": 87287,
-      "remote_sha256": "05ea426dc1b8b35cef7375828a1a8d82e467470dab0e295a73ba7ca96b1a6d8d",
-      "remote_bytes": 87287,
+      "local_sha256": "3fdbaa23e1a42bd1549b090e989fda6d42895190c3c9a9e081607e719490fb33",
+      "local_bytes": 87976,
+      "remote_sha256": "3fdbaa23e1a42bd1549b090e989fda6d42895190c3c9a9e081607e719490fb33",
+      "remote_bytes": 87976,
       "http_status": 200,
       "match": true
     },
@@ -117,10 +129,10 @@
     {
       "path": "data/regulated/source_registry.json",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/source_registry.json",
-      "local_sha256": "dc05b4d02719ba9518a0ad3dff0bc3c88e998b1e5793ad352c74e7155a03be73",
-      "local_bytes": 23564,
-      "remote_sha256": "dc05b4d02719ba9518a0ad3dff0bc3c88e998b1e5793ad352c74e7155a03be73",
-      "remote_bytes": 23564,
+      "local_sha256": "dcbeda859be73589fe400d430a2a73dbc4ad4ad3c1d4d8df099273734c71b0c6",
+      "local_bytes": 24359,
+      "remote_sha256": "dcbeda859be73589fe400d430a2a73dbc4ad4ad3c1d4d8df099273734c71b0c6",
+      "remote_bytes": 24359,
       "http_status": 200,
       "match": true
     },
@@ -147,10 +159,10 @@
     {
       "path": "data/regulated/source_expansion_status.json",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/source_expansion_status.json",
-      "local_sha256": "7ee8280d332853b429d309a1a629cd3f0b0c8caebd7d53a7eac4ace1aee3bfd1",
-      "local_bytes": 11380,
-      "remote_sha256": "7ee8280d332853b429d309a1a629cd3f0b0c8caebd7d53a7eac4ace1aee3bfd1",
-      "remote_bytes": 11380,
+      "local_sha256": "9a93ce2b49c59865c342caababab07499d09b915b97b85a2e7313b2650c2c858",
+      "local_bytes": 11444,
+      "remote_sha256": "9a93ce2b49c59865c342caababab07499d09b915b97b85a2e7313b2650c2c858",
+      "remote_bytes": 11444,
       "http_status": 200,
       "match": true
     },
@@ -175,12 +187,22 @@
       "match": true
     },
     {
+      "path": "data/regulated/hts_normalized_history.json",
+      "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/hts_normalized_history.json",
+      "local_sha256": "0edcfdf668f73123901cf375a60215db14d894928f6ae78a7a880559721a92c4",
+      "local_bytes": 430857,
+      "remote_sha256": "0edcfdf668f73123901cf375a60215db14d894928f6ae78a7a880559721a92c4",
+      "remote_bytes": 430857,
+      "http_status": 200,
+      "match": true
+    },
+    {
       "path": "data/regulated/stago_catalogue_history.json",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/stago_catalogue_history.json",
-      "local_sha256": "9e45dedd7d3c4f499dfc7b86ec8f539cf9171a3663c1188536b766a95af24db0",
-      "local_bytes": 502311,
-      "remote_sha256": "9e45dedd7d3c4f499dfc7b86ec8f539cf9171a3663c1188536b766a95af24db0",
-      "remote_bytes": 502311,
+      "local_sha256": "01f73b3283f6dd9df7024a48916a4514c93fac0dc9a7fb80290184e8b072d811",
+      "local_bytes": 504198,
+      "remote_sha256": "01f73b3283f6dd9df7024a48916a4514c93fac0dc9a7fb80290184e8b072d811",
+      "remote_bytes": 504198,
       "http_status": 200,
       "match": true
     },
@@ -197,10 +219,10 @@
     {
       "path": "data/regulated/stago_candidate_registry_review.json",
       "url": "https://jhennessy-pharm3r.github.io/ImportDemo/data/regulated/stago_candidate_registry_review.json",
-      "local_sha256": "c3c9aa16c0c3c3af9fa31b8e214e796d22fef3b8498dd50e2f858233fc01bb31",
-      "local_bytes": 7520,
-      "remote_sha256": "c3c9aa16c0c3c3af9fa31b8e214e796d22fef3b8498dd50e2f858233fc01bb31",
-      "remote_bytes": 7520,
+      "local_sha256": "a074690afd73ddeb6e6b8abe467443904c327326629b6f27f350d88ba59f994e",
+      "local_bytes": 8785,
+      "remote_sha256": "a074690afd73ddeb6e6b8abe467443904c327326629b6f27f350d88ba59f994e",
+      "remote_bytes": 8785,
       "http_status": 200,
       "match": true
     },
