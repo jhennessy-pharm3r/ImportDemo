@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pharm3r source-backed regulated material, diagnostic product and import exposure intelligence demonstration.">
+<title>Pharm3r | Regulated Materials &amp; Trade Exposure</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="regulated-materials.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="logo">pharm<em>3</em>r<small>IMPORT INTELLIGENCE</small></div>
+<div class="sidebar-sub">Regulated Materials &amp; Trade Exposure</div>
+<nav class="nav" aria-label="Regulated materials views">
+<a href="#/overview" data-tab="overview"><span class="glyph">◫</span>Overview</a>
+<a href="#/company" data-tab="company"><span class="glyph">⌂</span>Company exposure</a>
+<a href="#/products" data-tab="products"><span class="glyph">▣</span>Products &amp; reagents</a>
+<a href="#/materials" data-tab="materials"><span class="glyph">◇</span>Materials explorer</a>
+<a href="#/dea" data-tab="dea"><span class="glyph">⚖</span>DEA &amp; chemicals</a>
+<a href="#/animal" data-tab="animal"><span class="glyph">♧</span>Animal &amp; wildlife</a>
+<a href="#/imports" data-tab="imports"><span class="glyph">↔</span>Imports &amp; tariffs</a>
+<a href="#/timeline" data-tab="timeline"><span class="glyph">▤</span>Regulatory timeline</a>
+<a href="#/sources" data-tab="sources"><span class="glyph">◉</span>Source quality</a>
+<a href="#/stago" data-tab="stago"><span class="glyph">◈</span>Stago case study</a>
+</nav>
+<div class="nav-return"><a href="./">← Full ImportDemo</a><p class="tiny"><a href="stago.html">Stago facility directory</a></p></div>
+<div class="navfoot">Official evidence and clearly labeled hypotheses<br>Not a legal tariff, customs or permit determination</div>
+</aside>
+<main class="main">
+<div class="topline"><div>
+<div class="eyebrow">Life sciences / United States / Global supply chain</div>
+<h1 id="heading">Regulated Materials &amp; Trade Exposure</h1>
+<p id="subtitle">Explore verified source records and carefully qualified potential supply-chain exposures.</p>
+</div><div><button class="btn" id="share">Copy filtered link</button> <button class="btn" id="clear">Reset filters</button></div></div>
+<div class="sourcing"><strong>Evidence before inference</strong><p>Stago is the detailed pilot. FDA product listings, commercial catalogues, assay analytes, ingredients, UDI labelers and import shipment lines are different types of evidence. Potential relationships never become verified shipments without direct identifiers.</p></div>
+<div class="filterbar">
+<input id="q" aria-label="Search all relevant records" type="search" placeholder="Search product, FEI, material, catalogue, device ID…" autocomplete="off">
+<select id="country" aria-label="Country filter"><option value="">All countries</option></select>
+<select id="category" aria-label="Regulatory material category"><option value="">All material classes</option></select>
+<select id="evidence" aria-label="Evidence confidence"><option value="">All evidence</option><option value="documented">Documented content</option><option value="potential">Potential / review</option><option value="reference">Reference only</option></select>
+</div>
+<div id="tab-view" class="tab-view active" aria-live="polite"><div class="empty">Loading verified source data…</div></div>
+<div class="footnote">Source-backed pilot, not evidence of violations or an exhaustive global import ledger. Displayed numbers specify their underlying denominator and data vintage. <a href="https://github.com/jhennessy-pharm3r/ImportDemo/pull/4" target="_blank" rel="noopener">View source methodology and open validation work</a>.</div>
+</main>
+</div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="regulated-materials.js"></script>
+</body></html>
