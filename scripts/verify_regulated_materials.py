@@ -95,7 +95,10 @@ assert "data/regulated/source_registry.json" in script
 for term in ("overview","company","products","materials","dea","animal","imports","timeline","sources","stago"):
     assert f'data-tab="{term}"' in page
 assert "countryMap" in script and "hashchange" in script and "popstate" in script
-assert "Product-specific import links" in script and "Not verified" in script
+assert "Manufacturer + FDA code overlaps" in script
+assert "Evidence grade D" in script
+assert "No verified commercial SKU or HTSUS assignment" in script
+assert "Original FDA archive" in script
 print(json.dumps({
     "facilities":len(fac["facilities"]),"known_feis":len(feis),
     "catalogue_references":len(catalogue["products"]),
