@@ -1,5 +1,40 @@
 # Pharm3r | U.S. FDA Import Intelligence Demo
 
+## December 1, 2026 — Expanded official FDA drug registries and U.S. tariff research
+
+ImportDemo now includes a separate **Marketed Drugs / NDC** directory and richer **Section 232 tariff intelligence**. These regulator records supplement the verified August–October import observations, but do not turn labeler/product names into proven shipment or factory relationships.
+
+### Four complete official FDA datasets
+
+The `scripts/build_fda_registries.py` pipeline downloads every source part advertised by the [official FDA data manifest](https://api.fda.gov/download.json), reconciles original result counts, and retains original ZIP SHA-256 and CRC-32, date and URL.
+
+| FDA source | Download records | Independently reported details |
+|---|---:|---|
+| NDC Directory (Dec. 1, 2026) | 138,687 | Marketed-product NDCs, brand/generic names, labelers, ingredients, routes and forms |
+| Drugs@FDA (Dec. 1, 2026) | 29,491 | Application numbers, sponsors and approved products |
+| Orange Book (Dec. 1, 2026) | 48,990 | Application/product, therapeutic equivalence, patent and exclusivity records |
+| Drug enforcement (Nov. 30, 2026) | 18,202 | Recalling firms, recall status, classification and reasons |
+
+The exact-name matching produced **30,433 NDC product listings** associated with **933 independently identified FDA import companies**; **5,990 exact Drugs@FDA applications** and **5,875 exact Orange Book application matches**, plus **1,694 historical recall reports** matched by recalling-firm name to **157 import company identities**. **23,545 ambiguous NDC source-name matches were not asserted as direct entity associations.**
+
+These are **labeler/recalling-firm names**, NOT independently proven FEI-to-NDC physical manufacturing, imported shipment identity, legal ownership, product-specific recalls or API supply. NDC listings are not FDA approval; FDA NDC omits many bulk APIs and products intended for further processing. Orange Book patent information does not establish the Section 232 patent treatment of imported goods.
+
+The `data/registries/` folder contains a source manifest, complete name-matched company records, a searchable NDC index, 16 lazy manufacturer-product shards, and exact application references. The client-facing route is `#/ndc`. Company profile pages retain source evidence separately from import observations.
+
+### Expanded U.S. pharmaceutical tariff reference and country screening
+
+`data/tariff_catalog.json` combines the official [Commerce September 23 notice](https://www.govinfo.gov/content/pkg/FR-2026-09-23/html/2026-19498.htm), [CBP September 28 instructions](https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42cf077), and [USITC HTS 2026 Revision 23](https://hts.usitc.gov/). It retains original source SHA-256.
+
+- **149 amended Annex I ten-digit HTSUS codes**: 72 Chapter 29 and 77 Chapter 30 classifications. Every entry includes its official USITC description and published Column 1 General/Special and Column 2 reference text.
+- **31 jurisdictions** qualify for the conditional 15% combined Section 232 category and **46 jurisdictions** are on a separate specialty pharmaceutical eligibility list; these overlap. A jurisdiction match does not establish product eligibility.
+- **137 observed FDA-reported origins** across **291,602 FDA product-line observations**, with independent country-policy context, selectable in the global map and dashboards.
+- Nine specialty drug families and the Commerce supporting-evidence fields required for an urgent U.S. health-need decision.
+- Searchable and selectable 149-code customs reference, exportable country policy context, and source-linked legal implementation timeline.
+
+**No FDA import line has an independently identified ten-digit HTSUS or an assigned legal duty.** FDA origin is not verified customs origin. Combined 15% or 100% rates are not the same as 0% *additional* Section 232: ordinary and other applicable duties may remain. Company agreements, use, classification, patent status and actual customs entries require separate verification.
+
+---
+
 ## December 1, 2026 — Three verified source archives and synchronized global dashboards
 
 The source-backed demonstration now covers complete public FDA August, September and October 2026 shipment archive ZIP members, not just October. **All counts below represent FDA entry/document/product-line records, not unique shipments or customs entries.**

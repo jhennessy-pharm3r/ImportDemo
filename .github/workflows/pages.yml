@@ -7,6 +7,9 @@ on:
       - intelligence.js
       - intelligence.css
       - tariff.js
+      - tariff-enrichment.js
+      - registry.js
+      - registry.css
       - tariff-layout.css
       - dashboard-filters.js
       - dashboard-filters.css
@@ -37,6 +40,8 @@ jobs:
           node --check intelligence.js
           node --check dashboard-filters.js
           node --check tariff.js
+          node --check tariff-enrichment.js
+          node --check registry.js
           python - <<'PY'
           import json,pathlib
           p=pathlib.Path("data/history/master_manifest.json")
@@ -48,6 +53,22 @@ jobs:
           assert m["fdaProductCodes"] == o["distinctFdaCodes"] == 13957
           assert len(json.loads(pathlib.Path("data/geo/countries_110m.geojson").read_text(encoding="utf-8"))["features"])>220
           assert pathlib.Path("vendor/leaflet/LICENSE").is_file()
+          ndc=json.loads(pathlib.Path("data/registries/manifest.json").read_text(encoding="utf-8"))
+          ndc_index=json.loads(pathlib.Path("data/registries/ndc_index.json").read_text(encoding="utf-8"))
+          assert ndc["counts"]["ndcSourceRecords"]==138687
+          assert ndc["counts"]["ndcProductNameMatched"]==len(ndc_index)==30433
+          assert ndc["counts"]["matchedNdcApplications"]==5990
+          assert ndc["counts"]["matchedOrangeBookApplications"]>5000
+          assert len(ndc["meta"]["sources"])==4
+          assert all(len(x["zipSHA256"])==64 for x in ndc["meta"]["sources"].values())
+          tariff=json.loads(pathlib.Path("data/tariff_catalog.json").read_text(encoding="utf-8"))
+          assert tariff["coverage"]["amendedAnnexICodeCount"]==149
+          assert tariff["coverage"]["fdaSourceProductLineRows"]==291602
+          assert tariff["coverage"]["observedFdaOriginCountries"]==137
+          assert tariff["coverage"]["specialtyEligibleJurisdictions"]==46
+          assert tariff["coverage"]["preferentialCombinedFifteenPercentJurisdictions"]==31
+          assert all(x["description"] for x in tariff["classificationCatalogue"])
+          print("Verified 4 official FDA registry files, marketed-drug index and Section 232 HTSUS classification catalogue")
           print("Verified three-month master directory, world map and local Leaflet assets")
           PY
       - name: Verify published FDA lineage and period reconciliation

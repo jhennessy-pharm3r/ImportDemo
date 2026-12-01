@@ -1,0 +1,48 @@
+name: Refresh official pharmaceutical HTSUS classifications and country policy
+on:
+  push:
+    branches: [feature/tariff-detail-fda-enrichment-dec2026]
+    paths:
+      - scripts/build_tariff_catalog.py
+      - .github/workflows/tariff-detail.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: importdemo-2026-official-tariff-detail
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve official USITC 2026 Revision 23 tariff rows, Commerce and CBP rule notices
+        run: python -u scripts/build_tariff_catalog.py
+      - name: Enforce source integrity and refrain from product/HTS inference
+        run: |
+          python - <<'PY'
+          import json,collections
+          d=json.load(open('data/tariff_catalog.json'))
+          c=d['coverage']
+          assert c['amendedAnnexICodeCount']==149
+          assert c['chapter29Codes']+c['chapter30Codes']==149
+          assert c['fdaSourceProductLineRows']==291602
+          assert c['specialtyEligibleJurisdictions']==46
+          assert c['preferentialCombinedFifteenPercentJurisdictions']==31
+          assert sum(d['countryGroupCounts'].values())==291602
+          assert len({x['htsus'] for x in d['classificationCatalogue']})==149
+          assert all(x['description'] and x['notMaterialIdentifier'] for x in d['classificationCatalogue'])
+          assert all(len(x['sha256'])==64 for x in d['sourceProvenance'].values())
+          assert len(d['specialtyProducts'])==9
+          print('PASS official Section 232 and FDA geographic provenance',c)
+          PY
+      - name: Commit audited tariff catalogue and source-country context
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/tariff_catalog.json
+          git commit -m 'data: USITC duty columns, Section 232 product exceptions and 137 country screening contexts'
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

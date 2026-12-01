@@ -1,0 +1,74 @@
+name: Verify FDA NDC enrichment and 2026 Section 232 tariffs
+on:
+  push:
+    branches: [feature/tariff-detail-fda-enrichment-dec2026]
+    paths:
+      - index.html
+      - registry.js
+      - registry.css
+      - tariff-enrichment.js
+      - intelligence.js
+      - tariff.js
+      - tariff-layout.css
+      - data/registries/**
+      - data/tariff_catalog.json
+      - scripts/test_registry_tariff.cjs
+      - scripts/verify_demo.py
+      - .github/workflows/registry-tariff-qa.yml
+  workflow_dispatch:
+concurrency:
+  group: importdemo-registry-tariff-browser-qa
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate HTML, source provenance and JS syntax
+        run: |
+          python scripts/verify_demo.py
+          python scripts/verify_intelligence.py
+          python scripts/verify_history.py
+          node --check registry.js
+          node --check tariff-enrichment.js
+          node --check intelligence.js
+          node --check dashboard-filters.js
+          node --check tariff.js
+          python - <<'PY'
+          import json
+          m=json.load(open('data/registries/manifest.json'))
+          assert m["counts"]["ndcProductNameMatched"]==30433
+          assert m["counts"]["matchedNdcApplications"]==5990
+          assert m["counts"]["matchedOrangeBookApplications"]==5875
+          assert len(m['meta']['sources'])==4
+          t=json.load(open('data/tariff_catalog.json'))
+          assert t["coverage"]["amendedAnnexICodeCount"]==149
+          assert t["coverage"]["observedFdaOriginCountries"]==137
+          assert sum(t["countryGroupCounts"].values())==291602
+          print("Verified source evidence, FDA company/product relationships and tariff reference")
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install browser runner without apt package changes
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+      - name: Serve source-backed ImportDemo and exercise integrated browser
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/importdemo_registry_server.log 2>&1 &
+          node scripts/test_registry_tariff.cjs
+          node scripts/test_feature_ui.cjs
+          node scripts/test_dashboard_filters.cjs
+          node scripts/test_tariff_layout.cjs
+      - name: Save screenshots from all new and regression views
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: importdemo-fda-registries-2026-tariff-browser
+          path: screenshots/
+          retention-days: 14
+          if-no-files-found: warn

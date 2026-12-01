@@ -1,0 +1,53 @@
+name: Enrich ImportDemo from full official FDA drug registries
+on:
+  push:
+    branches: [feature/tariff-detail-fda-enrichment-dec2026]
+    paths:
+      - scripts/build_fda_registries.py
+      - .github/workflows/fda-registries.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: importdemo-official-fda-registry-refresh
+  cancel-in-progress: false
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download complete FDA NDC, Drugs@FDA, Orange Book and enforcement records
+        run: python -u scripts/build_fda_registries.py
+      - name: Verify complete original source counts and attribution limits
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          d=pathlib.Path("data/registries")
+          m=json.loads((d/"manifest.json").read_text(encoding="utf-8"))
+          c=json.loads((d/"companies.json").read_text(encoding="utf-8"))
+          n=json.loads((d/"ndc_products.json").read_text(encoding="utf-8"))
+          a=json.loads((d/"drugsfda_applications.json").read_text(encoding="utf-8"))
+          o=json.loads((d/"orangebook_applications.json").read_text(encoding="utf-8"))
+          counts=m["counts"]
+          for key,source in m["meta"]["sources"].items():
+              assert source["records"]>1000
+              assert len(source["zipSHA256"])==64
+              assert len(source["zipCRC32"])==8
+          assert len(n)==counts["ndcProductNameMatched"]
+          assert len(a)==counts["matchedNdcApplications"]
+          assert len(o)==counts["matchedOrangeBookApplications"]
+          assert all(key.startswith("FEI:") or key.startswith("NO_FEI:") for key in c)
+          assert all(item["evidence"].startswith("Exact normalized name") for item in n.values())
+          assert all(item.get("evidenceLimitations") for item in c.values())
+          print("FDA official registry match integrity pass",json.dumps(counts,indent=2))
+          PY
+      - name: Commit normalized regulator-indexes with source SHA-256
+        run: |
+          git config user.name 'pharm3r-import-demo[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/registries
+          git commit -m "data: source-verified NDC, Drugs@FDA, Orange Book and drug recall name associations"
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
