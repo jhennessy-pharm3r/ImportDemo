@@ -29,7 +29,34 @@ for f in original["features"]:
     },"geometry":f.get("geometry")}
     features.append(feature)
     lookup[iso.upper()]=feature["properties"]
-if len(features)<160:raise RuntimeError("Natural Earth country coverage unexpectedly small")
+if len(features)<160:raise RuntimeError("Natural Earth 110m country coverage unexpectedly small")
+# Natural Earth 110m omits several important small jurisdictions. Supplement
+# missing ISO2 countries from its larger 50m public-domain distribution.
+url50="https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson"
+with urllib.request.urlopen(urllib.request.Request(url50,headers={"User-Agent":"Pharm3r Import Intelligence source audit"}),timeout=90) as response:
+    raw50=response.read(20000000)
+    if response.status!=200:raise RuntimeError("Secondary map geometry unavailable")
+digest50=hashlib.sha256(raw50).hexdigest()
+supplemented=[]
+for candidate in json.loads(raw50)["features"]:
+    p=candidate["properties"]
+    iso=p.get("ISO_A2") or ""
+    if len(iso)!=2 or not iso.isalpha():
+        iso=p.get("WB_A2") or p.get("ISO_A2_EH") or ""
+    if len(iso)!=2 or not iso.isalpha() or iso.upper() in lookup:continue
+    iso=iso.upper()
+    feature={"type":"Feature","properties":{
+        "code":iso,"name":p.get("ADMIN") or p.get("NAME_EN") or p.get("NAME") or iso,
+        "continent":p.get("CONTINENT") or "Other",
+        "region":p.get("REGION_UN") or "Other",
+        "subregion":p.get("SUBREGION") or "Other",
+        "geometrySource":"Natural Earth 1:50m supplement"
+    },"geometry":candidate.get("geometry")}
+    if not feature["geometry"]:continue
+    features.append(feature)
+    lookup[iso]=feature["properties"]
+    supplemented.append(iso)
+
 data=json.loads((root/"data/fda_imports.json").read_text(encoding="utf-8"))
 sample_count=data["aggregate"]["fullCohortRows"]
 companies=json.loads((root/"data/intelligence/companies.json").read_text(encoding="utf-8"))
@@ -61,7 +88,8 @@ for iso,c in sorted(countries.items()):
     }
 out=root/"data/geo";out.mkdir(parents=True,exist_ok=True)
 geo={"type":"FeatureCollection","features":features,"metadata":{
-    "source":url,"sourceSHA256":digest,"downloadedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+    "source":url,"sourceSHA256":digest,"supplementUrl":url50,"supplementSHA256":digest50,
+    "supplementedCountryCodes":sorted(supplemented),"downloadedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
     "license":"Natural Earth public domain","boundaryModel":"Natural Earth 1:110m administrative boundaries, approximate; territorial disputes not resolved"
 }}
 (out/"countries_110m.geojson").write_text(json.dumps(geo,separators=(",",":"),ensure_ascii=False),encoding="utf-8")
