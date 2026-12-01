@@ -1,0 +1,127 @@
+{
+  "as_of": "2026-12-01",
+  "note": "Use valid-time dates when attributing historical imports; acquisition/affiliate data alone never proves the entity supplied imported goods.",
+  "events": [
+    {
+      "year": 1945,
+      "entity": "Laboratoire Stago",
+      "event": "founding",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    },
+    {
+      "year": 1976,
+      "entity": "Diagnostica Stago",
+      "event": "name/business transition to haemostasis diagnostics",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    },
+    {
+      "year": 1985,
+      "entity": "Diagnostica Stago Inc.",
+      "event": "US subsidiary opened",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    },
+    {
+      "year": 1994,
+      "entity": "BioCytex",
+      "event": "joined Stago group",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    },
+    {
+      "year": 2000,
+      "entity": "Taverny",
+      "event": "new reagent production unit",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    },
+    {
+      "year": 2003,
+      "entity": "China affiliate",
+      "event": "China subsidiary opened",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    },
+    {
+      "year": 2009,
+      "entity": "DSRV Inc.",
+      "event": "created after acquisition of Life Diagnostics / Octapharma diagnostic activity; preserve predecessor records separately",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    },
+    {
+      "year": 2009,
+      "entity": "Synapse / Thrombinoscope",
+      "event": "acquired",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    },
+    {
+      "year": 2010,
+      "entity": "Tcoag Ireland Limited",
+      "event": "created following acquisition of Trinity Biotech coagulation business; do not roll up Trinity Biotech's pre-acquisition non-acquired activity",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    },
+    {
+      "year": 2017,
+      "entity": "HemoSonics LLC",
+      "event": "acquired",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    },
+    {
+      "year": 2017,
+      "entity": "Stago Türkiye",
+      "event": "Albio becomes Stago subsidiary",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    },
+    {
+      "year": 2018,
+      "entity": "Stago BioCare",
+      "event": "created",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    },
+    {
+      "year": 2020,
+      "entity": "Stago KSA",
+      "event": "MediServ becomes Stago subsidiary",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    },
+    {
+      "year": 2026,
+      "entity": "Stago group",
+      "event": "ARCHIMED majority shareholder and La Caisse minority per current Stago history page; do not retroactively assign older imports to present shareholders",
+      "source": "https://www.stago.com/stago-group/key-figures/"
+    }
+  ],
+  "alternate_locations": [
+    {
+      "entity": "Diagnostica Stago Hong Kong Ltd",
+      "current_directory": "Suite 1211, 12/F, 1111 King's Road, Hong Kong",
+      "alternate_directory": "Suite 1009, 10/F, Cityplaza One, Taikoo Shing Island East, Hong Kong",
+      "source": "https://www.stago.com/media/280/",
+      "temporal_status": "undated alternate; do not assume relocation"
+    },
+    {
+      "entity": "Synapse Research Institute",
+      "current_directory": "Oxfordlaan 70, Maastricht",
+      "alternate_directory": "Pastoor Habetsstraat 50, Maastricht",
+      "source": "https://www.stago.com/media/280/",
+      "temporal_status": "undated alternate; may reflect different operations"
+    },
+    {
+      "entity": "Stago Portugal - Unipessoal Lda",
+      "current_directory": "Avenida do Forte 3, Carnaxide",
+      "alternate_directory": "Estrada de Alfragide 67, Edifício F, Amadora",
+      "source": "https://www.stago.com/media/280/",
+      "temporal_status": "undated alternate; do not assume same site"
+    },
+    {
+      "entity": "Diagnostica Stago S.L.U.",
+      "current_directory": "Plaza Europa 9-11, Planta 17, Barcelona",
+      "alternate_directory": "Plaza Europa 9-11, Planta 23, Barcelona",
+      "source": "https://www.stago.com/media/280/",
+      "temporal_status": "different floor in same building; do not treat as an additional manufacturing facility"
+    },
+    {
+      "entity": "Agro-Bio",
+      "current_directory": "2 Allée de la Chavannerie, La Ferté-Saint-Aubin",
+      "alternate_directory": "Villeny, 41220 La Ferté-Saint-Cyr",
+      "source": "https://ksa.stago.com/about-stago/stago-anz-location-contact-details/manufacturing-plants/",
+      "temporal_status": "additional separately named site, current operational status uncertain"
+    }
+  ]
+}
