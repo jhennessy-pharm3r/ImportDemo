@@ -11,7 +11,7 @@ import shutil
 
 root=pathlib.Path(__file__).resolve().parents[1]
 html=(root/"index.html").read_text(encoding="utf-8")
-for required in ("ILLUSTRATIVE DATA","No shipment records loaded","Shipment explorer","FDA final disposition mix","No legal, tariff","fileInput"):
+for required in ("ILLUSTRATIVE DATA","No FDA records loaded","Shipment explorer","FDA final disposition mix","No legal, tariff","fileInput"):
     assert required in html, required
 assert html.count("<script>")==1
 assert html.count("</script>")==1
@@ -40,4 +40,15 @@ with tempfile.TemporaryDirectory() as temp:
     assert doc["metadata"]["exactDuplicateRows"]==1
     assert doc["rows"][0]["origin"]=="India"
     assert doc["rows"][1]["productCode"]=="54B"
-print("PASS: static dashboard markers, Python syntax, FDA CSV normalization, exact duplicate handling and source metadata")
+bundled=root/"data/fda_imports.json"
+if bundled.exists():
+    d=json.loads(bundled.read_text(encoding="utf-8"))
+    assert isinstance(d.get("rows"),list) and len(d["rows"])>0
+    if "aggregate" in d:
+        assert d["metadata"].get("fullArchiveCrcValidated") is True
+        assert len(d["metadata"].get("sourceFiles",[]))==4
+        a=d["aggregate"]
+        assert a["fullCohortRows"]==sum(x["count"] for x in a["cube"])
+        assert a["distinctManufacturerFeis"]==len({fei for cell in a["cube"] for fei in cell["feis"]})
+        assert len(d["rows"])<=10000
+print("PASS: dashboard syntax, FDA CSV normalization, provenance and aggregate reconciliation")
