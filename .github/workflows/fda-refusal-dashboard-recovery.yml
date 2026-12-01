@@ -1,0 +1,50 @@
+name: FDA public refusal dataset recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/importdemo-production-readiness]
+    paths: ['.github/workflows/fda-refusal-dashboard-recovery.yml']
+permissions:
+  contents: write
+jobs:
+  public-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      REFUSAL_TEMP_FILE: /tmp/fda-refusal-public-export
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Use visible official public download controls
+        run: node scripts/audit_fda_refusal_dashboard.mjs
+      - name: Validate actual public source and extract exact known FEI observations
+        run: python scripts/verify_fda_refusal_dashboard_export.py
+        continue-on-error: true
+      - name: Commit measured official source attempt, never raw export
+        run: |
+          git config user.name 'Pharm3r evidence audit'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/regulated/refusal-dashboard-attempt.json reports/regulated/refusal-dashboard-observations.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: measured FDA public refusal dashboard export attempt'
+          for attempt in $(seq 1 10); do
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME" || { git rebase --abort; exit 1; }
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refusal-dashboard-public-export-audit
+          path: reports/regulated/refusal-dashboard-*.json
+          if-no-files-found: error
+      - name: Explicitly gate source access success
+        run: python -c 'import json; assert json.load(open("reports/regulated/refusal-dashboard-observations.json"))["status"] == "public_export_validated"'
