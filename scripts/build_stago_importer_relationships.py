@@ -83,10 +83,14 @@ def main():
                 if kind=="registration":
                     number=get(row,"Registration Number","RegistrationNumber")
                     key=get(row,"Registration Key","RegistrationKey")
+                    if key:
+                        registration_by_key[key]={"registration_key":key,"registration_number":number,
+                            "establishment_name":get(row,"Name"),"establishment_country":get(row,"ISO Country Code","ISOCountryCode"),
+                            "establishment_address":get(row,"Address Line 1","AddressLine1"),
+                            "establishment_city":get(row,"City")}
                     if number in seed and key:
                         reg_keys.add(key)
-                        registration_by_key[key]={"registration_key":key,"registration_number":number,
-                            "fei":seed[number]["fei"],"establishment_name":get(row,"Name") or seed[number]["name"]}
+                        registration_by_key[key]["fei"]=seed[number]["fei"]
                         found.append(registration_by_key[key])
                 elif kind=="non_registered_importers":
                     key=get(row,"Establishment Registration Key","EstablishmentRegistrationKey")
@@ -129,9 +133,13 @@ def main():
     for typ in ("registered_importers_identified_by_manufacturers","manufacturers_identified_by_importers"):
         for relation in matches[typ]:
             importer_key=relation.get("importer_registration_key")
-            relation["importer_identity_status"]="registration_key_unresolved"
-            # Current pipeline intentionally does not assert importer legal names
-            # without a confirmed registration-key join.
+            importer=registration_by_key.get(importer_key)
+            relation["importer_identity_status"]="fda_registration_key_confirmed" if importer else "registration_key_unresolved"
+            if importer:
+                relation["importer_name"]=importer["establishment_name"]
+                relation["importer_registration_number"]=importer["registration_number"]
+                relation["importer_country"]=importer["establishment_country"]
+                relation["importer_city"]=importer["establishment_city"]
     observed=sum(len(matches[typ]) for typ in matches if typ!="registration")
     output={"as_of":dt.datetime.now(dt.timezone.utc).isoformat(),
         "source":"FDA official establishment registration / manufacturer-importer relationship ZIPs",
@@ -144,7 +152,7 @@ def main():
         "limitations":[
           "Declared relationships are NOT direct shipment or confirmed importer-of-record evidence",
           "Nonregistered importer names are reported by a manufacturer and require validation",
-          "Registered importer identity is unresolved until separate registration-key join",
+          "Registered importer is resolved to official FDA registration key if available; legal role and time validity require review",
           "Regulatory relationship may differ by product, file ID and reporting period",
           "Source snapshot does not independently provide a full relationship valid-time history",
           "No relationship to a DEA-controlled material or tariff is inferred"]}
