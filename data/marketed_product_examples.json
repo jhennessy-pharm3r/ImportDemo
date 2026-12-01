@@ -1,0 +1,97 @@
+{
+  "dataset": "Independently evidenced marketed product label examples",
+  "reviewedAt": "2026-12-01",
+  "source": "U.S. National Library of Medicine DailyMed (official SPL label pages)",
+  "relationshipPolicy": "These are separate labeler/packager-company name associations, NOT confirmed FEI-to-NDC or FDA import line-to-NDC links. No customs or export-control classification is inferred.",
+  "records": [
+    {
+      "companyId": "FEI:3004932373",
+      "companyMatch": "Official DailyMed packager name matches FDA reported legal name. Neither the import entry nor source FEI is explicitly joined to this NDC in this dataset.",
+      "fdaCodeHint": "61LBK14",
+      "name": "ChloraPrep One-Step",
+      "productNdc": "54365-400",
+      "application": "NDA020832",
+      "labelRole": "Packager: CareFusion 213, LLC",
+      "form": "Topical solution",
+      "labelCategory": "Human OTC drug label; NDA marketed",
+      "effectiveDate": "2026-10-23",
+      "setid": "85291b2b-40b9-07fa-e053-2a91aa0a84e4",
+      "ingredients": [
+        {
+          "name": "Chlorhexidine gluconate",
+          "unii": "MOR84MUD8E",
+          "strength": "20 mg/mL"
+        },
+        {
+          "name": "Isopropyl alcohol",
+          "unii": "ND2M416302",
+          "strength": "0.7 mL/mL"
+        }
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=85291b2b-40b9-07fa-e053-2a91aa0a84e4"
+    },
+    {
+      "companyId": "FEI:3011508621",
+      "companyMatch": "Official DailyMed packager name matches FDA reported legal name. This does not prove which FDA shipment lines represent the listed NDC.",
+      "fdaCodeHint": "62FAL34",
+      "name": "Povidone-Iodine Topical Antiseptic",
+      "productNdc": "53329-939",
+      "application": "OTC monograph 505G(a)(3)",
+      "labelRole": "Packager: Medline Industries, LP",
+      "form": "Topical solution",
+      "labelCategory": "Human OTC drug label",
+      "effectiveDate": "2026-08-28",
+      "setid": "c9036a83-22f5-4a09-b01c-7093d4192c19",
+      "ingredients": [
+        {
+          "name": "Povidone-iodine",
+          "unii": "85H0HZU99M",
+          "strength": "10 mg/mL"
+        }
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9036a83-22f5-4a09-b01c-7093d4192c19"
+    },
+    {
+      "companyId": "FEI:3009003838",
+      "companyMatch": "Official DailyMed lists Jubilant DraxImage Inc. dba Jubilant Radiopharma as packager/labeler and product registrant. FDA import FEI ↔ this NDC is NOT independently established.",
+      "fdaCodeHint": "65NCY64",
+      "name": "HICON — Sodium Iodide I-131",
+      "productNdc": "65174-880",
+      "application": "NDA021305",
+      "labelRole": "Labeler and registrant: Jubilant DraxImage Inc. dba Jubilant Radiopharma",
+      "form": "Oral solution",
+      "labelCategory": "Human prescription drug label",
+      "effectiveDate": "2025-01-21",
+      "setid": "524a0dac-6e2b-2c0c-04b4-76d85dba63c5",
+      "ingredients": [
+        {
+          "name": "Sodium iodide I-131",
+          "unii": "29VCO8ACHH",
+          "strength": "1000 mCi/mL"
+        }
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=524a0dac-6e2b-2c0c-04b4-76d85dba63c5"
+    },
+    {
+      "companyId": "FEI:3009003838",
+      "companyMatch": "DailyMed labeler/registrant name matches reported FDA manufacturer legal name. This is separate product-registry evidence, not a direct shipment-to-NDC join.",
+      "fdaCodeHint": "65NCY64",
+      "name": "Sodium Iodide I-131 Diagnostic",
+      "productNdc": "65174-461",
+      "application": "NDA021305",
+      "labelRole": "Packager: Jubilant DraxImage Inc. dba Jubilant Radiopharma",
+      "form": "Oral capsule",
+      "labelCategory": "Human prescription drug label",
+      "effectiveDate": "2020-08-25",
+      "setid": "46b8d7ba-432d-d610-84f2-550bf9d0bae3",
+      "ingredients": [
+        {
+          "name": "Sodium iodide I-131",
+          "unii": "29VCO8ACHH",
+          "strength": "100 mCi/mL (label record; inspect source for packaged dose)"
+        }
+      ],
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46b8d7ba-432d-d610-84f2-550bf9d0bae3"
+    }
+  ]
+}
