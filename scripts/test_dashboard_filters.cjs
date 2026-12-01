@@ -128,7 +128,7 @@ async function main(){
      await page.waitForFunction(code=>document.querySelector("#int-products tr[data-int-product]")?.getAttribute("data-int-product")==code,historicProduct.code,{timeout:60000});
      await page.locator("#int-products tr[data-int-product]").first().click();
      await page.waitForFunction(()=>document.querySelector("#int-products .int-panel h3")?.textContent?.includes("Companies reporting this FDA classification"),null,{timeout:60000});
-     assert.match(await page.locator("#int-products").innerText(),new RegExp(historicProduct.periodCounts["2026-08"].toLocaleString("en-US")));
+     assert.equal((await page.locator("#int-products .int-stat strong").first().innerText()).trim(),historicProduct.count.toLocaleString("en-US"),"All-archive profile must include every observed source period, not just August");
      // Switching to October must exclude historical-only profiles and refresh
      // the currently visible product page without leaving stale counts.
      await page.locator("#periodFilter").selectOption("2026-10");
