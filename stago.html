@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharm3r | Stago Group Facility & FDA Evidence</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+:root{--bg:#f7f8f6;--ink:#263d3e;--muted:#718586;--teal:#387f79;--terra:#ba785a;--line:#e2e8e6;--nav:#244348;--pale:#eaf2f0}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}a{color:var(--teal)}
+button,select,input{font:inherit}button,select,input{border:1px solid #d7dfdc;background:white;border-radius:8px;padding:9px 11px;color:var(--ink)}
+button{cursor:pointer}button:hover{background:#eff5f2}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #75b3a6;outline-offset:2px}
+header{background:var(--nav);color:white;padding:22px clamp(18px,4vw,60px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+header a{color:#c5ded6;text-decoration:none}header b{font-size:20px}header small{color:#bdd0c9}
+main{max-width:1700px;margin:auto;padding:29px clamp(15px,3vw,42px) 70px}
+h1{font-size:clamp(27px,3vw,37px);letter-spacing:-.8px;margin:4px 0 8px}h2{font-size:21px;margin:0 0 15px;letter-spacing:-.4px}
+p{margin:7px 0;color:#586e6f}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:750;text-transform:uppercase;color:var(--teal)}
+.banner{border:1px solid #d9c7b7;border-radius:10px;padding:12px 16px;background:#fcf7f2;color:#684f40;margin:17px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpi{background:white;border:1px solid var(--line);padding:18px;border-radius:12px}.kpi b{display:block;font-size:28px;margin:2px 0}.kpi small{color:var(--muted);font-weight:650}
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(350px,1fr);gap:16px;margin:17px 0}
+.panel{border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden}
+.pad{padding:18px}#map{height:440px;width:100%}.maphelp{font-size:12px;padding:8px 16px;color:var(--muted)}
+.filters{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}.filters input{min-width:220px;flex:1}
+.table-wrap{max-height:570px;overflow:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid #ecf0ee;vertical-align:top}th{background:#f6f8f7;font-size:11px;color:#62777a;position:sticky;top:0;z-index:2;letter-spacing:.35px;text-transform:uppercase}td small{display:block;color:var(--muted);margin-top:3px}
+td .company{font-weight:650;display:block}tr:hover td{background:#fafcfa}
+.chip{display:inline-block;background:#eaf2f0;color:#336c68;font-size:11px;font-weight:650;border-radius:99px;padding:3px 8px}
+.chip.alt{background:#f9eee8;color:#9c5d41}
+.caption{font-size:12px;color:var(--muted)}.two{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.timeline{display:grid;gap:8px;max-height:550px;overflow:auto}.time{border-left:3px solid var(--terra);padding:8px 14px;background:#fafcfb;border-radius:0 7px 7px 0}.time b{color:var(--teal);margin-right:8px}
+.empty{padding:25px;color:var(--muted)}.smallnote{font-size:12px;color:#607779;line-height:1.5}
+@media(max-width:980px){.layout,.two{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#map{height:360px}}
+@media(max-width:520px){.kpis{grid-template-columns:1fr 1fr}.kpi{padding:12px}.kpi b{font-size:24px}header{gap:8px}.filters select{flex:1}#map{height:300px}}
+</style></head>
+<body>
+<header><div><b>pharm<span style="color:#d49777">3r</span></b><small style="display:block;letter-spacing:1px">IMPORT INTELLIGENCE · STAGO GROUP</small></div><a href="./">← Return to ImportDemo</a></header>
+<main>
+<div class="eyebrow">Corporate group · source evidence workspace</div>
+<h1>Diagnostica Stago — Global Footprint</h1>
+<p>FDA establishment seeds, group-wide facilities, historical company lineage and selected verified device-clearance references.</p>
+<div class="banner"><strong>Evidence boundary:</strong> A Stago-affiliated address is not automatically an FDA-registered establishment or a verified U.S. importer. FDA manufacturer FEI, regulatory application and shipment identities must be reconciled separately. Shipment counts are not yet certified in this workspace.</div>
+<section class="kpis" aria-label="Coverage metrics"><div class="kpi"><small>Source-linked addresses</small><b id="nSites">—</b><small>Includes alternate/historical sites</small></div><div class="kpi"><small>Reported seed FEIs</small><b id="nFeis">—</b><small>Not yet independently revalidated</small></div><div class="kpi"><small>Countries / territories</small><b id="nCountries">—</b><small>Production, R&D and offices</small></div><div class="kpi"><small>FDA 510(k) examples</small><b id="n510k">—</b><small>Curated, not complete count</small></div></section>
+<section class="layout">
+<div class="panel"><div class="pad"><h2>Global footprint by country</h2><p class="caption">Countries are shaded for registered source-linked addresses. Click a country to filter the directory. Polygons are not facility coordinates.</p></div><div id="map" aria-label="Map of countries containing Stago group site records"></div><div class="maphelp" id="mapCount">Select a country or use the directory filters.</div></div>
+<div class="panel"><div class="pad"><h2>What is represented</h2><p>Confirmed manufacturer FEI seeds are separate from unverified physical address and corporate affiliation records. This view does not project counts of actual imported goods from a company directory.</p><div style="display:grid;gap:12px;margin:18px 0"><div><span class="chip">FEI supplied</span><p>A known FDA establishment identifier included by the analyst. Source evidence is retained.</p></div><div><span class="chip alt">Additional site / affiliate</span><p>A location from Stago public sources; FDA registration and importer/shipper role require independent matching.</p></div></div><h2>Data feeds</h2><p>Historical FDA shipment archive matching and FDA device registration, 510(k), PMA, recall, enforcement and classification reconciliation are prepared for source-side processing.</p><p class="smallnote">Import data collected by prior ImportDemo phases were pharmaceutical-filtered. The new Stago workflow removes that product-industry restriction before matching.</p><div style="margin-top:20px"><a href="https://github.com/jhennessy-pharm3r/ImportDemo/pull/4">View verification and extraction workstream</a></div></div></div>
+</section>
+<section class="panel" style="margin:16px 0"><div class="pad"><h2>Establishment and affiliate directory</h2><p class="caption">Original FEI seeds and additional sourced site addresses are displayed together but never counted as the same type of evidence.</p></div>
+<div class="filters"><input type="search" id="search" placeholder="Search company, FEI, address or role…" aria-label="Search facilities"><select id="country" aria-label="Country"><option value="">All countries</option></select><select id="type" aria-label="Evidence"><option value="">All evidence</option><option value="seed">User-supplied FEI</option><option value="additional">Additional / historical address</option></select><button id="clear">Clear filters</button><button id="csv">Export filtered CSV</button></div>
+<div class="table-wrap"><table><thead><tr><th>Establishment</th><th>Reported role & address</th><th>FEI / source evidence</th></tr></thead><tbody id="sites"><tr><td colspan="3" class="empty">Loading source registry…</td></tr></tbody></table></div><div class="pad caption" id="shown"></div>
+</section>
+<section class="two">
+<div class="panel"><div class="pad"><h2>Acquisition-aware historical timeline</h2><p class="caption">Corporate events do not establish that pre-acquisition imports were attributable to Stago.</p><div class="timeline" id="timeline"></div></div></div>
+<div class="panel"><div class="pad"><h2>FDA-cleared product examples</h2><p class="caption">Direct applicant-name 510(k) records; products may not be imported through the listed address. Examples only, not the full product portfolio.</p></div><div class="table-wrap"><table><thead><tr><th>Decision</th><th>Device</th><th>FDA</th></tr></thead><tbody id="devices"></tbody></table></div></div>
+</section>
+<p class="smallnote" style="margin-top:22px">Sources: Stago official site directories, FDA 510(k) individual application records, and the nine FEI records provided for reconciliation. Company addresses, historic filings, import entry lines and applicable U.S. tariff classifications represent different evidence systems. No device classification is assigned a legal customs duty rate by this page.</p>
+</main>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+"use strict";
+let facilities=[],products=[],events=[],geo=null,filterCountry="",layers=null;
+const $=id=>document.getElementById(id);
+const safe=x=>String(x??"");
+const esc=x=>safe(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const code=country=>country||"Unknown";
+let map=L.map("map",{zoomControl:true,worldCopyJump:false}).setView([24,13],2);
+L.geoJSON(null);
+L.control.scale({imperial:false}).addTo(map);
+function baseGeo(data){
+  if(layers)map.removeLayer(layers);
+  const counts={};facilities.forEach(f=>counts[f.country]=(counts[f.country]||0)+1);
+  layers=L.geoJSON(data,{style:f=>{
+    const c=counts[f.properties?.code]||0;
+    const selected=!!filterCountry&&filterCountry===f.properties?.code;
+    return {color:selected?"#a95e44":"#b9c9c6",weight:selected?2.5:.7,
+      fillColor:selected?"#b7765b":c?"#528985":"#edf2f0",
+      fillOpacity:selected?.82:c?.72:.42};
+  },onEachFeature:(f,l)=>{
+    const key=f.properties?.code;
+    l.bindTooltip(esc(f.properties?.name||key)+": "+(counts[key]||0)+" source-linked address(es)");
+    l.on("click",()=>{if(!(counts[key]>0))return;filterCountry=filterCountry===key?"":key;$("country").value=filterCountry;redraw();});
+  }}).addTo(map);
+  $("mapCount").textContent=filterCountry?("Filtered to "+filterCountry+" — click again to reset"):"20 countries / territories in the current source registry";
+}
+function rowFilter(f){
+ return (!filterCountry||f.country===filterCountry)
+   && (!$("type").value||($("type").value==="seed"?!(!f.fei):!f.fei))
+   && (!($("search").value.trim())||[f.name,f.address,f.fei,f.roles?.join(" "),f.country].join(" ").toLowerCase().includes($("search").value.trim().toLowerCase()));
+}
+function redraw(){
+ const selected=facilities.filter(rowFilter);
+ const cells=selected.map(f=>'<tr><td><span class="company">'+esc(f.name)+'</span><small>'+esc(f.country)+'</small></td>'
+   +'<td>'+esc((f.roles||[]).join(", "))+'<small>'+esc(f.address)+'</small></td>'
+   +'<td>'+(f.fei?'<span class="chip">FEI '+esc(f.fei)+'</span>':'<span class="chip alt">No confirmed FEI</span>')
+   +'<small>'+esc(f.evidence_class).replace(/_/g," ")+'</small>'
+   +(f.source_url?'<small><a target="_blank" rel="noopener noreferrer" href="'+encodeURI(f.source_url)+'">Original source</a></small>':'')+'</td></tr>').join("");
+ $("sites").innerHTML=cells||'<tr><td colspan="3" class="empty">No matching records</td></tr>';
+ $("shown").textContent=selected.length+" of "+facilities.length+" source-linked addresses shown";
+ if(geo)baseGeo(geo);
+}
+function csvCell(v){return '"'+safe(v).replace(/"/g,'""')+'"';}
+function exportCsv(){
+ const head=["Site ID","Establishment","Country","FEI","Address","Roles","Evidence class","Original source"];
+ const rows=facilities.filter(rowFilter).map(f=>[f.id,f.name,f.country,f.fei,f.address,(f.roles||[]).join("; "),f.evidence_class,f.source_url]);
+ const csv=[head,...rows].map(r=>r.map(csvCell).join(",")).join("\r\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob);
+ const anchor=document.createElement("a");anchor.href=url;anchor.download="stago-facilities-filtered.csv";anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("search").addEventListener("input",redraw);
+$("type").addEventListener("change",redraw);
+$("country").addEventListener("change",()=>{filterCountry=$("country").value;redraw();});
+$("clear").addEventListener("click",()=>{$("search").value="";$("country").value="";$("type").value="";filterCountry="";redraw();});
+$("csv").addEventListener("click",exportCsv);
+async function load(){
+try{
+ const values=await Promise.all(["data/stago/facility_registry.json","data/stago/corporate_history.json","data/stago/verified_510k_examples.json","data/geo/countries_110m.geojson"].map(async u=>{const r=await fetch(u);if(!r.ok)throw Error("Could not load "+u);return r.json();}));
+ facilities=values[0].facilities;events=values[1].events;products=values[2].records;geo=values[3];
+ $("nSites").textContent=facilities.length;
+ $("nFeis").textContent=new Set(facilities.filter(f=>f.fei).map(f=>f.fei)).size;
+ $("nCountries").textContent=new Set(facilities.map(f=>f.country)).size;
+ $("n510k").textContent=products.length;
+ const countries=[...new Set(facilities.map(f=>f.country))].sort();
+ countries.forEach(c=>{$("country").add(new Option(c,c));});
+ $("timeline").innerHTML=events.slice().sort((a,b)=>a.year-b.year).map(e=>'<div class="time"><b>'+esc(e.year)+'</b><strong>'+esc(e.entity)+'</strong><div>'+esc(e.event)+'</div></div>').join("");
+ $("devices").innerHTML=products.slice().sort((a,b)=>a.decision_date.localeCompare(b.decision_date)).map(r=>'<tr><td>'+esc(r.decision_date)+'<small><a href="'+encodeURI(r.fda_source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.k_number)+'</a></small></td><td><span class="company">'+esc(r.device_name)+'</span><small>'+esc(r.applicant)+'</small></td><td>'+esc(r.fda_product_code)+'</td></tr>').join("");
+ redraw();setTimeout(()=>map.invalidateSize(),150);
+}catch(error){$("sites").innerHTML='<tr><td colspan="3" class="empty">'+esc(error.message)+'</td></tr>';$("mapCount").textContent="Map source unavailable";console.error(error);}
+}
+load();
+</script>
+</body></html>
