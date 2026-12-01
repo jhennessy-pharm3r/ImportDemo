@@ -16,10 +16,7 @@ original=json.loads(raw)
 features=[];lookup={}
 for f in original["features"]:
     p=f["properties"]
-    iso=p.get("ISO_A2") or p.get("WB_A2") or ""
-    if len(iso)!=2 or not iso.isalpha():
-        alt=p.get("WB_A2") or p.get("ISO_A2_EH") or ""
-        iso=alt if len(alt)==2 and alt.isalpha() else ""
+    iso=next((v for v in (p.get("ISO_A2"),p.get("WB_A2"),p.get("ISO_A2_EH")) if isinstance(v,str) and len(v)==2 and v.isalpha()),"")
     if not iso:continue
     feature={"type":"Feature","properties":{
         "code":iso.upper(),"name":p.get("ADMIN") or p.get("NAME_EN") or p.get("NAME") or iso,
@@ -45,10 +42,8 @@ for specimen in json.loads(raw50)["features"]:
 supplemented=[]
 for candidate in json.loads(raw50)["features"]:
     p=candidate["properties"]
-    iso=p.get("ISO_A2") or ""
-    if len(iso)!=2 or not iso.isalpha():
-        iso=p.get("WB_A2") or p.get("ISO_A2_EH") or ""
-    if len(iso)!=2 or not iso.isalpha() or iso.upper() in lookup:continue
+    iso=next((v for v in (p.get("ISO_A2"),p.get("WB_A2"),p.get("ISO_A2_EH")) if isinstance(v,str) and len(v)==2 and v.isalpha()),"")
+    if not iso or iso.upper() in lookup:continue
     iso=iso.upper()
     feature={"type":"Feature","properties":{
         "code":iso,"name":p.get("ADMIN") or p.get("NAME_EN") or p.get("NAME") or iso,
