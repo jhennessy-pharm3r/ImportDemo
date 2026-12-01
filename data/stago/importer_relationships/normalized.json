@@ -49,7 +49,9 @@
         "registered_importers_identified_by_manufacturers": 11,
         "manufacturers_identified_by_importers": 11
       },
-      "source_published_2026_12_01": true
+      "source_published_2026_12_01": true,
+      "manufacturer_country": "FR",
+      "manufacturer_name": "Diagnostica Stago - Gennevilliers"
     },
     {
       "manufacturer_fei": "3003565434",
@@ -66,7 +68,9 @@
         "registered_importers_identified_by_manufacturers": 113,
         "manufacturers_identified_by_importers": 69
       },
-      "source_published_2026_12_01": true
+      "source_published_2026_12_01": true,
+      "manufacturer_country": "FR",
+      "manufacturer_name": "Diagnostica Stago - Taverny"
     },
     {
       "manufacturer_fei": "3003943960",
@@ -83,7 +87,9 @@
         "registered_importers_identified_by_manufacturers": 4,
         "manufacturers_identified_by_importers": 11
       },
-      "source_published_2026_12_01": true
+      "source_published_2026_12_01": true,
+      "manufacturer_country": "DE",
+      "manufacturer_name": "Tcoag Deutschland GmbH"
     },
     {
       "manufacturer_fei": "3008386529",
@@ -100,7 +106,9 @@
         "registered_importers_identified_by_manufacturers": 28,
         "manufacturers_identified_by_importers": 56
       },
-      "source_published_2026_12_01": true
+      "source_published_2026_12_01": true,
+      "manufacturer_country": "IE",
+      "manufacturer_name": "Tcoag Ireland Limited"
     }
   ],
   "limitations": [
