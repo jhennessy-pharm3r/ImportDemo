@@ -1,0 +1,41 @@
+{
+  "status": "original_us_order_blocks_recovered",
+  "records": [
+    {
+      "reference_number": "59022",
+      "source_url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "source_sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
+      "source_page": 9,
+      "prior_name": "STA Compact Max3 faster turnaround time with no impact on throughput",
+      "order_blocks": [
+        {
+          "bbox": [
+            57.077003479003906,
+            550.6256103515625,
+            161.90919494628906,
+            560.1700439453125
+          ],
+          "text": "59022    S TA Compact Max3\n"
+        }
+      ]
+    },
+    {
+      "reference_number": "86938",
+      "source_url": "https://www.stago-us.com/sites/stago_us/files/2025-03/2025%20DSI%20Product%20Catalog%20-%20NA_PROM_24_0112.pdf",
+      "source_sha256": "6b434f5e9ada1a7a95243ae4ad00962a1ac7168a90a6a279c4d4416ff8d0478b",
+      "source_page": 14,
+      "prior_name": "ST Genesia - Research Use Only; not for and STG DrugScreen",
+      "order_blocks": [
+        {
+          "bbox": [
+            52.63669967651367,
+            543.6373901367188,
+            244.17030334472656,
+            567.7557373046875
+          ],
+          "text": "86938\t\u0007ST Genesia - Research Use Only; not for\nuse in diagnostic procedures\n"
+        }
+      ]
+    }
+  ]
+}
