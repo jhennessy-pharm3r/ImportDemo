@@ -1,4 +1,4 @@
-name: Reconcile verified FDA archive checkpoints
+name: Reconcile verified FDA archive checkpoints (second validated batch)
 on:
   workflow_dispatch:
   push:
