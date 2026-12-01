@@ -1,0 +1,47 @@
+name: Verify FDA company-product intelligence and tariff browser
+on:
+  push:
+    branches: [feature/company-product-tariff-2026]
+    paths:
+      - data/intelligence/manifest.json
+      - .github/workflows/feature-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate published data and official tariff source
+        run: |
+          python scripts/verify_demo.py
+          python scripts/verify_intelligence.py
+          python - <<'PY'
+          import json
+          p=json.load(open('data/tariff_reference.json'))
+          assert p['annexI_count']==149
+          assert p['htsRevisionPublished']=='2026-11-10'
+          print('US tariff data:', p['annexI_count'], 'official BIS codes')
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install browser tooling
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Launch static report and perform interactive browser QA
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/importdemo_server.log 2>&1 &
+          echo $! > /tmp/importdemo_server.pid
+          node scripts/test_feature_ui.cjs
+      - name: Archive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: importdemo-company-product-tariff-qa
+          path: screenshots/
+          retention-days: 14
+          if-no-files-found: warn
