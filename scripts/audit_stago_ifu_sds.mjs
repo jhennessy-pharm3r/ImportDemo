@@ -20,14 +20,27 @@ try{
   await page.waitForTimeout(1200);
   report.controls=await diagnostic(page);
   const select=page.locator("select:visible").first();
-  if(!await select.count())throw Error("Public country selection not found");
-  const options=await select.locator("option").evaluateAll(es=>es.map(e=>({value:e.value,text:e.textContent.trim()})));
-  const us=options.find(x=>/^(US|USA|United States(?: of America)?|Etats-Unis|États-Unis)$/i.test(x.text)||/^(US|USA)$/i.test(x.value));
-  if(!us)throw Error("US country option not found");
-  report.selected_country=us;
-  // Search only the actual visible form; no internal endpoint discovery or guessed lot codes.
-  await select.selectOption(us.value);
-  await page.waitForTimeout(800);
+  if(await select.count()){
+    const options=await select.locator("option").evaluateAll(es=>es.map(e=>({value:e.value,text:e.textContent.trim()})));
+    const us=options.find(x=>/^(US|USA|United States(?: of America)?|Etats-Unis|États-Unis)$/i.test(x.text)||/^(US|USA)$/i.test(x.value));
+    if(!us)throw Error("US country option not found");
+    report.selected_country=us;
+    await select.selectOption(us.value);
+  }else{
+    const button=page.getByRole("button",{name:/select your country/i});
+    if(await button.count()!==1)throw Error("Public country menu not found");
+    await button.click({timeout:10000});
+    await page.waitForTimeout(350);
+    const items=await page.locator("a:visible,button:visible,li:visible,[role=option]:visible").evaluateAll(es=>es.map(e=>({tag:e.tagName,role:e.getAttribute("role"),text:e.innerText.trim(),dataValue:e.getAttribute("data-value")})).filter(x=>x.text.length<90&&x.text.length>0));
+    report.country_menu_choices=items.filter(x=>/united states|^US$|^USA$|états-unis|etats-unis/i.test(x.text));
+    const exact=/^(US|USA|United States(?: of America)?|États-Unis|Etats-Unis)(?:\s*\(English\))?$/i;
+    const target=page.getByText(exact,{exact:true}).filter({visible:true});
+    if(await target.count()!==1)throw Error("US custom country choice missing or ambiguous: "+JSON.stringify(report.country_menu_choices));
+    const selected=(await target.innerText()).trim();
+    await target.click({timeout:10000});
+    report.selected_country={text:selected,control:"custom public menu"};
+  }
+  await page.waitForTimeout(850);
   report.post_country_controls=await diagnostic(page);
   const visibleInputs=page.locator('input:visible:not([type=hidden]):not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio]):not([type=password])');
   if(await visibleInputs.count()!==1)throw Error("Unambiguous public reference input not found; inspect measured controls");
@@ -40,13 +53,14 @@ try{
     try{
       await input.fill(ref);
       if(await submit.count()&&await submit.isEnabled())await submit.click({timeout:10000});else await input.press("Enter");
-      await page.waitForTimeout(1400);
+      await page.waitForLoadState("domcontentloaded",{timeout:15000}).catch(()=>{});
+      await page.waitForTimeout(1600);
       const body=(await page.locator("body").innerText()).slice(0,9000);
       if(/captcha|verify you are human|access denied|sign in to continue|too many requests/i.test(body)){a.status="access_restriction";report.stop_reason="Portal access restriction encountered; no bypass";break;}
       const links=await page.locator("a[href]:visible").evaluateAll(es=>es.map(e=>({href:e.href,label:e.innerText.trim(),title:e.getAttribute("title")||""})));
       const results=links.filter(x=>!beforeLinks.has(x.href)&&/^https:\/\/(?:ifu\.stago\.com|www\.stago\.com|www\.stago-us\.com)\//i.test(x.href)&&(/\.pdf(?:[?#]|$)/i.test(x.href)||/\b(?:IFU|SDS|MSDS|instructions for use|safety data sheet)\b/i.test(x.label+" "+x.title)));
       a.result_links=results.slice(0,20);
-      if(!results.length){a.status="no_public_document_link_observed";a.result_message=body.split("\n").filter(x=>/no result|not found|no document|e-code first|lot number|enter.*code/i.test(x)).slice(0,4);continue;}
+      if(!results.length){a.status="no_public_document_link_observed";a.result_message=body.split("\n").filter(x=>/no result|not found|no document|e-code first|lot number|enter.*code|select.*country/i.test(x)).slice(0,4);a.page_url=page.url();a.visible_link_labels=links.filter(x=>x.label&&x.label.length<120).map(x=>({label:x.label,href:x.href})).slice(0,25);continue;}
       for(const link of results.slice(0,8)){
         const doc={reference_number:ref,market:"US",source_url:link.href,source_label:link.label,document_status:"candidate_link_not_verified",product_document_identity_verified:false,ingredient_or_shipment_verified:false};
         try{

@@ -1,0 +1,46 @@
+name: Recover dated official USITC archive chapter documents
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/importdemo-production-readiness]
+    paths: ['.github/workflows/regulated-hts-archive-documents.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf==1.26.6
+      - name: Validate release list and original dated chapter PDF bytes
+        run: python scripts/audit_regulated_hts_archive_documents.py
+        continue-on-error: true
+      - name: Commit measured archive document evidence
+        run: |
+          test -f reports/regulated/hts-archived-chapter-audit.json
+          git config user.name 'Pharm3r evidence audit'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/regulated/hts-archived-chapter-audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: validate historical official HTS archive chapter documents and release list'
+          for attempt in $(seq 1 10); do
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME" || { git rebase --abort; exit 1; }
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-historical-chapter-audit
+          path: reports/regulated/hts-archived-chapter-audit.json
+          if-no-files-found: error
+      - name: Require requested source document coverage
+        run: python -c 'import json; d=json.load(open("reports/regulated/hts-archived-chapter-audit.json")); assert d["verified_chapter_documents"] == d["requested_chapter_documents"]'

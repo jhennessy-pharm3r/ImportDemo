@@ -1,4 +1,4 @@
-name: Stago public product-reference IFU and SDS acquisition
+name: Stago public IFU/SDS acquisition — actual country menu
 on:
   workflow_dispatch:
   push:
