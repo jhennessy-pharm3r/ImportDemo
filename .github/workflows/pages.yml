@@ -28,6 +28,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -141,18 +142,10 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/importdemo-site
-      - name: Verify Pages artifact is visible to deployment API
+      - id: deployment
+        name: Deploy exact verified artifact ID via official Pages API
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          for attempt in $(seq 1 20); do
-            FOUND=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" | python -c 'import sys,json; d=json.load(sys.stdin); print(sum(a["name"]=="github-pages" for a in d.get("artifacts",[])))') || FOUND="0"
-            echo "Pages artifact indexing check $attempt: $FOUND artifacts"
-            if [ "$FOUND" = "1" ]; then exit 0; fi
-            if [ "$FOUND" -gt 1 ] 2>/dev/null; then echo "Multiple pages artifacts in same run"; exit 1; fi
-            sleep 2
-          done
-          echo "Pages artifact not indexed in GitHub API"
-          exit 1
-      - id: deployment
-        uses: actions/deploy-pages@v4
+        run: python -u scripts/deploy_pages_artifact.py
+      - name: Verify deployed regulated-material assets match this release
+        run: python -u scripts/verify_regulated_live.py
